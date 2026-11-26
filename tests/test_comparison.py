@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import io
 import json
 import queue
 import threading
@@ -148,6 +149,111 @@ def test_comparison_routes_and_empty_catalog(tmp_path: Path) -> None:
         assert client.get("/api/comparison/catalog").json()["sources"] == []
         assert client.post("/api/comparison/view", json={"source": "users", "columns": []}).status_code == 422
         assert client.post("/api/comparison/group", json={"result_ids": ["bad"], "name": "x"}).status_code == 400
+
+
+def test_comparison_gt_is_a_display_only_reference(tmp_path: Path) -> None:
+    benchmarks = tmp_path / "benchmarks"
+    root = tmp_path / "output" / "gen"
+    for sample_id, has_gt in (("paired", True), ("unpaired", False)):
+        case = benchmarks / "relight" / sample_id
+        case.mkdir(parents=True)
+        for name in ("source.png", "target.png"):
+            Image.new("RGB", (10, 10)).save(case / name)
+        atomic_json(case / "info.json", {"has_gt": has_gt, "target_image": {"file": "target.png"}})
+        sample = SampleModel(id=sample_id, task_type="TI2I", input_images=[str(case / "source.png")])
+        add_result(root, "method", "001", sample, "benchmark:relight")
+
+    catalog = ResultCatalog(root, benchmarks)
+    view = catalog.view({"source": "benchmark:relight", "columns": [{"pipeline": "method"}]})
+    rows = {row["label"]: row for row in view["rows"]}
+    assert rows["paired"]["gt_url"] == "/files/benchmarks/relight/paired/target.png"
+    assert len(rows["paired"]["reference_urls"]) == 1
+    assert "target.png" not in rows["paired"]["reference_urls"][0]
+    assert rows["unpaired"]["gt_url"] is None
+
+
+def test_comparison_thumbnail_caches_and_keeps_the_original(tmp_path: Path) -> None:
+    benchmark_root = tmp_path / "benchmarks"
+    benchmark_root.mkdir()
+    photo = benchmark_root / "source photo.png"
+    Image.new("RGBA", (960, 480), (100, 140, 180, 128)).save(photo)
+    (tmp_path / "outside.png").write_bytes(photo.read_bytes())
+    original = photo.read_bytes()
+    app = FastAPI()
+    app.include_router(comparison_router(ResultCatalog(tmp_path / "output" / "gen", benchmark_root)))
+    with TestClient(app) as client:
+        params = {"url": "/files/benchmarks/source%20photo.png"}
+        response = client.get("/api/comparison/thumbnail", params=params)
+        assert response.status_code == 200
+        assert response.headers["content-type"] == "image/webp"
+        with Image.open(io.BytesIO(response.content)) as preview:
+            assert preview.size == (384, 192)
+            assert preview.getpixel((1, 1))[3] == 128
+        cached = client.get("/api/comparison/thumbnail", params=params, headers={"If-None-Match": response.headers["etag"]})
+        assert cached.status_code == 304 and not cached.content
+        assert photo.read_bytes() == original
+        assert client.get("/api/comparison/thumbnail", params={"url": "/files/benchmarks/../outside.png"}).status_code == 404
+        Image.new("RGB", (800, 480), "red").save(photo)
+        updated = client.get("/api/comparison/thumbnail", params=params, headers={"If-None-Match": response.headers["etag"]})
+        assert updated.status_code == 200 and updated.headers["etag"] != response.headers["etag"]
+
+
+def test_single_and_background_comparison_tasks_keep_dataset_case_ids(tmp_path: Path) -> None:
+    root = tmp_path / "gen"
+    image = tmp_path / "input.png"
+    Image.new("RGB", (64, 64), "red").save(image)
+    sample = SampleModel(id="same-id", task_type="Relighting", prompt="left", input_images=[str(image)])
+    original_files = []
+    for method, dataset, run in [
+        ("ic_light_fc", "ic_light_official_fc", "001"),
+        ("livelight", "ic_light_official_fc", "002"),
+        ("ic_light_fc", "ic_light_official_fc", "003"),
+        ("livelight", "relighting_direction_v1", "004"),
+        ("livelight", "relighting_color_v1", "005"),
+    ]:
+        directory = add_result(root, method, run, sample, f"benchmark:{dataset}")
+        original_files.extend((path, path.read_bytes()) for path in directory.glob("*.json"))
+    add_result(root, "ic_light_fbc", "006", sample.model_copy(update={
+        "task_type": "BackgroundRelighting", "input_images": [str(image), str(image)]}), "benchmark:ic_light_official_fbc")
+    add_result(root, "livelight", "007", sample)
+    add_result(root, "demo", "008", SampleModel(id="plain", prompt="ordinary"))
+    catalog = ResultCatalog(root, tmp_path / "benchmarks")
+    sources = catalog.catalog()["sources"]
+    assert {source["id"] for source in sources} == {"task:ic-bench-single", "task:ic-light-background", "users"}
+    relight = next(source for source in sources if source["id"] == "task:ic-bench-single")
+    assert relight["label"] == "ic-bench-单图"
+    assert relight["sample_count"] == 4
+    assert {method["pipeline"] for method in relight["methods"]} == {"ic_light_fc", "livelight"}
+    assert sum(subset["sample_count"] for subset in relight["subsets"]) == 4
+    bg = next(source for source in sources if source["id"] == "task:ic-light-background")
+    assert bg["label"] == "ic-light-背景重打光" and bg["sample_count"] == 1
+    assert len(catalog.samples("task:relight")) == 5  # old API callers remain compatible
+    assert len(catalog.samples("users")) == 1
+    payload = {"source": "task:ic-bench-single", "columns": [{"pipeline": "ic_light_fc"}, {"pipeline": "livelight"}]}
+    assert catalog.view(payload)["total"] == 4
+    common = catalog.view({**payload, "only_common": True})
+    assert common["total"] == 1
+    assert common["rows"][0]["case_id"] == "benchmark:ic_light_official_fc:same-id"
+    assert len(common["rows"][0]["cells"][0]) == 2
+    assert common["rows"][0]["cells"][0][0]["run_id"] == "003"
+    assert catalog.view({**payload, "subset_group": "ic_light"})["total"] == 1
+    assert catalog.view({**payload, "subset": "benchmark:relighting_direction_v1"})["total"] == 1
+    assert catalog.view({**payload, "page_size": 1, "page": 2})["page"] == 2
+    assert len(catalog.samples("task:ic-bench-single", "ic_light")) == 1
+    assert len(catalog.samples("task:ic-light-background")) == 1
+    background = catalog.view({"source": "task:ic-light-background", "columns": [{"pipeline": "ic_light_fbc"}]})
+    assert background["total"] == 1
+    assert background["rows"][0]["source"] == "benchmark:ic_light_official_fbc"
+    assert not any(subset["id"] == "benchmark:ic_light_official_fbc" for subset in relight["subsets"])
+    assert len(catalog.samples("benchmark:ic_light_official_fc")) == 1
+    assert all(path.read_bytes() == content for path, content in original_files)
+    app = FastAPI()
+    app.include_router(comparison_router(catalog))
+    with TestClient(app) as client:
+        response = client.get("/api/comparison/samples", params={"source": "task:ic-light-background", "subset": "benchmark:ic_light_official_fbc"})
+        assert len(response.json()["samples"]) == 1
+        response = client.post("/api/comparison/view", json={**payload, "subset_group": "relighting_color_v1"})
+        assert response.json()["total"] == 1
 
 
 def test_worker_persists_comparison_metadata_and_archived_references(tmp_path: Path, monkeypatch) -> None:

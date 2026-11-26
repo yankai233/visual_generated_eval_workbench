@@ -4,9 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Visual Generation Eval Workbench</title>
-    <link rel="stylesheet" href="/static/styles.css?v=20261025-1" />
-    <link rel="stylesheet" href="/static/workbench.css?v=11" />
+    <link rel="stylesheet" href="/static/styles.css?v=20261112-samples-page-1" />
+    <link rel="stylesheet" href="/static/workbench.css?v=20261120-video-1" />
+    <link rel="stylesheet" href="/static/benchmark-folders.css?v=1" />
     <link rel="stylesheet" href="/static/auxiliary-window.css?v=3" />
+    <link rel="stylesheet" href="/static/canvas-fonts.css?v=1" />
   </head>
   <body class="workbench-page">
     <header class="topbar">
@@ -19,9 +21,10 @@
         <nav class="workbench-toolbar" aria-label="工作台导航">
           <button id="gpuUsageBtn" class="secondary-button" type="button">查看 GPU 使用情况</button>
           <button id="timingBtn" class="secondary-button" type="button">耗时统计</button>
+          <a class="secondary-button" href="/static/dataset-demo.html">查看数据集</a>
           <button class="secondary-button" type="button" data-auxiliary-trigger>辅助工具</button>
           <a class="secondary-button" href="/compare">结果对比</a>
-          <a class="secondary-button" href="/outpainting-compare">扩图对比</a>
+          <a class="secondary-button" href="/canvas">Canvas</a>
         </nav>
       </div>
     </header>
@@ -44,9 +47,40 @@
       </section>
     </main>
 
+    <template id="benchmarkSamplesPageTemplate">
+      <link rel="stylesheet" href="/static/styles.css?v=20261112-samples-page-1" />
+      <link rel="stylesheet" href="/static/workbench.css?v=20261120-video-1" />
+      <link rel="stylesheet" href="/static/benchmark-image-viewer.css?v=1" />
+      <link rel="stylesheet" href="/static/benchmark-samples-page.css?v=4" />
+      <main id="benchmarkSamplesPage" class="sample-page">
+        <header class="sample-page-header"><div><p>Benchmark · 筛选样本</p><h1 id="benchmarkDialogTitle"></h1></div><button type="button" class="secondary-button" data-close-samples>返回工作台</button></header>
+        <section class="sample-page-controls" aria-label="筛选条件">
+          <div class="sample-filter-toolbar">
+            <select id="sampleGroupFilter" aria-label="选择 Benchmark 子集" hidden><option value="">全部子集</option></select>
+            <select id="sampleSubsetFilter" aria-label="选择子集内的测试集" hidden><option value="">全部测试集</option></select>
+            <input id="sampleSearch" type="search" placeholder="ID、标题或指令" aria-label="搜索样本" />
+            <select id="sampleTaskFilter" aria-label="筛选任务类型"><option value="">全部任务</option><option value="T2I">T2I</option><option value="TI2I">TI2I</option><option value="MultiReference">多参考图</option><option value="Relighting">单图重打光</option><option value="LightGuidedRelighting">光源引导的重打光</option><option value="LightGuidedVideoRelighting">光源引导的视频重打光</option><option value="BackgroundRelighting">背景条件重打光</option><option value="CanvasEdit">画布多对象编辑</option><option value="Outpainting">扩图</option></select>
+            <select id="sampleReferenceFilter" aria-label="筛选参考 GT 或结果" title="包括数据集 GT 和模型参考结果；输入原图不计入"><option value="">全部参考情况</option><option value="with">包含参考 GT / 结果</option><option value="without">不含参考 GT / 结果</option></select>
+          </div>
+          <div class="sample-filter-toolbar"><button id="onlyFilteredSamplesBtn" type="button" class="text-button" title="只保留当前筛选结果，取消其他样本的选择；包含其他页" hidden>仅选当前筛选结果</button><button id="allBenchmarkSamplesBtn" type="button" class="text-button" title="选择当前筛选结果，包含其他页">全选</button><button id="clearBenchmarkSamplesBtn" type="button" class="text-button" title="取消选择当前筛选结果，包含其他页">清空</button><span id="sampleCount"></span><span id="sampleFilterCount"></span></div>
+        </section>
+        <p id="benchmarkFilterError" class="inline-error" role="alert"></p>
+        <section id="sampleList" class="sample-list" aria-label="Benchmark 样本"></section>
+        <footer class="sample-page-footer"><nav class="sample-filter-pagination"><button id="prevSamplesBtn" type="button" class="secondary-button">上一页</button><span id="samplePageLabel">1 / 1</span><button id="nextSamplesBtn" type="button" class="secondary-button">下一页</button></nav><div class="sample-page-actions"><button type="button" class="secondary-button" data-close-samples>取消</button><button id="applyBenchmarkSamplesBtn" type="button" class="primary-button compact">应用并返回</button></div></footer>
+      </main>
+    <dialog id="benchmarkImageDialog" class="benchmark-image-dialog" aria-labelledby="benchmarkImageTitle">
+      <div class="benchmark-image-header"><strong id="benchmarkImageTitle">样本图像</strong><button id="closeBenchmarkImageBtn" class="secondary-button" type="button" aria-label="关闭图像预览">关闭 ×</button></div>
+      <div class="benchmark-image-toolbar"><div id="benchmarkImageTabs" class="benchmark-image-tabs" role="group" aria-label="切换输入图"></div><label>缩放<select id="benchmarkImageZoom" aria-label="预览缩放"><option value="1">适应整图</option><option value="1.5">放大 1.5 倍</option><option value="2">放大 2 倍</option><option value="actual">原始尺寸</option></select></label></div>
+      <div id="benchmarkImageStage" class="benchmark-image-stage"><img id="benchmarkPreviewImage" alt="样本输入图像" hidden /></div>
+      <div class="benchmark-image-footer"><button id="benchmarkPrevImage" type="button" class="secondary-button">← 上一张</button><output id="benchmarkImageDetails" aria-live="polite"></output><button id="benchmarkNextImage" type="button" class="secondary-button">下一张 →</button></div>
+      <p id="benchmarkImageError" class="inline-error" role="alert"></p><p id="benchmarkImagePrompt" class="benchmark-image-prompt"></p>
+    </dialog>
+    </template>
     <template id="workspaceTemplate">
-      <link rel="stylesheet" href="/static/styles.css?v=20261019-7" />
-      <link rel="stylesheet" href="/static/workbench.css?v=11" />
+      <link rel="stylesheet" href="/static/benchmark-image-viewer.css?v=1" />
+      <link rel="stylesheet" href="/static/canvas-editor.css?v=3" />
+      <link rel="stylesheet" href="/static/styles.css?v=20261112-samples-page-1" />
+      <link rel="stylesheet" href="/static/workbench.css?v=20261125-benchmark-folders-1" />
       <section class="workspace-grid">
         <article class="panel pipeline-panel">
           <div class="section-heading">
@@ -77,6 +111,11 @@
                   <option value="T2I">T2I · 文生图</option>
                   <option value="TI2I">TI2I · 文本 + 单图</option>
                   <option value="MultiReference">多参考图生成</option>
+                  <option value="Relighting">Relighting · 单图重打光</option>
+                  <option value="LightGuidedRelighting">光源引导的重打光（位置 / 颜色 / 亮度）</option>
+                  <option value="LightGuidedVideoRelighting">光源引导的视频重打光（上传 / 摄像头）</option>
+                  <option value="BackgroundRelighting">背景条件重打光 · 前景＋背景</option>
+                  <option value="CanvasEdit">CanvasEdit · 画布多对象编辑</option>
                   <option value="Outpainting">Outpainting · 扩图</option>
                 </select>
               </label>
@@ -85,6 +124,7 @@
                 <input id="seedInput" type="number" value="42" />
               </label>
             </div>
+            <label id="relightOptions" class="field hidden"><span>光照方向偏好（初始状态）</span><select id="relightSource"><option value="None">None · 不指定</option><option value="Left Light">Left Light · 左侧</option><option value="Right Light">Right Light · 右侧</option><option value="Top Light">Top Light · 上方</option><option value="Bottom Light">Bottom Light · 下方</option></select></label>
             <section id="imageUploadField" class="reference-workspace hidden" aria-label="参考图管理">
               <div class="reference-heading">
                 <strong id="uploadLabel">输入图像</strong>
@@ -95,6 +135,7 @@
                 <div class="reference-library">
                   <div id="referenceSlots" class="reference-slots" aria-label="参考图槽位"></div>
                   <div class="reference-footer"><span id="referenceCount" aria-live="polite">已上传 0/1 张参考图</span><button id="clearImagesBtn" type="button" class="text-button danger-text" disabled>清空</button></div>
+                  <span id="canvasStatus" class="canvas-input-status hidden" aria-live="polite"></span>
                 </div>
                 <div id="referencePreview" class="reference-preview"><span>点击添加图片<br />或拖拽到此处</span></div>
               </div>
@@ -137,23 +178,22 @@
         </aside>
       </section>
 
-    <dialog id="benchmarkSamplesDialog" class="yaml-dialog benchmark-samples-dialog" aria-labelledby="benchmarkDialogTitle">
-      <form method="dialog" class="dialog-card">
-        <div class="section-heading"><h2 id="benchmarkDialogTitle">筛选样本</h2><button class="icon-button" value="cancel" aria-label="关闭">×</button></div>
-        <div class="sample-filter-toolbar">
-          <input id="sampleSearch" type="search" placeholder="ID 或 Prompt" aria-label="搜索样本" />
-          <select id="sampleTaskFilter" aria-label="筛选任务类型"><option value="">全部任务</option><option value="T2I">T2I</option><option value="TI2I">TI2I</option><option value="MultiReference">多参考图</option></select>
-        </div>
-        <div class="sample-filter-toolbar">
-          <button id="allBenchmarkSamplesBtn" type="button" class="text-button" title="选择当前筛选结果，包含其他页">全选</button>
-          <button id="clearBenchmarkSamplesBtn" type="button" class="text-button" title="取消选择当前筛选结果，包含其他页">清空</button>
-          <span id="sampleCount"></span><span id="sampleFilterCount"></span>
-        </div>
-        <div id="sampleList" class="sample-list"></div>
-        <div class="sample-filter-pagination"><button id="prevSamplesBtn" type="button" class="secondary-button">上一页</button><span id="samplePageLabel">1 / 1</span><button id="nextSamplesBtn" type="button" class="secondary-button">下一页</button></div>
-        <p id="benchmarkFilterError" class="inline-error" role="alert"></p>
-        <div class="dialog-actions"><button class="secondary-button" value="cancel">取消</button><button id="applyBenchmarkSamplesBtn" type="button" class="primary-button compact">应用</button></div>
-      </form>
+    <dialog id="canvasDialog" class="canvas-dialog" aria-labelledby="canvasDialogTitle">
+      <div class="section-heading"><h2 id="canvasDialogTitle">画布指令 · 多对象编辑</h2><button id="canvasCancel" type="button" class="icon-button" aria-label="关闭画布">×</button></div>
+      <p class="canvas-help">按住 Ctrl / ⌘ 点击选择、拖动移动，松开后继续绘制。文字在图上点击输入、双击重编，右键完成，Enter 换行；Shift 画正圆/正方形或约束箭头方向。</p>
+      <div class="canvas-tools" role="toolbar" aria-label="绘制工具">
+        <button type="button" data-canvas-tool="select">选择 / 移动</button><button type="button" data-canvas-tool="ellipse">圈选</button><button type="button" data-canvas-tool="rect">框选</button><button type="button" data-canvas-tool="polygon">自由圈选</button><button type="button" data-canvas-tool="arrow">箭头</button><button type="button" data-canvas-tool="pen">画笔</button><button type="button" data-canvas-tool="text">文字</button>
+        <span id="canvasPalette" class="canvas-palette" role="group" aria-label="常用颜色">
+          <button type="button" data-canvas-color="#ef4444" title="红色" aria-label="红色" style="--swatch:#ef4444"></button><button type="button" data-canvas-color="#f97316" title="橙色" aria-label="橙色" style="--swatch:#f97316"></button><button type="button" data-canvas-color="#eab308" title="黄色" aria-label="黄色" style="--swatch:#eab308"></button><button type="button" data-canvas-color="#22c55e" title="绿色" aria-label="绿色" style="--swatch:#22c55e"></button><button type="button" data-canvas-color="#2563eb" title="蓝色" aria-label="蓝色" style="--swatch:#2563eb"></button><button type="button" data-canvas-color="#a855f7" title="紫色" aria-label="紫色" style="--swatch:#a855f7"></button><button type="button" data-canvas-color="#ffffff" title="白色" aria-label="白色" style="--swatch:#ffffff"></button><button type="button" data-canvas-color="#111827" title="黑色" aria-label="黑色" style="--swatch:#111827"></button>
+        </span>
+        <label>自定义色<input id="canvasColor" type="color" value="#ef4444" /></label><label>线宽<select id="canvasStroke"><option value="3">细</option><option value="5" selected>中</option><option value="8">粗</option></select></label>
+        <label>字体<select id="canvasFontFamily" aria-label="字体"><option value="default">默认字体</option><option value="sans">中文黑体</option><option value="serif">中文宋体</option><option value="handwriting">毛笔手写</option><option value="mono">等宽字体</option></select></label>
+        <label>字号<input id="canvasFontSize" type="number" min="10" max="100" value="30" aria-label="文字大小" /></label>
+      </div>
+      <div class="canvas-tools"><button id="canvasSelectAll" type="button">全选标注</button><button id="canvasDelete" type="button">删除所选</button><button id="canvasUndo" type="button">撤销</button><button id="canvasRedo" type="button">重做</button><button id="canvasClear" type="button">清空画布</button><label>缩放<select id="canvasZoom"><option value="1">适应整图</option><option value="1.5">放大 1.5 倍</option><option value="2">放大 2 倍</option><option value="actual">原始尺寸</option></select></label><button id="canvasExport" type="button">导出标注</button><label class="canvas-file-label">导入标注<input id="canvasImport" type="file" accept="application/json,.json" class="visually-hidden" /></label></div>
+      <div class="canvas-main"><div class="canvas-stage"><div id="canvasSurface" class="canvas-surface"><canvas id="drawingCanvas" tabindex="0" aria-label="绘制画布"></canvas><div id="canvasSelectionHandles" class="canvas-selection-handles"></div><textarea id="canvasInlineText" class="canvas-inline-text" aria-label="图中文字" maxlength="500" wrap="off" spellcheck="false" placeholder="输入文字" hidden></textarea></div></div><div id="canvasAnnotationList" class="canvas-annotations" aria-label="标注列表"></div></div>
+      <p id="canvasError" class="inline-error" role="alert"></p>
+      <div class="canvas-bottom"><span id="canvasSelectionCount"></span><div id="canvasSampleLoader" class="canvas-sample-loader" hidden><select id="canvasSampleSelect" aria-label="选择画布样例"><option value="">选择内置样例…</option></select><button id="loadCanvasSampleBtn" type="button" class="secondary-button">载入</button></div><button id="canvasApply" type="button" class="primary-button compact">应用画布指令</button></div>
     </dialog>
     <dialog id="yamlDialog" class="yaml-dialog">
       <form method="dialog" class="dialog-card">
@@ -183,8 +223,8 @@
     <div id="toast" class="toast" role="status"></div>
     </template>
     <template id="workspaceOutputTemplate">
-      <link rel="stylesheet" href="/static/styles.css?v=20261019-7" />
-      <link rel="stylesheet" href="/static/workbench.css?v=11" />
+      <link rel="stylesheet" href="/static/styles.css?v=20261112-samples-page-1" />
+      <link rel="stylesheet" href="/static/workbench.css?v=20261120-video-1" />
       <div class="workspace-output">
         <section id="progressSection" class="model-progress hidden">
           <div class="model-output-heading"><strong id="workspaceOutputTitle"></strong><span id="jobStatus" class="status-pill">等待</span></div>
@@ -203,8 +243,8 @@
       </div>
     </template>
     <template id="modelResultsTemplate">
-      <link rel="stylesheet" href="/static/styles.css?v=20261019-7" />
-      <link rel="stylesheet" href="/static/workbench.css?v=11" />
+      <link rel="stylesheet" href="/static/styles.css?v=20261112-samples-page-1" />
+      <link rel="stylesheet" href="/static/workbench.css?v=20261120-video-1" />
       <div class="workspace-output">
         <section id="resultsSection" class="model-results hidden">
           <div class="section-heading">
@@ -255,7 +295,6 @@
       </form>
     </dialog>
     <div id="appError" class="app-error hidden" role="alert"></div>
-    <script type="module" src="/static/app.js?v=20261025-2"></script>
+    <script type="module" src="/static/app.js?v=20261125-benchmark-folders-3"></script>
   </body>
 </html>
-

@@ -1,9 +1,18 @@
-import { mountBenchmarkPicker } from "./benchmark-picker.js?v=1";
+import { mountBenchmarkPicker } from "./benchmark-picker.js?v=14";
 import { mountResultViewer } from "./result-viewer.js?v=1";
+import { mountBenchmarkImageViewer } from "./benchmark-image-viewer.js?v=3";
+import { mountCanvasEditor } from "./canvas-editor.js?v=3";
+import { mountLiveLightVideo } from "./livelight-video.js?v=1";
+import { mountLiveLightControls } from "./livelight-controls.js?v=8";
 
 export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, outputHost, resultsHost) {
+  if (["ic_light_fc", "ic_light_fbc"].includes(initial.pipeline)) {
+    initial = { ...initial, pipeline: "ic_light", config: "default" };
+  }
   const root = host.attachShadow({ mode: "open" });
   root.append(document.querySelector("#workspaceTemplate").content.cloneNode(true));
+  root.append(document.querySelector("#benchmarkSamplesPageTemplate").content.querySelector("#benchmarkImageDialog").cloneNode(true));
+  const referenceViewer = mountBenchmarkImageViewer(root);
   const outputRoot = outputHost.attachShadow({ mode: "open" });
   outputRoot.append(document.querySelector("#workspaceOutputTemplate").content.cloneNode(true));
   const resultsRoot = resultsHost.attachShadow({ mode: "open" });
@@ -41,6 +50,34 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
     record.element.querySelector("img").src = saved.url;
     record.element.querySelector("button").title = saved.output_dir;
   });
+  const canvasEditor = mountCanvasEditor(root, {
+    changed: () => updateSummary(),
+    previewChanged: () => renderReferences(),
+    async loadSample(sample) {
+      const response = await fetch(sample.input_image_urls[0]);
+      if (!response.ok) throw new Error("无法读取样例原图");
+      const file = new File([await response.blob()], `${sample.id}.png`, { type: "image/png" });
+      clearReferences();
+      $("#taskType").value = "CanvasEdit";
+      updateTaskInputs();
+      await addReferenceFiles([file]);
+      await canvasEditor.setSource(state.references[0]);
+      canvasEditor.setDocument(sample.extra.canvas);
+      $("#promptInput").value = sample.prompt || "";
+      $("#widthInput").value = sample.width; $("#heightInput").value = sample.height;
+      updateSummary();
+    },
+  });
+  const videoInput = mountLiveLightVideo(root, {
+    initial: initial.video,
+    changed: () => updateSummary(),
+    loaded: () => { applyReferenceRatio(); updateSummary(); },
+  });
+  const liveLightEditor = mountLiveLightControls(root, {
+    initial: initial.livelight,
+    changed: () => updateSummary(),
+  });
+  root.querySelector("#liveLightControls").after(root.querySelector("#liveLightVideoInput"));
 
   function escapeHtml(value) {
     return String(value ?? "")
@@ -73,14 +110,28 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
 
   function applyPipelineDefaults(pipelineName) {
     const steps = Number(pipelineInfo(pipelineName)?.default_num_inference_steps);
+    if (pipelineName === "seedream_5_0" && $("#widthInput").value === "1024" && $("#heightInput").value === "1024") {
+      $("#widthInput").value = $("#heightInput").value = "2048";
+    }
     if (Number.isInteger(steps) && steps > 0) $("#stepsInput").value = String(steps);
+  }
+
+  function selectLightTask(pipelineName) {
+    // Migrate legacy LiveLight sessions and expose its controls on model selection.
+    if (pipelineName === "livelight") $("#taskType").value = "LightGuidedRelighting";
+    else if (pipelineName === "livelight_video") $("#taskType").value = "LightGuidedVideoRelighting";
+    else if (pipelineName === "ic_light" && !["Relighting", "BackgroundRelighting"].includes($("#taskType").value)) $("#taskType").value = "Relighting";
+    else if (["LightGuidedRelighting", "LightGuidedVideoRelighting"].includes($("#taskType").value) && !pipelineInfo(pipelineName)?.supported_tasks?.includes($("#taskType").value)) {
+      $("#taskType").value = pipelineInfo(pipelineName)?.supported_tasks?.[0] || "T2I";
+    }
+    updateTaskInputs();
   }
 
   function configStatus(card) {
     return card.temporaryStatus || pipelineInfo(card.pipeline)?.config_statuses?.[card.config] || null;
   }
 
-  const pipelineGroups = ["FLUX", "Qwen", "Outpainting", "Other", "Test"];
+  const pipelineGroups = ["FLUX", "Qwen", "Seedream", "Azure OpenAI", "Relighting", "Outpainting", "Other", "Test"];
 
   function pipelineGroup(info) {
     if (pipelineGroups.includes(info.group)) return info.group;
@@ -107,7 +158,7 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
       id: state.nextCardId++,
       pipeline: available?.name || state.bootstrap.pipelines[0]?.name || "",
       config: available?.configs?.includes(initial.config) ? initial.config : available?.configs?.[0] || "",
-      gpus: new Set(initial.gpus || (state.bootstrap.gpus[0] ? [state.bootstrap.gpus[0].id] : ["cpu"])),
+      gpus: new Set(available?.supported_devices?.join() === "cpu" ? ["cpu"] : initial.gpus || (state.bootstrap.gpus[0] ? [state.bootstrap.gpus[0].id] : ["cpu"])),
     });
     if (initial.fields?.stepsInput === undefined) {
       applyPipelineDefaults(state.pipelineCards.at(-1).pipeline);
@@ -141,9 +192,10 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
           ? `最多 ${info.max_reference_images} 张参考图`
           : "不支持参考图";
       const modelDetails = [info?.description, info?.parameter_size, (info?.supported_tasks || []).join(" · "), info?.reference_limit_note || referenceText].filter(Boolean).join("\n");
-      const devices = state.bootstrap.gpus.length
-        ? state.bootstrap.gpus.map((gpu) => `<label class="gpu-chip" title="${escapeHtml(gpu.name)} · 空闲 ${escapeHtml(gpu.memory_free_mb)} MB"><input type="checkbox" data-action="gpu" data-gpu="${gpu.id}" ${card.gpus.has(gpu.id) ? "checked" : ""}/> GPU ${gpu.id}</label>`).join("")
-        : `<label class="gpu-chip"><input type="checkbox" data-action="gpu" data-gpu="cpu" ${card.gpus.has("cpu") ? "checked" : ""}/> CPU</label>`;
+      const gpuDevices = (info?.supported_devices?.includes("cuda") ? state.bootstrap.gpus : []).map((gpu) => `<label class="gpu-chip" title="${escapeHtml(gpu.name)} · 空闲 ${escapeHtml(gpu.memory_free_mb)} MB"><input type="checkbox" data-action="gpu" data-gpu="${gpu.id}" ${card.gpus.has(gpu.id) ? "checked" : ""}/> GPU ${gpu.id}</label>`).join("");
+      const cpuDevice = (info?.supported_devices || []).includes("cpu") || !state.bootstrap.gpus.length
+        ? `<label class="gpu-chip"><input type="checkbox" data-action="gpu" data-gpu="cpu" ${card.gpus.has("cpu") ? "checked" : ""}/> CPU</label>` : "";
+      const devices = gpuDevices + cpuDevice;
       return `
         <div class="pipeline-card" data-card-id="${card.id}">
           <div class="pipeline-card-head">
@@ -181,11 +233,17 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
       }
       callbacks.remove?.();
     } else if (action === "pipeline") {
+      const wasCpuOnly = pipelineInfo(card.pipeline)?.supported_devices?.join() === "cpu";
       card.pipeline = target.value;
+      const devices = pipelineInfo(card.pipeline)?.supported_devices || [];
+      if (!devices.includes("cuda") && devices.includes("cpu")) card.gpus = new Set(["cpu"]);
+      else if (wasCpuOnly && !devices.includes("cpu") && state.bootstrap.gpus.length) card.gpus = new Set([state.bootstrap.gpus[0].id]);
       card.config = pipelineInfo(card.pipeline)?.configs?.[0] || "";
       delete card.temporaryYaml;
       delete card.temporaryStatus;
       applyPipelineDefaults(card.pipeline);
+      selectLightTask(card.pipeline);
+      applyReferenceRatio();
       renderPipelineCards();
     } else if (action === "config") {
       card.config = target.value;
@@ -286,16 +344,25 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
   function updateTaskInputs() {
     const task = $("#taskType").value;
     const field = $("#imageUploadField");
-    field.classList.toggle("hidden", task === "T2I");
-    $("#imageInput").multiple = task === "MultiReference";
-    $("#uploadLabel").textContent = task === "MultiReference" ? "参考图像（可多选）" : "输入图像";
+    field.classList.toggle("hidden", ["T2I", "LightGuidedVideoRelighting"].includes(task));
+    $("#imageInput").multiple = ["MultiReference", "BackgroundRelighting"].includes(task);
+    $("#uploadLabel").textContent = task === "BackgroundRelighting" ? "第 1 张：前景照片；第 2 张：目标背景" : ["Relighting", "LightGuidedRelighting"].includes(task) ? "需要重新打光的原图" : task === "MultiReference" ? "参考图像（可多选）" : "输入图像";
+    $("#relightOptions").classList.toggle("hidden", task !== "Relighting");
+    $("#canvasStatus").classList.toggle("hidden", task !== "CanvasEdit");
+    $("#promptInput").placeholder = task === "CanvasEdit" ? "可选：补充画布编辑要求；也可只使用画布圈选、箭头和文字" : "描述希望生成的图像……";
     renderReferences();
   }
 
   function referenceLimit() {
-    if (["TI2I", "Outpainting"].includes($("#taskType").value)) return 1;
+    if (["TI2I", "Outpainting", "CanvasEdit", "Relighting", "LightGuidedRelighting"].includes($("#taskType").value)) return 1;
+    if ($("#taskType").value === "BackgroundRelighting") return 2;
     const info = pipelineInfo(state.pipelineCards[0]?.pipeline);
     return info?.supported_tasks?.includes("MultiReference") ? info.max_reference_images : null;
+  }
+
+  function renderRemoveReference(index) {
+    const label = `删除参考图 ${index + 1}`;
+    return `<button type="button" class="delete-reference" data-remove-reference="${index}" aria-label="${label}" title="${label}">×</button>`;
   }
 
   function renderReferences() {
@@ -307,30 +374,50 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
       : Math.max(limit, count);
     state.activeReferenceIndex = Math.min(state.activeReferenceIndex, Math.max(0, count - 1));
     const active = state.references[state.activeReferenceIndex];
+    const editingCanvas = task === "CanvasEdit";
+    const displayedUrl = ref => editingCanvas ? canvasEditor.previewUrl(ref.url) || ref.url : ref.url;
     $("#referenceSlots").innerHTML = Array.from({ length: slots }, (_, index) => {
       const ref = state.references[index];
-      if (ref) return `<button type="button" class="reference-slot filled ${index === state.activeReferenceIndex ? "selected" : ""}" data-reference-index="${index}" aria-label="预览参考图 ${index + 1}" aria-pressed="${index === state.activeReferenceIndex}"><img src="${escapeHtml(ref.url)}" alt="${escapeHtml(ref.file.name)}" /><span class="reference-index">${index + 1}</span></button>`;
+      if (ref) {
+        return `<div class="reference-tile">
+          <button type="button" class="reference-slot filled ${index === state.activeReferenceIndex ? "selected" : ""}" data-reference-index="${index}" aria-label="${editingCanvas ? "编辑画布" : "预览参考图"} ${index + 1}" title="${editingCanvas ? "点击图片编辑画布" : "预览图片"}" aria-pressed="${index === state.activeReferenceIndex}"><img src="${escapeHtml(displayedUrl(ref))}" alt="${escapeHtml(ref.file.name)}" /><span class="reference-index">${index + 1}</span></button>
+          ${renderRemoveReference(index)}
+        </div>`;
+      }
       return `<button type="button" class="reference-slot add" data-add-reference aria-label="添加参考图"><strong>＋</strong><span>添加图片</span></button>`;
     }).join("");
     $("#referenceCount").textContent = `已上传 ${count}${limit === null ? "" : "/" + limit} 张参考图`;
     $("#clearImagesBtn").disabled = !count || state.submitting || state.importingReferences;
     $("#referencePreview").innerHTML = active
-      ? `<img src="${escapeHtml(active.url)}" alt="参考图 ${state.activeReferenceIndex + 1} 预览" /><span class="reference-index">${state.activeReferenceIndex + 1}</span><button type="button" class="delete-reference" data-remove-reference="${state.activeReferenceIndex}" aria-label="删除当前参考图">删除</button><span class="reference-filename">${escapeHtml(active.file.name)}</span>`
+      ? `<button type="button" class="${editingCanvas ? "canvas-preview-open" : "reference-preview-open"}" ${editingCanvas ? 'data-edit-canvas aria-label="编辑画布预览" title="点击图片编辑画布"' : 'data-preview-reference aria-label="放大预览原图" title="放大预览原图"'}><img src="${escapeHtml(displayedUrl(active))}" alt="参考图 ${state.activeReferenceIndex + 1} 预览" />${editingCanvas ? '<span class="canvas-edit-hint">点击编辑</span>' : ""}</button><span class="reference-index">${state.activeReferenceIndex + 1}</span>${renderRemoveReference(state.activeReferenceIndex)}<span class="reference-filename">${escapeHtml(active.file.name)}</span>`
       : '<button type="button" class="preview-empty" data-add-reference>＋<span>添加参考图<br />也可拖拽到此处</span></button>';
-    $("#imageDropZone").classList.toggle("single-reference", ["TI2I", "Outpainting"].includes(task));
+    $("#referencePreview").classList.toggle("canvas-editable", editingCanvas);
+    $("#imageDropZone").classList.toggle("single-reference", ["TI2I", "Outpainting", "CanvasEdit", "Relighting", "LightGuidedRelighting"].includes(task));
+    canvasEditor.setSource(state.references[0]);
+  }
+
+  function previewReference() {
+    if (!state.references.length) return;
+    referenceViewer.open({
+      id: "输入图像",
+      preview_images: state.references.map(ref => ({ url: ref.url, label: ref.file.name })),
+    }, state.activeReferenceIndex);
   }
 
   function applyReferenceRatio() {
     if (!$("#autoRatioInput").checked || $("#taskType").value === "T2I") return;
-    const ref = state.references[state.activeReferenceIndex];
+    const videoTask = $("#taskType").value === "LightGuidedVideoRelighting";
+    const relighting = videoTask || ["Relighting", "LightGuidedRelighting", "BackgroundRelighting"].includes($("#taskType").value);
+    const ref = videoTask ? videoInput.source() : state.references[relighting ? 0 : state.activeReferenceIndex];
     if (!ref) return;
     if ($("#taskType").value === "Outpainting") {
       $("#widthInput").value = Math.min(4096, Math.max(ref.width + 16, Math.ceil(ref.width * 1.5 / 16) * 16));
       $("#heightInput").value = Math.min(4096, Math.max(ref.height + 16, Math.ceil(ref.height * 1.5 / 16) * 16));
     } else {
-      const scale = 1024 / Math.max(ref.width, ref.height);
-      $("#widthInput").value = Math.max(64, Math.round(ref.width * scale / 16) * 16);
-      $("#heightInput").value = Math.max(64, Math.round(ref.height * scale / 16) * 16);
+      const grid = relighting ? 64 : 16;
+      const scale = (videoTask ? 512 : relighting ? 640 : 1024) / Math.max(ref.width, ref.height);
+      $("#widthInput").value = Math.max(64, Math.round(ref.width * scale / grid) * grid);
+      $("#heightInput").value = Math.max(64, Math.round(ref.height * scale / grid) * grid);
     }
   }
 
@@ -378,6 +465,7 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
 
   function clearReferences() {
     if (state.submitting || state.importingReferences) return;
+    referenceViewer.close();
     for (const ref of state.references) URL.revokeObjectURL(ref.url);
     state.references = [];
     state.activeReferenceIndex = 0;
@@ -394,10 +482,43 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
     return new Set(benchmarkPicker.selectedSamples().map((sample) => sample.task_type));
   }
 
+  function promptIsOptional() {
+    return $("#taskType").value === "CanvasEdit" || (
+      state.pipelineCards.length > 0 && state.pipelineCards.every(
+        (card) => pipelineInfo(card.pipeline)?.requires_prompt === false
+      )
+    );
+  }
+
+  function liveLightCard() {
+    const task = $("#taskType").value;
+    return ["LightGuidedRelighting", "LightGuidedVideoRelighting"].includes(task)
+      ? state.pipelineCards.find(card => card.pipeline === (task === "LightGuidedVideoRelighting" ? "livelight_video" : "livelight")) : null;
+  }
+
   function updateSummary() {
     const pipelines = state.pipelineCards.filter((card) => card.pipeline && card.config && card.gpus.size);
     const samples = sampleCount();
     const requestedTasks = requestedTaskTypes();
+    const liveCard = liveLightCard();
+    const videoTask = $("#taskType").value === "LightGuidedVideoRelighting";
+    videoInput.setVisible(state.mode === "custom" && videoTask);
+    liveLightEditor.setContext({
+      visible: state.mode === "custom" && Boolean(liveCard),
+      source: videoTask ? videoInput.source() : state.references[0],
+      configName: liveCard ? `${liveCard.pipeline}/${liveCard.config}` : null,
+      config: liveCard ? configStatus(liveCard)?.lighting_defaults : null,
+    });
+    $("#relightOptions").classList.toggle("hidden", $("#taskType").value !== "Relighting" || (
+      Boolean(liveCard) && state.pipelineCards.every(card => card.pipeline === "livelight")
+    ));
+    const promptOptional = promptIsOptional();
+    $('label[for="promptInput"]').textContent = promptOptional ? "说明（可选）" : "Prompt";
+    if ($("#taskType").value !== "CanvasEdit") {
+      $("#promptInput").placeholder = promptOptional
+        ? "可选：填写本次任务的说明"
+        : "描述希望生成的图像……";
+    }
     const incompatible = pipelines
       .map((card) => {
         const supported = new Set(pipelineInfo(card.pipeline)?.supported_tasks || []);
@@ -427,7 +548,7 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
         if (limit === null || limit === undefined) return null;
         const selected = state.mode === "benchmark"
           ? benchmarkPicker.selectedSamples()
-          : [{ id: "自定义样本", input_images: $("#taskType").value === "T2I" ? [] : state.references }];
+          : [{ id: "自定义样本", input_images: ["T2I", "LightGuidedVideoRelighting"].includes($("#taskType").value) ? [] : $("#taskType").value === "CanvasEdit" && state.references.length ? [state.references[0], state.references[0]] : state.references }];
         const exceeded = selected.filter((sample) => (sample.input_images || []).length > limit);
         return exceeded.length ? `${card.pipeline} 最多 ${limit} 张参考图（${exceeded[0].id} 已超限）` : null;
       })
@@ -437,9 +558,22 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
       customBlockers.push(...benchmarkPicker.blockers());
     }
     if (state.mode === "custom") {
-      if (!$("#promptInput").value.trim()) customBlockers.push("请输入 Prompt");
+      if (videoTask) {
+        customBlockers.push(...videoInput.blockers());
+        if (Math.max(Number($("#widthInput").value), Number($("#heightInput").value)) > 640) customBlockers.push("视频宽高不能超过640");
+        if (Number($("#stepsInput").value) !== 4) customBlockers.push("LiveLight视频使用4步推理");
+      }
+      if (!promptOptional && !$("#promptInput").value.trim()) customBlockers.push("请输入 Prompt");
+      if ($("#taskType").value === "CanvasEdit") {
+        if (state.references.length !== 1) customBlockers.push("画布编辑需要 1 张干净原图");
+        if (!canvasEditor.valid()) customBlockers.push("请打开画布并应用圈选或箭头标注；原图宽高应在 64–4096 之间");
+      }
       if ($("#taskType").value === "TI2I" && state.references.length !== 1) customBlockers.push("单图任务需要且只能使用 1 张参考图");
       if ($("#taskType").value === "MultiReference" && state.references.length < 2) customBlockers.push("多参考图任务至少需要 2 张图片");
+      if ($("#taskType").value === "Relighting" && state.references.length !== 1) customBlockers.push("单图重打光需要 1 张原图");
+      if ($("#taskType").value === "LightGuidedRelighting" && state.references.length !== 1) customBlockers.push("光源引导的重打光需要 1 张原图");
+      if ($("#taskType").value === "BackgroundRelighting" && state.references.length !== 2) customBlockers.push("背景重打光需要 2 张图：先前景、后背景");
+      if (["Relighting", "LightGuidedRelighting", "LightGuidedVideoRelighting", "BackgroundRelighting"].includes($("#taskType").value) && (Number($("#widthInput").value) % 64 || Number($("#heightInput").value) % 64)) customBlockers.push("重打光宽高需为 64 的倍数");
       if ($("#taskType").value === "Outpainting") {
         if (state.references.length !== 1) customBlockers.push("扩图任务需要且只能使用 1 张输入图");
         const ref = state.references[0];
@@ -456,11 +590,17 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
     $("#runBtn").title = blockers.join("；");
     const selectedBenchmarks = benchmarkPicker.selections().map((item) => item.name);
     $("#outputLocation").textContent = `output/gen/${state.pipelineCards[0]?.pipeline || "{pipeline}"}/${state.mode === "custom" ? "users" : selectedBenchmarks.join(", ") || "{benchmark}"}/`;
+    if (videoTask) $("#saveImagesInput").checked = true;
     $("#outputLocationField").hidden = !$("#saveImagesInput").checked;
-    $("#saveImagesInput").disabled = busy;
+    $("#saveImagesInput").disabled = busy || videoTask;
+    const saveLabel = $("#saveImagesInput").parentElement;
+    saveLabel.lastChild.textContent = videoTask ? "保存视频" : "保存图像";
+    videoInput.setDisabled(busy);
     $("#pipelineFields").disabled = busy;
     $("#inputFields").disabled = busy;
     benchmarkPicker.setDisabled(busy);
+    canvasEditor.setDisabled(busy);
+    liveLightEditor.setDisabled(busy);
     $$(".mode-btn").forEach((button) => { button.disabled = busy; });
     $("#newPipelineBtn").disabled = busy;
     callbacks.changed?.();
@@ -468,10 +608,10 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
 
   async function uploadCustomImages() {
     const task = $("#taskType").value;
-    if (task === "T2I") return [];
+    if (["T2I", "LightGuidedVideoRelighting"].includes(task)) return [];
     const files = state.references.map((ref) => ref.file);
     if (!files.length) throw new Error("当前任务类型需要输入图像");
-    if (["TI2I", "Outpainting"].includes(task) && files.length !== 1) throw new Error(`${task} 需要且只能选择一张图像`);
+    if (["TI2I", "Outpainting", "CanvasEdit", "Relighting", "LightGuidedRelighting"].includes(task) && files.length !== 1) throw new Error(`${task} 需要且只能选择一张图像`);
     if (task === "MultiReference" && files.length < 2) throw new Error("多参考图任务至少需要两张图片");
     const uploaded = [];
     for (const file of files) {
@@ -479,7 +619,25 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
       body.append("file", file);
       uploaded.push(await api("/api/uploads", { method: "POST", body }));
     }
+    state.references.forEach((ref, index) => { ref.uploaded = uploaded[index]; });
+    if (task === "CanvasEdit") {
+      if (!canvasEditor.valid()) throw new Error("请先应用画布标注");
+      const rendered = await api("/api/canvas/render", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ source_path: uploaded[0].path, canvas: canvasEditor.value() }) });
+      return rendered.input_images;
+    }
     return uploaded.map((item) => item.path);
+  }
+
+  function customExtra(task, reference, width, height) {
+    if (task === "LightGuidedVideoRelighting") return { relighting: liveLightEditor.value(), video: { fps: videoInput.fps() } };
+    if (task === "LightGuidedRelighting") return { relighting: liveLightEditor.value() };
+    if (task === "Relighting") return { ic_light: { light_source: $("#relightSource").value } };
+    if (task === "CanvasEdit") return { canvas: canvasEditor.value(), canvas_protocol: "source-and-annotated-v1" };
+    if (task === "Outpainting" && reference) {
+      const left = Math.floor((width - reference.width) / 2), top = Math.floor((height - reference.height) / 2);
+      return { input_box: [left, top, left + reference.width, top + reference.height] };
+    }
+    return {};
   }
 
   async function startJob() {
@@ -502,8 +660,8 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
       };
       if (state.mode === "custom") {
         const prompt = $("#promptInput").value.trim();
-        if (!prompt) throw new Error("请输入 Prompt");
         const task = $("#taskType").value;
+        if (!prompt && !promptIsOptional()) throw new Error("请输入 Prompt");
         const reference = state.references[0];
         const width = Number($("#widthInput").value);
         const height = Number($("#heightInput").value);
@@ -513,11 +671,12 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
           prompt,
           negative_prompt: $("#negativePromptInput").value.trim(),
           input_images: await uploadCustomImages(),
+          ...(task === "LightGuidedVideoRelighting" ? {input_videos: [videoInput.value().path]} : {}),
           seed: $("#seedInput").value === "" ? null : Number($("#seedInput").value),
           width,
           height,
           num_inference_steps: Number($("#stepsInput").value),
-          extra: task === "Outpainting" && reference ? { input_box: [Math.floor((width - reference.width) / 2), Math.floor((height - reference.height) / 2), Math.floor((width - reference.width) / 2) + reference.width, Math.floor((height - reference.height) / 2) + reference.height] } : {},
+          extra: customExtra(task, reference, width, height),
         }];
       }
       const job = await api("/api/jobs", {
@@ -529,6 +688,7 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
       state.lastJobId = job.id;
       state.lastJobPipeline = payload.pipelines[0].pipeline;
       state.lastJobConfig = payload.pipelines[0].config_name;
+      stopResultVideos();
       state.displayedImages.clear();
       state.resultGroups.clear();
       state.manuallySavedImages.clear();
@@ -637,8 +797,24 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
     return `平均每样本 ${known ? durationLabel(seconds) : "—"}`;
   }
 
+  function stopResultVideos() {
+    for (const video of resultsRoot.querySelectorAll("video")) {
+      video.pause(); video.removeAttribute("src"); video.load();
+    }
+  }
+
   function renderResults(results) {
     for (const result of results) {
+      if (result.video_urls?.length) {
+        result.video_urls.forEach((url, index) => {
+          const key = `${state.lastJob?.id || state.lastJobId}:${result.unit_id}:video:${index}`;
+          if (state.displayedImages.has(key)) return;
+          const element = document.createElement("article"); element.className = "video-result-card";
+          element.innerHTML = `<video controls playsinline preload="metadata" src="${escapeHtml(url)}" poster="${escapeHtml(result.image_urls?.[0] || "")}"></video><footer><strong>LiveLight 视频重打光</strong><a class="secondary-button" href="${escapeHtml(url)}" download="livelight.mp4">下载视频</a></footer>`;
+          state.displayedImages.set(key, {element, url}); $("#resultGallery").append(element);
+        });
+        continue;
+      }
       const outpainting = result.request?.task_type === "Outpainting";
       let resultContainer = $("#resultGallery");
       if (outpainting) {
@@ -720,25 +896,40 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
     $("#pipelineCards").addEventListener("click", handlePipelineCardEvent);
     $("#pipelineCards").addEventListener("change", handlePipelineCardEvent);
     $$(".mode-btn").forEach((button) => button.addEventListener("click", () => setMode(button.dataset.mode)));
-    $("#taskType").addEventListener("change", () => { updateTaskInputs(); applyReferenceRatio(); updateSummary(); });
+    $("#taskType").addEventListener("change", () => {
+      const task = $("#taskType").value, card = state.pipelineCards[0];
+      const target = task === "LightGuidedVideoRelighting" ? "livelight_video" : task === "LightGuidedRelighting" ? "livelight" : null;
+      if (target && pipelineInfo(target) && card && card.pipeline !== target) {
+        card.pipeline = target; card.config = pipelineInfo(target).configs?.[0] || "";
+        delete card.temporaryYaml; delete card.temporaryStatus; applyPipelineDefaults(target); renderPipelineCards();
+      }
+      updateTaskInputs(); applyReferenceRatio(); updateSummary();
+    });
     $("#imageInput").addEventListener("change", (event) => addReferenceFiles([...event.target.files]));
     $("#imageUploadField").addEventListener("click", (event) => {
       if (state.submitting || state.importingReferences) return;
+      const remove = event.target.closest("[data-remove-reference]");
+      if (remove) {
+        const index = Number(remove.dataset.removeReference);
+        const [ref] = state.references.splice(index, 1);
+        if (ref) URL.revokeObjectURL(ref.url);
+        if (index < state.activeReferenceIndex) state.activeReferenceIndex -= 1;
+        renderReferences();
+        applyReferenceRatio();
+        updateSummary();
+        return;
+      }
       if (event.target.closest("[data-add-reference]")) $("#imageInput").click();
       const thumbnail = event.target.closest("[data-reference-index]");
       if (thumbnail) {
         state.activeReferenceIndex = Number(thumbnail.dataset.referenceIndex);
         renderReferences();
         applyReferenceRatio();
+        if ($("#taskType").value === "CanvasEdit") canvasEditor.open();
+        else previewReference();
       }
-      const remove = event.target.closest("[data-remove-reference]");
-      if (remove) {
-        const [ref] = state.references.splice(Number(remove.dataset.removeReference), 1);
-        if (ref) URL.revokeObjectURL(ref.url);
-        renderReferences();
-        applyReferenceRatio();
-        updateSummary();
-      }
+      if (event.target.closest("[data-preview-reference]")) previewReference();
+      if (event.target.closest("[data-edit-canvas]")) canvasEditor.open();
     });
     $("#clearImagesBtn").addEventListener("click", clearReferences);
     $("#autoRatioInput").addEventListener("change", applyReferenceRatio);
@@ -784,6 +975,7 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
       else element.value = String(value);
     }
     addPipelineCard();
+    if (["livelight", "ic_light"].includes(state.pipelineCards[0]?.pipeline)) selectLightTask(state.pipelineCards[0].pipeline);
     updateTaskInputs();
     setMode(initial.mode === "benchmark" ? "benchmark" : "custom");
     try {
@@ -791,10 +983,23 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
       if (state.disposed) return;
       if (initial.referenceFiles?.length) {
         await addReferenceFiles(initial.referenceFiles);
+        await canvasEditor.setSource(state.references[0]);
+        if (initial.canvas) canvasEditor.setDocument(initial.canvas);
         // Preserve explicitly entered dimensions even when auto-ratio is enabled.
         for (const name of ["widthInput", "heightInput"]) {
           if (initial.fields?.[name] !== undefined) $("#" + name).value = initial.fields[name];
         }
+      }
+      if (!initial.referenceFiles?.length && initial.savedReferences?.length && ($("#taskType").value === "CanvasEdit" || liveLightCard())) {
+        const files = await Promise.all(initial.savedReferences.map(async ref => {
+          const response = await fetch(ref.url);
+          if (!response.ok) throw new Error("已保存的原图不可用，请重新上传");
+          return new File([await response.blob()], ref.name || "source.png", { type: "image/png" });
+        }));
+        await addReferenceFiles(files);
+        state.references.forEach((ref, i) => { ref.uploaded = initial.savedReferences[i]; });
+        if (initial.canvas) canvasEditor.setDocument(initial.canvas);
+        for (const name of ["widthInput", "heightInput"]) if (initial.fields?.[name] !== undefined) $("#" + name).value = initial.fields[name];
       }
       if (initial.jobId) {
         const job = state.bootstrap.jobs?.find((item) => item.id === initial.jobId)
@@ -828,8 +1033,8 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
       await controlJob(action);
     },
     cloneInputs() {
-      const { mode, benchmarks, fields } = this.snapshot();
-      return { mode, benchmarks, fields, referenceFiles: state.references.map((ref) => ref.file) };
+      const { mode, benchmarks, fields, livelight, video } = this.snapshot();
+      return { mode, benchmarks, fields, livelight, video, canvas: canvasEditor.value(), referenceFiles: state.references.map((ref) => ref.file) };
     },
     updatePipelines(pipelines, selectedName) {
       state.bootstrap = { ...state.bootstrap, pipelines };
@@ -846,7 +1051,7 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
       const card = state.pipelineCards[0];
       if (!card) return null;
       const fields = {};
-      for (const name of ["taskType", "seedInput", "promptInput", "negativePromptInput", "widthInput", "heightInput", "stepsInput", "autoRatioInput", "saveImagesInput"]) {
+      for (const name of ["taskType", "relightSource", "seedInput", "promptInput", "negativePromptInput", "widthInput", "heightInput", "stepsInput", "autoRatioInput", "saveImagesInput"]) {
         const element = $("#" + name);
         fields[name] = element.type === "checkbox" ? element.checked : element.value;
       }
@@ -862,16 +1067,24 @@ export function mountWorkspace(host, bootstrap, initial = {}, callbacks = {}, ou
         jobPipeline: state.lastJobPipeline,
         jobConfig: state.lastJobConfig,
         fields,
+        canvas: canvasEditor.value(),
+        livelight: liveLightEditor.snapshot(),
+        video: videoInput.snapshot(),
+        savedReferences: ($("#taskType").value === "CanvasEdit" || liveLightCard()) ? state.references.filter(ref => ref.uploaded?.url).map(ref => ({ ...ref.uploaded, name: ref.file.name })) : [],
       };
     },
     dispose() {
       state.disposed = true;
       benchmarkPicker.dispose();
+      canvasEditor.dispose();
+      liveLightEditor.dispose();
+      videoInput.dispose();
+      stopResultVideos();
       state.eventSource?.close();
       resultViewer.dispose();
+      referenceViewer.dispose();
       clearTimeout(toastTimer);
       for (const ref of state.references) URL.revokeObjectURL(ref.url);
     },
   };
   }
-

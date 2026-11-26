@@ -1,10 +1,10 @@
-external_python: /home/xianxiaole/miniconda3/envs/yankai_outpainting/bin/python
+external_python: ${OUTPAINTING_PYTHON}
 cpu_offload: false
-research_path: /home/xianxiaole/Code/yankai/projects/pythonlearn/Image-Generate-Filed/Outpainting/research/BlouOut/BlueOut
-global_checkpoint: /home/xianxiaole/Code/yankai/projects/Data/Model/Outpainting/BlueOut/stage1_global_unet.pt
-main_checkpoint: /home/xianxiaole/Code/yankai/projects/Data/Model/Outpainting/BlueOut/stage2_main_adapters.pt
-base_model: /home/xianxiaole/Code/yankai/projects/Data/Model/Outpainting/stable-diffusion-v1.5-inpainting
-instdiff_model: /home/xianxiaole/Code/yankai/projects/Data/Model/Outpainting/instancediffusion_sd15
+research_path: ${OUTPAINTING_ROOT}/research/BlouOut/BlueOut
+global_checkpoint: ${OUTPAINTING_MODEL_ROOT}/BlueOut/stage1_global_unet.pt
+main_checkpoint: ${OUTPAINTING_MODEL_ROOT}/BlueOut/stage2_main_adapters.pt
+base_model: ${OUTPAINTING_MODEL_ROOT}/stable-diffusion-v1.5-inpainting
+instdiff_model: ${OUTPAINTING_MODEL_ROOT}/instancediffusion_sd15
 precision: fp16
 guidance_scale: 3.0
 eta: 0.0

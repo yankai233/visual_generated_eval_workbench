@@ -92,10 +92,22 @@ class DiffusersPipelineAdapter(BaseGenerationPipeline):
     def from_pretrained(
         cls, config: Mapping[str, Any], device: str
     ) -> "DiffusersPipelineAdapter":
-        if not device.startswith("cuda"):
-            raise RuntimeError(f"{cls.display_name} 当前只允许在 CUDA 设备上运行")
+        device_type = device.partition(":")[0]
+        if device_type not in cls.supported_devices:
+            raise RuntimeError(f"{cls.display_name} 不支持运行设备: {device}")
         import diffusers
         import torch
+
+        # CPU execution keeps weights on the CPU; CUDA offload hooks must never
+        # be installed, including when reusing a GPU config with offload enabled.
+        device_config = dict(config)
+        if device_type == "cpu":
+            device_config["cpu_offload"] = False
+            if "cpu_threads" in config:
+                threads = int(config["cpu_threads"])
+                if threads < 1:
+                    raise ValueError("cpu_threads 必须为正整数")
+                torch.set_num_threads(threads)
 
         pipeline_class = getattr(diffusers, cls.diffusers_class_name, None)
         if pipeline_class is None:
@@ -106,7 +118,7 @@ class DiffusersPipelineAdapter(BaseGenerationPipeline):
         dtype = cls._torch_dtype(torch, str(config.get("torch_dtype", "bfloat16")))
         if cls.modular_pipeline:
             components_manager = cls.create_cpu_offload_manager(
-                config, diffusers.ComponentsManager
+                device_config, diffusers.ComponentsManager
             )
             pipe = pipeline_class.from_pretrained(
                 str(model_path),
@@ -114,6 +126,12 @@ class DiffusersPipelineAdapter(BaseGenerationPipeline):
                 components_manager=components_manager,
             )
             cls._configure_modular_blocks(pipe, config)
+            component_dtypes = config.get("component_dtypes", {})
+            if component_dtypes:
+                dtype = {"default": dtype, **{
+                    name: cls._torch_dtype(torch, value)
+                    for name, value in component_dtypes.items()
+                }}
             pipe.load_components(
                 names=cls._active_modular_component_names(pipe),
                 dtype=dtype,
@@ -126,10 +144,10 @@ class DiffusersPipelineAdapter(BaseGenerationPipeline):
                 torch_dtype=dtype,
                 local_files_only=bool(config.get("local_files_only", True)),
             )
-        cls.configure_model_device(pipe, config, device)
+        cls.configure_model_device(pipe, device_config, device)
         if hasattr(pipe, "set_progress_bar_config"):
             pipe.set_progress_bar_config(disable=True)
-        return cls(pipe, config, device)
+        return cls(pipe, device_config, device)
 
     def _prepare_images(self, paths: list[Path]) -> list[Image.Image]:
         images: list[Image.Image] = []
@@ -263,6 +281,9 @@ class DiffusersPipelineAdapter(BaseGenerationPipeline):
         if request.input_images:
             images = self._prepare_images(request.input_images)
             kwargs["image"] = images[0] if request.task_type == "TI2I" else images
+        if request.task_type == "CanvasEdit":
+            from src.data.canvas import canvas_baseline_prompt
+            kwargs["prompt"] = canvas_baseline_prompt(request.prompt)
         return kwargs
 
     def __call__(
@@ -292,10 +313,14 @@ class DiffusersPipelineAdapter(BaseGenerationPipeline):
             kwargs = {key: value for key, value in kwargs.items() if key in signature.parameters}
         with self._modular_progress_bridge(progress_callback, control):
             output = self.pipeline(**kwargs)
-        images = getattr(output, "images", output)
+        images = output["images"] if isinstance(output, Mapping) else getattr(output, "images", output)
         if isinstance(images, Image.Image):
             images = [images]
         return GenerationResult(
             images=list(images),
-            metadata={"seed": request.seed, "model_path": self.config.get("model_path")},
+            metadata={"seed": request.seed, "model_path": self.config.get("model_path"),
+                      **({"expanded_prompt": output["prompt"]}
+                         if isinstance(output, Mapping) and "prompt" in output else {}),
+                      **({"canvas_protocol": "source-and-annotated-v1", "effective_prompt": kwargs["prompt"]}
+                         if request.task_type == "CanvasEdit" else {})},
         )

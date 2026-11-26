@@ -27,12 +27,14 @@ class GenerationRequest:
     height: int = 1024
     num_inference_steps: int = 28
     extra: dict[str, Any] = field(default_factory=dict)
+    input_videos: list[Path] = field(default_factory=list)
 
 
 @dataclass(slots=True)
 class GenerationResult:
     images: Sequence[Any]
     metadata: dict[str, Any] = field(default_factory=dict)
+    videos: Sequence[bytes] = field(default_factory=list)
 
 
 class PipelineControl:
@@ -86,6 +88,7 @@ class BaseGenerationPipeline(ABC):
     dependency_requirements: Mapping[str, str] = {}
     supports_cpu_offload = True
     default_num_inference_steps = 28
+    requires_prompt = True
 
     @classmethod
     def metadata(cls) -> dict[str, Any]:
@@ -101,6 +104,7 @@ class BaseGenerationPipeline(ABC):
             "supported_devices": list(cls.supported_devices),
             "supports_cpu_offload": cls.supports_cpu_offload,
             "default_num_inference_steps": cls.default_num_inference_steps,
+            "requires_prompt": cls.requires_prompt,
         }
 
     @staticmethod
@@ -224,4 +228,3 @@ class BaseGenerationPipeline(ABC):
         control: PipelineControl | None = None,
     ) -> GenerationResult:
         """Generate images for one normalized request."""
-

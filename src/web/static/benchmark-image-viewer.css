@@ -1,0 +1,21 @@
+.benchmark-image-dialog { box-sizing: border-box; width: min(1640px, calc(100vw - 24px)); height: calc(100dvh - 24px); max-width: none; max-height: none; border: 0; border-radius: 13px; padding: 16px; overflow: hidden; color: #173c29; }
+.benchmark-image-dialog[open] { display: flex; flex-direction: column; gap: 10px; }
+.benchmark-image-dialog::backdrop { background: #12251dde; }
+.benchmark-image-header, .benchmark-image-toolbar { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.benchmark-image-header strong { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: 17px; }
+.benchmark-image-toolbar { flex-wrap: wrap; }
+.benchmark-image-tabs { display: flex; flex: 1; flex-wrap: wrap; gap: 6px; }
+.benchmark-image-tabs button[aria-pressed=true] { background: #1b6543; border-color: #1b6543; color: white; }
+.benchmark-image-toolbar label { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.benchmark-image-toolbar select { width: auto; }
+.benchmark-image-stage { display: flex; flex: 1; min-width: 0; min-height: 60px; padding: 12px; box-sizing: border-box; overflow: auto; background: #e9eeeb; border: 1px solid #cbd8d0; border-radius: 8px; }
+.benchmark-image-stage img { display: block; flex-shrink: 0; margin: auto; max-width: none; object-fit: contain; }
+.benchmark-image-stage img[hidden] { display: none; }
+.benchmark-image-footer { display: flex; align-items: center; flex-shrink: 0; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+.benchmark-image-footer output { flex: 1; color: #62776b; }
+.benchmark-image-prompt { flex-shrink: 0; max-height: 4.5em; overflow-y: auto; margin: 0; color: #52685c; font-size: 12px; line-height: 1.5; white-space: pre-wrap; }
+.benchmark-image-dialog .inline-error { margin: 0; flex-shrink: 0; }
+.benchmark-image-dialog .inline-error:empty { display: none; }
+.sample-image-open { display: inline-block; padding: 0; border: 0; background: transparent; color: inherit; cursor: zoom-in; text-align: left; }
+.sample-image-open:focus-visible { outline: 2px solid #1b6543; outline-offset: 3px; }
+@media(max-width: 600px) { .benchmark-image-dialog { padding: 10px; } .benchmark-image-header strong { font-size: 14px; } .benchmark-image-prompt { max-height: 3em; } }

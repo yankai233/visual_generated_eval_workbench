@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Canvas · 自由对比画布</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20261112-samples-page-1" />
+  <link rel="stylesheet" href="/static/canvas-board.css?v=10" />
+  <link rel="stylesheet" href="/static/canvas-fonts.css?v=1" />
+</head>
+<body class="canvas-board-page">
+  <header class="board-header"><div><h1>Canvas <span>自由对比画布</span></h1></div><nav><a class="secondary-button" href="/compare">结果对比</a><a class="secondary-button" href="/">返回工作台</a></nav></header>
+  <section class="board-toolbar" aria-label="画布管理">
+    <select id="boardSelect" aria-label="选择 Canvas"></select>
+    <button id="newBoardBtn" class="secondary-button">新建</button>
+    <input id="boardTitle" aria-label="Canvas 名称" placeholder="给这张画布起个名字" maxlength="120" />
+    <button id="saveBoardBtn" class="secondary-button" title="编辑后会自动保存；也可立即提交">立即保存</button>
+    <button id="copyBoardBtn" class="secondary-button">另存为副本</button>
+    <button id="exportBoardBtn" class="primary-button compact">导出画布</button>
+    <button id="deleteBoardBtn" class="text-button">删除画布</button>
+    <span id="saveStatus" role="status">加载中…</span>
+  </section>
+  <p id="boardError" class="inline-error hidden" role="alert"></p>
+  <main class="board-layout">
+    <aside class="asset-library panel" aria-label="图片库">
+      <div class="library-heading"><h2>图片库</h2><button id="refreshAssetsBtn" class="text-button">刷新</button></div>
+      <select id="assetKind" aria-label="图片类型"><option value="output">生成结果</option><option value="input">结果对应的输入图</option><option value="benchmark">Benchmark 输入图</option></select>
+      <select id="assetBenchmark" aria-label="筛选 Benchmark"><option value="">全部 Benchmark</option></select>
+      <div id="methodFilters"><select id="assetPipeline" aria-label="筛选方法"><option value="">全部方法</option></select><select id="assetConfig" aria-label="筛选配置"><option value="">全部配置 / 消融</option></select><select id="assetRun" aria-label="筛选批次"><option value="">全部批次</option></select></div>
+      <input id="assetQuery" type="search" aria-label="搜索图片" placeholder="样本 ID、Prompt、配置…" />
+      <p id="assetStatus" role="status"></p>
+      <div id="assetList" class="asset-list"></div>
+      <div class="asset-pagination"><button id="prevAssetsBtn" class="secondary-button">上一页</button><span id="assetPage">1 / 1</span><button id="nextAssetsBtn" class="secondary-button">下一页</button></div>
+    </aside>
+    <section class="board-main" aria-label="自由画布">
+      <div class="board-ribbon">
+        <div class="board-ribbon-tabs" role="tablist" aria-label="画布工具">
+          <button id="boardTabTable" type="button" role="tab" data-board-tab="table" aria-controls="boardToolsTable" aria-selected="true">表格编辑</button>
+          <button id="boardTabCell" type="button" role="tab" data-board-tab="cell" aria-controls="boardToolsCell" aria-selected="false" tabindex="-1">单元格编辑</button>
+          <button id="boardTabTask" type="button" role="tab" data-board-tab="task" aria-controls="boardToolsTask" aria-selected="false" tabindex="-1" hidden>任务工具</button>
+          <button id="boardTabSettings" type="button" role="tab" data-board-tab="settings" aria-controls="boardToolsSettings" aria-selected="false" tabindex="-1">设置</button>
+        </div>
+        <div id="boardToolsTable" class="board-ribbon-panel" data-board-panel="table" role="tabpanel" aria-labelledby="boardTabTable">
+          <div class="board-tool-group">
+            <button type="button" data-command="row-insert-before">上方添加行</button>
+            <button type="button" data-command="row-insert-after">下方添加行</button>
+            <button type="button" data-command="row-remove">删除行</button>
+          </div>
+          <div class="board-tool-group">
+            <button type="button" data-command="column-insert-before">左边添加列</button>
+            <button type="button" data-command="column-insert-after">右边添加列</button>
+            <button type="button" data-command="column-remove">删除列</button>
+          </div>
+          <div class="board-tool-group" aria-label="整行整列移动">
+            <button type="button" data-group-move="up" disabled>整行上移</button>
+            <button type="button" data-group-move="down" disabled>整行下移</button>
+            <button type="button" data-group-move="left" disabled>整列左移</button>
+            <button type="button" data-group-move="right" disabled>整列右移</button>
+          </div>
+          <button id="undoBoardBtn" type="button" disabled>撤销</button>
+        </div>
+        <div id="boardToolsCell" class="board-ribbon-panel" data-board-panel="cell" role="tabpanel" aria-labelledby="boardTabCell" hidden>
+          <div class="board-tool-group">
+            <button id="addTextBtn" type="button">写文字</button>
+            <button id="uploadBoardBtn" type="button">上传图片</button>
+            <button type="button" data-command="cell-clear">清空内容</button>
+            <button type="button" data-command="cell-remove">删除格子</button>
+            <button id="addRowLabelBtn" type="button" disabled>添加行说明</button>
+            <button id="addCellCaptionBtn" type="button" disabled>添加格子标题</button>
+            <button id="pasteCanvasBtn" type="button" title="粘贴从结果对比复制的行列">粘贴行列</button>
+          </div>
+          <div class="board-text-toolbar" role="group" aria-label="文字样式">
+            <select id="boardTextScope" aria-label="文字样式范围"><option value="caption">全部图片说明</option><option value="row_label">全部行标题</option><option value="text">全部文字格子</option><option value="selected">当前文字</option></select>
+            <select id="boardTextFont" aria-label="文字字体"></select>
+            <label>字号 <input id="boardTextSize" type="number" min="8" max="72" step="1" value="12" aria-label="文字字号" /></label>
+            <div class="board-text-align" role="group" aria-label="文字对齐"><button type="button" data-text-align="left" aria-label="文字左对齐" aria-pressed="false">左对齐</button><button type="button" data-text-align="center" aria-label="文字居中" aria-pressed="true">居中</button><button type="button" data-text-align="right" aria-label="文字右对齐" aria-pressed="false">右对齐</button></div>
+            <output id="boardTextSelection"></output>
+          </div>
+        </div>
+        <div id="boardToolsTask" class="board-ribbon-panel" data-board-panel="task" role="tabpanel" aria-labelledby="boardTabTask" hidden>
+          <label>灯泡颜色 <input id="boardBulbColor" type="color" value="#f7df8a" /></label>
+          <label>灯泡大小 <select id="boardBulbSize"><option value="64">更小</option><option value="80" selected>小</option><option value="128">中</option><option value="176">大</option><option value="224">更大</option></select></label>
+        </div>
+        <div id="boardToolsSettings" class="board-ribbon-panel" data-board-panel="settings" role="tabpanel" aria-labelledby="boardTabSettings" hidden>
+          <button id="boardShortcutsBtn" type="button">快捷键</button>
+          <label>格子大小 <input id="cellSize" type="range" min="160" max="480" step="20" value="240" aria-label="格子大小" /></label>
+        </div>
+        <input id="boardUpload" type="file" accept="image/png,image/jpeg,image/webp,image/bmp" multiple hidden />
+      </div>
+      <div id="boardViewport"><div id="boardRows" aria-label="Canvas 行与格子"></div></div>
+    </section>
+  </main>
+  <dialog id="boardImageDialog"><button id="closeBoardImageBtn" class="secondary-button">关闭 ×</button><img id="boardLargeImage" alt="图片原图" /><p id="boardImageDetails"></p></dialog>
+  <dialog id="boardShortcutsDialog" class="yaml-dialog" aria-labelledby="boardShortcutsTitle">
+    <form method="dialog" class="dialog-card">
+      <div class="section-heading"><h2 id="boardShortcutsTitle">快捷键</h2><button class="icon-button" aria-label="关闭">×</button></div>
+      <div id="boardShortcutList"></div>
+      <p id="boardShortcutStatus" role="status"></p>
+      <div class="dialog-actions"><button id="resetBoardShortcutsBtn" type="button" class="secondary-button">恢复默认</button><button class="primary-button">完成</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="/static/canvas-board.js?v=18"></script>
+</body>
+</html>

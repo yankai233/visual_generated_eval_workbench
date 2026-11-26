@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 
@@ -14,10 +15,36 @@ MARKDOWN_ROOT = OUTPUT_ROOT / "tools" / "markdown"
 WEB_ROOT = SRC_ROOT / "web"
 TEMPLATE_ROOT = WEB_ROOT / "templates"
 STATIC_ROOT = WEB_ROOT / "static"
-OUTPAINTING_ROOT = PROJECT_ROOT.parents[1] / "Image-Generate-Filed" / "Outpainting"
+OUTPAINTING_ROOT = Path(os.environ.get(
+    "OUTPAINTING_ROOT", PROJECT_ROOT.parent / "szu" / "Outpainting"
+)).expanduser().resolve()
+OUTPAINTING_MODEL_ROOT = Path(os.environ.get(
+    "OUTPAINTING_MODEL_ROOT", Path.home() / "work/data/models/Outpainting"
+)).expanduser().resolve()
+OUTPAINTING_PYTHON = Path(os.environ.get(
+    "OUTPAINTING_PYTHON", Path.home() / "miniconda3/envs/yankai_outpainting/bin/python"
+)).expanduser()
 OUTPAINTING_BENCHMARK_ROOT = OUTPAINTING_ROOT / "benchmark"
 OUTPAINTING_EVAL_ROOT = OUTPAINTING_ROOT / "output" / "eval"
 OUTPAINTING_RESEARCH_ROOT = OUTPAINTING_ROOT / "research"
+
+
+def expand_outpainting_paths(value):
+    """Expand explicit root tokens in Outpainting descriptors and YAML configs."""
+    if isinstance(value, dict):
+        return {key: expand_outpainting_paths(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [expand_outpainting_paths(item) for item in value]
+    if isinstance(value, str):
+        for name, root in {
+            "OUTPAINTING_ROOT": OUTPAINTING_ROOT,
+            "OUTPAINTING_MODEL_ROOT": OUTPAINTING_MODEL_ROOT,
+            "OUTPAINTING_PYTHON": OUTPAINTING_PYTHON,
+        }.items():
+            token = "${" + name + "}"
+            if value == token or value.startswith(token + "/"):
+                return str(root) + value[len(token):]
+    return value
 
 
 def ensure_project_dirs() -> None:
@@ -29,4 +56,3 @@ def ensure_project_dirs() -> None:
         UPLOAD_ROOT,
     ):
         path.mkdir(parents=True, exist_ok=True)
-

@@ -1,0 +1,26 @@
+.benchmark-folder { min-width: 0; }
+.benchmark-folder > summary {
+  display: grid; grid-template-columns: 8px 14px minmax(0, 1fr) auto;
+  align-items: center; gap: 8px; min-height: 35px; padding: 5px 9px;
+  border: 1px solid #d6e3dc; border-radius: 8px; background: #f1f6f2;
+  cursor: pointer; list-style: none; font-size: 12px;
+}
+.benchmark-folder > summary::-webkit-details-marker { display: none; }
+.benchmark-folder > summary::before {
+  content: ""; width: 5px; height: 5px; border-right: 1.5px solid #527260;
+  border-bottom: 1.5px solid #527260; transform: rotate(-45deg);
+}
+.benchmark-folder[open] > summary::before { transform: rotate(45deg); }
+.benchmark-folder > summary strong { overflow-wrap: anywhere; }
+.benchmark-folder-icon {
+  position: relative; width: 14px; height: 10px; border: 1px solid #668976;
+  border-radius: 2px; background: #e6efe8;
+}
+.benchmark-folder-icon::before {
+  content: ""; position: absolute; left: -1px; top: -4px; width: 7px; height: 4px;
+  border: 1px solid #668976; border-bottom: 0; border-radius: 2px 2px 0 0; background: #e6efe8;
+}
+.benchmark-folder-count { color: #506b5b; font-size: 11px; white-space: nowrap; }
+.benchmark-folder-content {
+  display: grid; gap: 7px; margin: 7px 0 0 11px; padding-left: 9px; border-left: 1px solid #d6e3dc;
+}

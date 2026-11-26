@@ -1,0 +1,16 @@
+external_python: /home/yankai/miniconda3/envs/relight/bin/python
+repo_path: /home/yankai/work/projects/relighting/src/IC-Light
+base_model_path: /home/yankai/work/data/models/basemodel/Gen/realistic-vision-v51
+text_encoder_path: /home/yankai/work/data/models/encoder/clip-text-realistic-vision-v51
+rmbg_model_path: /home/yankai/work/data/models/encoder/RMBG-1.4
+checkpoint: /home/yankai/work/data/models/checkpoints/IC-Light/iclight_sd15_fbc.safetensors
+cpu_offload: false
+startup_timeout: 180
+generation_timeout: 600
+inference:
+  light_source: Use Background Image
+  guidance_scale: 7.0
+  highres_scale: 1.0
+  highres_denoise: 0.5
+  remove_background: true
+  positive_prompt: best quality

@@ -46,6 +46,7 @@ class FakeModularPipeline:
     def load_components(self, names=None, **_kwargs) -> None:
         self.blocks_seen_during_load = tuple(self._blocks.sub_blocks)
         self.components_seen_during_load = tuple(names or ())
+        self.component_load_kwargs = _kwargs
 
     def to(self, device: str) -> None:
         self.device = device
@@ -101,6 +102,17 @@ def test_enabled_modular_feature_requires_loaded_component(fake_dependencies) ->
     assert "prompt_upsampler" in FakeModularPipeline.last_instance.components_seen_during_load
 
 
+def test_modular_components_can_keep_vae_in_float32(fake_dependencies) -> None:
+    adapter = FakeFlux3Adapter.from_pretrained(
+        {"model_path": "/model", "torch_dtype": "bfloat16", "component_dtypes": {"vae": "float32"}},
+        "cuda:0",
+    )
+    import torch
+    assert adapter.pipeline.component_load_kwargs["dtype"] == {
+        "default": torch.bfloat16, "vae": torch.float32,
+    }
+
+
 def test_modular_cpu_offload_uses_components_manager(fake_dependencies) -> None:
     adapter = FakeFlux3Adapter.from_pretrained(
         {
@@ -114,6 +126,21 @@ def test_modular_cpu_offload_uses_components_manager(fake_dependencies) -> None:
     assert pipe.device is None
     assert isinstance(pipe._components_manager, FakeComponentsManager)
     assert pipe._components_manager.offload_device == "cuda:3"
+
+
+def test_cpu_execution_never_installs_cuda_offload_hooks(fake_dependencies, monkeypatch) -> None:
+    monkeypatch.setattr(FakeFlux3Adapter, "supported_devices", ("cuda", "cpu"))
+    adapter = FakeFlux3Adapter.from_pretrained(
+        {"model_path": "/model", "cpu_offload": True}, "cpu"
+    )
+    assert adapter.pipeline.device == "cpu"
+    assert adapter.pipeline._components_manager is None
+    assert adapter.config["cpu_offload"] is False
+
+
+def test_cpu_remains_opt_in_per_model(fake_dependencies) -> None:
+    with pytest.raises(RuntimeError, match="不支持运行设备"):
+        FakeFlux3Adapter.from_pretrained({"model_path": "/model"}, "cpu")
 
 
 def test_modular_denoise_loop_reports_each_progress_step() -> None:

@@ -120,6 +120,7 @@ def run_gpu_worker(
                     height=sample.get("height", 1024),
                     num_inference_steps=sample.get("num_inference_steps", 28),
                     extra=sample.get("extra", {}),
+                    input_videos=[Path(path) for path in sample.get("input_videos", [])],
                 )
 
                 control.checkpoint()
@@ -173,6 +174,14 @@ def run_gpu_worker(
                     else:
                         raise TypeError(f"Pipeline 返回了不支持的图像类型: {type(image)!r}")
 
+                saved_videos = []
+                if result.videos and not save_images:
+                    raise ValueError("视频结果需要启用保存")
+                for index, video in enumerate(result.videos):
+                    path = output_dir / ("generated.mp4" if len(result.videos) == 1 else f"generated_{index}.mp4")
+                    if not isinstance(video, bytes): raise TypeError("Pipeline 视频应为MP4字节")
+                    path.write_bytes(video)
+                    saved_videos.append(str(path))
                 result_payload = {
                     "schema_version": 2,
                     "status": "completed",
@@ -188,6 +197,7 @@ def run_gpu_worker(
                     "duration_seconds": round(time.time() - started_at, 4),
                     "generation_duration_seconds": round(max(0.0, control.active_time() - generation_started), 4),
                     "images": saved_images,
+                    "videos": saved_videos,
                     "metadata": result.metadata,
                 }
                 if save_images:
@@ -204,6 +214,7 @@ def run_gpu_worker(
                         "sample_id": sample["id"],
                         "output_dir": str(output_dir),
                         "images": saved_images,
+                        "videos": saved_videos,
                         "duration_seconds": result_payload["duration_seconds"],
                         "generation_duration_seconds": result_payload["generation_duration_seconds"],
                         "request": sample,

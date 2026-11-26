@@ -1,0 +1,9 @@
+model_path: /home/yankai/work/data/models/basemodel/Gen/Qwen-Image-2.1
+torch_dtype: bfloat16
+local_files_only: true
+cpu_offload: false
+cpu_threads: 32
+# Qwen 2.1 uses no classifier-free guidance in its recommended recipe.
+true_cfg_scale: 1.0
+num_images_per_prompt: 1
+use_kv_cache: true

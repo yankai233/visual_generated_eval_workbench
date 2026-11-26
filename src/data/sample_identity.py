@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import tempfile
 import unicodedata
 from functools import lru_cache
@@ -55,6 +56,14 @@ def input_identity(sample: Mapping[str, Any]) -> dict[str, Any]:
         "negative_prompt": normalized_text(sample.get("negative_prompt")),
         "reference_hashes": references,
     }
+    if sample.get("input_videos"):
+        hashes = []
+        for video in sample["input_videos"]:
+            with open(video, "rb") as handle:
+                digest = hashlib.sha256()
+                for chunk in iter(lambda: handle.read(1024 * 1024), b""): digest.update(chunk)
+            hashes.append(digest.hexdigest())
+        canonical["video_hashes"] = hashes
     encoded = json.dumps(canonical, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return {**canonical, "fingerprint": hashlib.sha256(encoded.encode()).hexdigest()}
 
@@ -83,10 +92,23 @@ def prepare_sample(sample: SampleModel, source: str, output_root: Path, *, archi
                 if os.path.exists(temporary):
                     os.unlink(temporary)
         archived.append(str(destination))
+    archived_videos = []
+    for index, original in enumerate(sample.input_videos):
+        destination = directory / f"video_{index + 1:03d}{Path(original).suffix.lower()}"
+        if archive and not destination.exists():
+            fd, temporary = tempfile.mkstemp(prefix=".video-", dir=directory)
+            os.close(fd)
+            try:
+                shutil.copyfile(original, temporary)
+                os.replace(temporary, destination)
+            finally:
+                if os.path.exists(temporary): os.unlink(temporary)
+        archived_videos.append(str(destination if archive else original))
     if archive:
         atomic_json(directory / "case.json", {
             "schema_version": 2, **identity,
             "input_images": [str(Path(path).relative_to(output_root)) for path in archived],
+            "input_videos": [str(Path(path).relative_to(output_root)) for path in archived_videos],
         })
     custom = source == "users"
     case_id = f"user:{fingerprint}" if custom else f"{source}:{sample.id}"
@@ -98,5 +120,5 @@ def prepare_sample(sample: SampleModel, source: str, output_root: Path, *, archi
         comparison["input_manifest"] = str((directory / "case.json").relative_to(output_root))
     return sample.model_copy(update={
         "id": f"u-{fingerprint}-{hashlib.sha256(sample.id.encode()).hexdigest()[:16]}" if custom else sample.id,
-        "input_images": archived, "comparison": comparison,
+        "input_images": archived, "input_videos": archived_videos, "comparison": comparison,
     })

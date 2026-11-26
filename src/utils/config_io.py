@@ -8,6 +8,8 @@ from typing import Any
 
 import yaml
 
+from src.utils.paths import expand_outpainting_paths
+
 
 SAFE_NAME = re.compile(r"^[A-Za-z0-9_.-]+$")
 
@@ -37,7 +39,7 @@ def parse_yaml_mapping(content: str) -> dict[str, Any]:
         return {}
     if not isinstance(data, dict):
         raise ConfigError("YAML 顶层必须是键值映射")
-    return data
+    return expand_outpainting_paths(data)
 
 
 def list_configs(root: Path, pipeline: str) -> list[str]:
@@ -74,4 +76,3 @@ def write_config(root: Path, pipeline: str, config_name: str, content: str) -> P
         if os.path.exists(temporary_name):
             os.unlink(temporary_name)
     return path
-

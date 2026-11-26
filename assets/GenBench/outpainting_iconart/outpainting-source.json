@@ -1,0 +1,4 @@
+{
+  "manifest": "${OUTPAINTING_ROOT}/benchmark/IconArt_bench/image_info.jsonl",
+  "allowed_root": "${OUTPAINTING_ROOT}/benchmark"
+}

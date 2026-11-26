@@ -5,25 +5,58 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>结果对比</title>
     <link rel="stylesheet" href="/static/styles.css?v=20261019-6" />
-    <link rel="stylesheet" href="/static/compare.css?v=4" />
+    <link rel="stylesheet" href="/static/canvas-board.css?v=10" />
+    <link rel="stylesheet" href="/static/canvas-fonts.css?v=1" />
+    <link rel="stylesheet" href="/static/benchmark-folders.css?v=1" />
+    <link rel="stylesheet" href="/static/compare.css?v=15" />
     <link rel="stylesheet" href="/static/auxiliary-window.css?v=3" />
   </head>
   <body>
-    <header class="compare-header"><h1>结果对比</h1><nav class="compare-toolbar"><button class="secondary-button" type="button" data-auxiliary-trigger>辅助工具</button><a class="secondary-button" href="/outpainting-compare">扩图对比</a><a class="secondary-button" href="/">返回工作台</a></nav></header>
+    <header class="compare-header">
+      <h1>结果对比</h1>
+      <nav class="compare-toolbar">
+        <button id="evaluationBtn" type="button" class="secondary-button" aria-haspopup="dialog">评估指标</button>
+        <button class="secondary-button" type="button" data-auxiliary-trigger>辅助工具</button>
+        <a class="secondary-button" href="/canvas">Canvas</a>
+        <a class="secondary-button" href="/outpainting-compare">扩图对比</a>
+        <a class="secondary-button" href="/">返回工作台</a>
+      </nav>
+    </header>
     <main class="compare-main">
       <section class="panel compare-controls">
         <div class="compare-toolbar">
-          <label class="field"><span>数据来源</span><select id="sourceSelect" aria-label="数据来源"></select></label>
+          <div id="comparisonSourcePicker" class="field comparison-source-picker">
+            <span id="comparisonSourceLabel">任务 / 数据来源</span>
+            <button id="sourcePickerButton" type="button" aria-labelledby="comparisonSourceLabel sourcePickerButton" aria-expanded="false" aria-controls="sourcePickerMenu" disabled>加载中…</button>
+            <div id="sourcePickerMenu" class="comparison-source-menu" hidden></div>
+          </div>
+          <label id="subsetGroupField" class="field hidden"><span>子集</span><select id="subsetGroupSelect" aria-label="选择任务子集"></select></label>
+          <label id="subsetField" class="field hidden"><span>测试集</span><select id="subsetSelect" aria-label="选择子集内的测试集"></select></label>
           <button id="samplesBtn" class="secondary-button">选择样本</button>
           <button id="groupsBtn" class="secondary-button" title="将自定义结果手动对齐为同一样本">自定义分组</button>
           <button id="addMethodBtn" class="secondary-button">＋ 方法</button>
           <button id="refreshBtn" class="secondary-button">刷新</button>
+          <div class="compare-export-tools">
+            <select id="compareExportScope" aria-label="画布范围"><option value="page">当前页</option><option value="all">全部匹配</option></select>
+            <button id="exportBoardBtn" type="button" class="secondary-button" disabled>导出画布</button>
+            <button id="importCanvasBtn" type="button" class="secondary-button" disabled>导入到 Canvas</button>
+            <button id="copySelectionCanvasBtn" type="button" class="secondary-button" disabled>复制所选到 Canvas</button>
+            <span id="compareCopyStatus" role="status"></span>
+          </div>
         </div>
         <div id="methodColumns" class="method-columns"></div>
         <div class="compare-toolbar view-toolbar">
-          <input id="queryInput" type="search" placeholder="样本 ID / Prompt" aria-label="搜索样本" />
-          <label class="check-label"><input id="onlyCommonInput" type="checkbox" />仅共同样本</label>
-          <select id="pageSizeSelect" aria-label="每页样本数"><option value="10">10 / 页</option><option value="20" selected>20 / 页</option><option value="50">50 / 页</option></select>
+          <div class="compare-search">
+            <input id="queryInput" type="search" placeholder="搜索样本 / 提示词" aria-label="搜索样本" />
+          </div>
+          <div class="view-controls">
+            <label class="view-toggle" title="只显示所选方法都有结果的样本"><input id="onlyCommonInput" type="checkbox" />仅共同样本</label>
+            <label class="view-toggle" title="显示 GT 参考图"><input id="showGtInput" type="checkbox" aria-label="显示 GT" checked />GT</label>
+          </div>
+          <div class="view-controls">
+            <select id="sampleLayoutSelect" aria-label="样本列布局"><option value="combined">图文合列</option><option value="split">图文分列</option></select>
+            <select id="pageSizeSelect" aria-label="每页样本数"><option value="10">10 / 页</option><option value="20" selected>20 / 页</option><option value="50">50 / 页</option></select>
+          </div>
           <span id="rowCount" aria-live="polite"></span>
         </div>
       </section>
@@ -50,7 +83,23 @@
         <div class="dialog-actions"><button id="resetGroupsBtn" type="button" class="secondary-button">恢复自动分组</button><button id="applyGroupsBtn" type="button" class="primary-button compact">保存分组</button></div>
       </form>
     </dialog>
+    <dialog id="evaluationDialog" class="yaml-dialog timing-dialog" aria-labelledby="evaluationTitle">
+      <form method="dialog" class="dialog-card">
+        <div class="section-heading"><h2 id="evaluationTitle">评估指标</h2><button class="icon-button" value="cancel" aria-label="关闭">×</button></div>
+        <div class="compare-toolbar">
+          <label class="field"><span>任务</span><select id="evaluationTaskSelect"></select></label>
+          <label class="field"><span>Benchmark</span><select id="evaluationBenchmarkSelect"></select></label>
+        </div>
+        <p id="evaluationStatus" class="evaluation-status" role="status" hidden></p>
+        <div id="evaluationTableWrap" class="timing-table-wrap" hidden>
+          <table class="timing-table" aria-label="各模型的评估结果">
+            <thead id="evaluationTableHead"></thead>
+            <tbody id="evaluationTableBody"></tbody>
+          </table>
+        </div>
+      </form>
+    </dialog>
     <dialog id="imageDialog" class="image-dialog"><button id="closeImageBtn" class="image-close" aria-label="关闭">×</button><img id="largeImage" alt="图像预览" /></dialog>
-    <script type="module" src="/static/compare.js?v=7"></script>
+    <script type="module" src="/static/compare.js?v=22"></script>
   </body>
 </html>

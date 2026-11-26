@@ -1,0 +1,95 @@
+.livelight-controls, .livelight-dialog { --livelight-font: "Inter", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; font-family: var(--livelight-font); -webkit-font-smoothing: antialiased; }
+.livelight-dialog :is(input, button, output), .livelight-controls :is(button, output) { font-family: var(--livelight-font); }
+.livelight-controls { margin: 0 0 12px; padding: 12px; border: 1px solid #bed6c7; border-radius: 10px; background: #f2f8f4; }
+.livelight-controls[hidden] { display: none; }
+.livelight-card-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.livelight-card-heading strong { font-size: 14px; font-weight: 600; }
+.livelight-card-heading button { font-size: 12px; padding: 7px 11px; }
+.livelight-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.livelight-summary-item { display: inline-flex; align-items: center; gap: 7px; padding: 5px 8px; border: 1px solid #dfe9e2; border-radius: 6px; background: #ffffffc9; line-height: 1.3; color: #234333; white-space: nowrap; }
+.livelight-summary-item b { font-size: 12px; font-weight: 600; color: #708277; }
+.livelight-summary-color { letter-spacing: .02em; }
+#liveLightSwatch { display: block; width: 14px; height: 14px; flex-shrink: 0; border: 1px solid #8fa99a; border-radius: 50%; }
+.livelight-dialog { box-sizing: border-box; width: min(1020px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 22px; border: 0; border-radius: 16px; color: #173c29; background: #fbfdfb; }
+.livelight-dialog::backdrop { background: #10251dcc; }
+.livelight-dialog header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; gap: 16px; }
+.livelight-dialog h2 { display: flex; align-items: center; gap: 14px; margin: 0; font-size: 21px; font-weight: 600; letter-spacing: .01em; }
+.livelight-brand { font-size: 17px; font-weight: 600; color: #657b6d; }
+.livelight-title-divider { height: 19px; width: 1px; background: #cbd9d0; }
+.livelight-editor-body { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 22px; }
+.livelight-preview-panel { min-width: 0; }
+.livelight-scene { position: relative; height: min(470px, 57vh); min-height: 240px; display: flex; align-items: center; justify-content: center; background: #e4ece7; border: 1px solid #c4d6ca; border-radius: 12px; overflow: hidden; }
+.livelight-plane { position: relative; width: 250px; height: 250px; background: #d0dbd4; touch-action: none; cursor: crosshair; box-shadow: 0 2px 16px #0b322218; }
+.livelight-plane > img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
+.livelight-plane > img[hidden], .livelight-empty[hidden] { display: none; }
+.livelight-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; font-size: 13px; color: #5b7566; }
+.livelight-crosshair { position: absolute; inset: 0; pointer-events: none; border: 1px solid #ffffff60; background: linear-gradient(to right, transparent calc(50% - .5px), #ffffff36 50%, transparent calc(50% + .5px)), linear-gradient(to bottom, transparent calc(50% - .5px), #ffffff36 50%, transparent calc(50% + .5px)); }
+.livelight-gizmo { position: absolute; width: 0; height: 0; transform: scale(var(--gizmo-scale, 1)); transform-origin: 0 0; z-index: 2; }
+.livelight-axes { position: absolute; left: 0; top: 0; width: 200px; height: 200px; overflow: visible; transform: translate(-50%, -50%); pointer-events: none; z-index: 2; }
+.livelight-axes [data-light-axis] { color: #fa6264; pointer-events: all; cursor: ew-resize; touch-action: none; outline: none; }
+.livelight-axes [data-light-axis=v] { color: #6cde95; cursor: ns-resize; }
+.livelight-axes [data-light-axis=z_rel] { color: #78baff; cursor: nesw-resize; }
+.livelight-axis-hit { fill: none; stroke: transparent; stroke-width: 28px; vector-effect: non-scaling-stroke; }
+.livelight-axis-line { fill: none; stroke: currentColor; stroke-width: 1.25px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.livelight-axis-arrow { fill: none; stroke: currentColor; stroke-width: 1.25px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.livelight-axis-label { fill: currentColor; font: 500 11px ui-sans-serif, sans-serif; filter: drop-shadow(0 1px 1px #14251e90); user-select: none; }
+.livelight-axes [data-light-axis]:is(:hover, :focus-visible, .dragging) .livelight-axis-line { stroke-width: 1.75px; }
+.livelight-axes [data-light-axis]:is(:hover, :focus-visible, .dragging) .livelight-axis-label { fill: white; }
+.livelight-marker { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); display: grid; place-items: center; width: 44px; height: 44px; min-width: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: grab; touch-action: none; z-index: 3; }
+.livelight-marker:active { cursor: grabbing; }
+.livelight-marker:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+.livelight-marker .livelight-bulb { position: absolute; left: 50%; top: 50%; width: 44px; height: 51.333px; overflow: visible; transform: translate(-50%, -35.7142857%); pointer-events: auto; filter: drop-shadow(0 0 var(--bulb-glow-radius, 9px) var(--bulb-glow, transparent)) drop-shadow(0 2px 2px #0009); }
+.livelight-bulb-glass { fill: var(--bulb-fill, #ffe9a7); stroke: var(--bulb-edge, #fff3b0); stroke-width: 1.5; }
+.livelight-bulb-shine { fill: none; stroke: #fffbd8; stroke-width: 3; stroke-linecap: round; opacity: var(--bulb-shine, .85); }
+.livelight-bulb-filament { fill: none; stroke: #b1822b; stroke-width: 1.5; }
+.livelight-bulb-base { fill: #bbc5ca; stroke: #f0f4f6; stroke-width: 1; }
+.livelight-bulb-ridges { fill: none; stroke: #52646d; stroke-width: 2; }
+.livelight-field { display: block; margin: 20px 0; }
+.livelight-field > span { display: block; margin-bottom: 9px; font-size: 13px; font-weight: 500; }
+.livelight-field > .livelight-field-label { display: flex; align-items: center; gap: 8px; }
+.livelight-axis-badge { display: inline-grid; place-items: center; width: 23px; height: 23px; border-radius: 6px; background: #f6e9e7; color: #a44e49; font-size: 12px; font-weight: 600; }
+.livelight-axis-badge[data-axis=v] { color: #3d7958; background: #e6f0e8; }
+.livelight-axis-badge[data-axis=z_rel] { color: #4d77a0; background: #e6edf6; }
+.livelight-field > div { display: flex; align-items: center; gap: 10px; }
+.livelight-field input[type=range] { width: 100%; min-width: 0; flex: 1; padding: 0; accent-color: #21865b; }
+.livelight-field input[type=number] { width: 76px; flex: 0 0 76px; padding: 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.livelight-field input[aria-invalid=true] { border-color: #c44343; }
+.livelight-color-row input[type=color] { width: 48px; height: 36px; padding: 3px; cursor: pointer; }
+.livelight-color-row input[type=text] { width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; padding: 9px; }
+.livelight-presets { display: flex; gap: 6px; }
+.livelight-presets button { flex: 1; border: 1px solid #c7d9cd; background: white; color: #315c43; border-radius: 6px; padding: 6px; cursor: pointer; font-size: 12px; min-height: 32px; }
+.livelight-presets button:hover { background: #e7f4eb; }
+.livelight-dialog footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #dce7df; }
+.livelight-dialog footer > div { display: flex; gap: 10px; }
+.livelight-dialog .inline-error { margin: 12px 0; font-size: 13px; }
+.livelight-dialog .inline-error:empty { display: none; }
+@media(max-width: 700px) { .livelight-editor-body { grid-template-columns: 1fr; } .livelight-dialog { padding: 16px; } .livelight-scene { position: relative; height: 300px; } .livelight-dialog footer { position: sticky; bottom: -16px; background: #fbfdfb; padding-bottom: 10px; } }
+
+/* The bulb and all three axes share one transform and one origin. */
+.livelight-gizmo.is-dragging .livelight-marker { cursor: grabbing; }
+.livelight-gizmo.is-dragging [data-light-axis]:not(.dragging) { opacity: .7; }
+.livelight-gizmo.is-dragging [data-light-axis].dragging .livelight-axis-line { stroke-width: 1.75px; }
+.livelight-gizmo.is-dragging [data-light-axis].dragging .livelight-axis-arrow { stroke-width: 1.75px; }
+.livelight-gizmo.is-dragging .livelight-marker { outline: 1px dashed #ffffffa0; outline-offset: 3px; }
+.livelight-drag-guide { display: none; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.livelight-drag-guide :is(circle, path) { fill: none; stroke: #fff; stroke-width: 2px; stroke-dasharray: 5 4; filter: drop-shadow(0 1px 1px #173c29); }
+.livelight-drag-tip { position: absolute; pointer-events: none; z-index: 5; white-space: pre-line; padding: 9px 12px; border-radius: 9px; border: 1px solid #ffffff60; background: #122c24ed; color: white; font-size: 13px; line-height: 1.7; font-variant-numeric: tabular-nums; box-shadow: 0 4px 16px #0003; }
+.livelight-drag-tip[hidden] { display: none; }
+.livelight-feedback { margin-top: 10px; }
+.livelight-readouts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.livelight-readouts output { display: flex; align-items: center; gap: 10px; flex: 1; padding: 7px 10px; border: 1px solid #c9d9cf; border-radius: 7px; background: #f1f6f3; font-size: 13px; font-variant-numeric: tabular-nums; }
+.livelight-readouts b { color: #ae3438; }
+.livelight-readouts [data-light-readout=v] b { color: #227043; }
+.livelight-readouts [data-light-readout=z_rel] b { color: #2769a1; }
+.livelight-readouts output.active { background: #163e2c; border-color: #163e2c; color: #fff; }
+.livelight-readouts output.active b { color: #fff; }
+.livelight-drag-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.livelight-field.is-active { border-radius: 7px; outline: 2px solid #7aad90; outline-offset: 4px; background: #e9f4ed; }
+@media (pointer: coarse) { .livelight-axis-hit { stroke-width: 36px; } }
+
+.livelight-scene.is-dragging, .livelight-scene.is-dragging * { cursor: grabbing !important; }
+
+.livelight-light-halo { position: absolute; left: 0; top: 0; width: var(--glow-size, 88px); height: var(--glow-size, 88px); transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, var(--light-color, white) 0%, transparent 68%); opacity: var(--glow-opacity, 0); pointer-events: none; }
+.livelight-readouts [data-light-readout=intensity] b { color: #8a651f; }
+.livelight-readouts [data-light-readout=intensity].active b { color: white; }
+@media(max-width: 480px) { .livelight-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

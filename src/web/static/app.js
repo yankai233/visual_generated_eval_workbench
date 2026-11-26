@@ -1,4 +1,4 @@
-import { mountWorkspace } from "./workspace.js?v=20261024-2";
+import { mountWorkspace } from "./workspace.js?v=20261125-benchmark-folders-3";
 import { mountPipelineEditor } from "./pipeline-editor.js?v=2";
 import { mountGpuMonitor } from "./gpu-monitor.js?v=1";
 import { mountAuxiliaryWindow } from "./auxiliary-window.js?v=4";
@@ -167,11 +167,24 @@ async function initialize() {
     $("#serviceStatusText").textContent = "服务可用";
     let restored;
     try { restored = JSON.parse(sessionStorage.getItem(sessionKey)); } catch { /* Fresh workspace. */ }
+    const sampleRoute = "#benchmark-samples?";
+    const sampleParams = new URLSearchParams(location.hash.startsWith(sampleRoute) ? location.hash.slice(sampleRoute.length) : "");
+    const directBenchmark = !sampleParams.has("workspace")
+      && bootstrap.benchmarks.find(item => item.name === sampleParams.get("benchmark") && !item.error);
     if (Array.isArray(restored)) restored.filter((row) => row && typeof row === "object").forEach(addWorkspace);
     else {
       const latestJob = bootstrap.jobs?.[0];
       const pipeline = latestJob?.results?.[0]?.unit_id?.split(":")[0];
-      addWorkspace({ pipeline, jobId: latestJob?.id });
+      addWorkspace(directBenchmark ? { mode: "benchmark", benchmark: directBenchmark.name } : { pipeline, jobId: latestJob?.id });
+    }
+    if (directBenchmark) {
+      const available = [...workspaces].find(([, item]) => {
+        const status = item.controller.outputState().status;
+        return !status || terminal.has(status);
+      });
+      const owner = available?.[0] || addWorkspace({ mode: "benchmark", benchmark: directBenchmark.name }).dataset.workspaceId;
+      sampleParams.set("workspace", owner);
+      history.replaceState(history.state, "", sampleRoute + sampleParams.toString());
     }
     addButton.addEventListener("click", async () => {
       addButton.disabled = true;

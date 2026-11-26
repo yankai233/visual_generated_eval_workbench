@@ -10,6 +10,7 @@ from typing import Any
 from urllib.parse import quote
 
 from src.data.sample_identity import atomic_json, input_identity, normalized_text
+from src.data.relight_groups import RELIGHT_SOURCE, BACKGROUND_GROUP, BACKGROUND_DATASETS, TASK_LABELS, comparison_group
 
 
 def read_object(path: Path) -> dict[str, Any]:
@@ -58,7 +59,9 @@ class ResultCatalog:
             pipeline, benchmark, _ = relative.parts
             record_id = relative.as_posix()
             record_source = comparison.get("source") or ("users" if benchmark == "users" else f"benchmark:{benchmark}")
-            if source and source != record_source:
+            display_group = comparison_group(record_source, request.get("task_type", "T2I"))
+            # Legacy benchmark URLs remain usable, while task views collect all methods.
+            if source and source != display_group["comparison_source"] and not (source.startswith("benchmark:") and source == record_source) and not (source == RELIGHT_SOURCE and display_group["comparison_source"] in TASK_LABELS):
                 continue
             image_paths = []
             for raw in result.get("images", []):
@@ -117,6 +120,7 @@ class ResultCatalog:
             except (TypeError, ValueError):
                 generation_duration = None
             records.append({
+                **display_group,
                 "result_id": record_id, "pipeline": pipeline, "source": record_source,
                 "config_name": str(result.get("config_name", "default")),
                 "run_id": str(result.get("job_id") or directory.name),
@@ -126,6 +130,8 @@ class ResultCatalog:
                 "input_fingerprint": fingerprint, "task_type": request.get("task_type", "T2I"),
                 "prompt": request.get("prompt", ""), "negative_prompt": request.get("negative_prompt", ""),
                 "reference_urls": reference_urls, "image_urls": image_urls,
+                "video_urls": [url for item in result.get("videos", []) if (url := self._url(Path(item)))],
+                "reference_video_urls": [url for item in request.get("input_videos", []) if (url := self._url(Path(item)))],
                 "seed": request.get("seed"), "width": request.get("width"), "height": request.get("height"),
                 "num_inference_steps": request.get("num_inference_steps"),
                 "generation_duration_seconds": generation_duration,
@@ -176,8 +182,8 @@ class ResultCatalog:
     def catalog(self) -> dict[str, Any]:
         records = self.records(derive_benchmark_identity=False)
         sources = []
-        for source in sorted({record["source"] for record in records}):
-            subset = [record for record in records if record["source"] == source]
+        for source in sorted({record["comparison_source"] for record in records}):
+            subset = [record for record in records if record["comparison_source"] == source]
             methods = []
             for pipeline in sorted({record["pipeline"] for record in subset}):
                 items = [record for record in subset if record["pipeline"] == pipeline]
@@ -188,9 +194,18 @@ class ResultCatalog:
                         "config_name": item["config_name"],
                     })
                 methods.append({"pipeline": pipeline, "configs": sorted({item["config_name"] for item in items}), "runs": list(runs.values())})
+            datasets = []
+            if source in TASK_LABELS:
+                for dataset in sorted({record["source"] for record in subset}):
+                    items = [record for record in subset if record["source"] == dataset]
+                    datasets.append({"id": dataset, "label": items[0]["source_label"],
+                                     "group": items[0]["subset_group"], "group_label": items[0]["subset_group_label"],
+                                     "sample_count": len({record["case_id"] for record in items})})
             sources.append({
-                "id": source, "label": "自定义" if source == "users" else source.removeprefix("benchmark:"),
+                "id": source, "label": TASK_LABELS.get(source, "自定义" if source == "users" else source.removeprefix("benchmark:")),
                 "sample_count": len({record["case_id"] for record in subset}), "methods": methods,
+                "task_types": sorted({record["task_type"] for record in subset if isinstance(record["task_type"], str)}),
+                "subsets": datasets,
             })
         return {
             "sources": sources,
@@ -198,11 +213,17 @@ class ResultCatalog:
             "timing_summary": self._timing_summary(records),
         }
 
-    def samples(self, source: str) -> list[dict[str, Any]]:
+    def _filtered_records(self, source: str, subset_group: str = "", subset: str = "") -> list[dict[str, Any]]:
+        return [record for record in self.records(source)
+                if (not subset_group or record["subset_group"] == subset_group
+                    or (subset_group == BACKGROUND_GROUP and record["source"].removeprefix("benchmark:") in BACKGROUND_DATASETS))
+                and (not subset or record["source"] == subset)]
+
+    def samples(self, source: str, subset_group: str = "", subset: str = "") -> list[dict[str, Any]]:
         samples = {}
-        for record in self.records(source):
+        for record in self._filtered_records(source, subset_group, subset):
             samples.setdefault(record["case_id"], {
-                key: record[key] for key in ("case_id", "label", "task_type", "prompt", "match_kind")
+                key: record[key] for key in ("case_id", "label", "task_type", "prompt", "match_kind", "source", "source_label")
             })
         return sorted(samples.values(), key=lambda row: self._natural_key(row["label"]))
 
@@ -210,8 +231,30 @@ class ResultCatalog:
     def _natural_key(value: str) -> list:
         return [(0, int(part)) if part.isdigit() else (1, part.lower()) for part in re.split(r"(\d+)", value)]
 
+    def _ground_truth_url(self, source: str, sample_id: str) -> str | None:
+        if not source.startswith("benchmark:"):
+            return None
+        benchmark = (self.benchmark_root / source.removeprefix("benchmark:")).resolve()
+        sample = (benchmark / sample_id).resolve()
+        if benchmark.parent != self.benchmark_root or sample.parent != benchmark:
+            return None
+        info = read_object(sample / "info.json")
+        extra = info.get("extra")
+        extra = extra if isinstance(extra, dict) else {}
+        if info.get("has_gt") is False or extra.get("has_ground_truth") is False:
+            return None
+        target = info.get("target_image")
+        if isinstance(target, dict):
+            target = target.get("file")
+        target = target or extra.get("target_image_path")
+        if isinstance(target, str) and target:
+            image = (sample / target).resolve()
+            if image.is_relative_to(sample):
+                return self._url(image)
+        return None
+
     def view(self, payload: dict[str, Any]) -> dict[str, Any]:
-        records = self.records(payload["source"])
+        records = self._filtered_records(payload["source"], payload.get("subset_group", ""), payload.get("subset", ""))
         columns = payload["columns"]
         selected_ids = set(payload.get("sample_ids", []))
         query = payload.get("query", "").strip().casefold()
@@ -238,6 +281,7 @@ class ResultCatalog:
             fingerprints = {item["input_fingerprint"] for item in all_items if item["input_fingerprint"]}
             rows.append({
                 "case_id": case_id, "label": sample["label"], "prompt": sample["prompt"],
+                "source": sample["source"], "source_label": sample["source_label"],
                 "task_type": sample["task_type"], "match_kind": sample["match_kind"],
                 "reference_urls": sample["reference_urls"], "different_inputs": len(fingerprints) > 1,
                 "cells": [cells.get(str(index), []) for index in range(len(columns))],
@@ -247,7 +291,10 @@ class ResultCatalog:
         page_size = payload.get("page_size", 20)
         page = min(payload.get("page", 1), max(1, (total + page_size - 1) // page_size))
         start = (page - 1) * page_size
-        return {"rows": rows[start:start + page_size], "total": total, "page": page, "page_size": page_size}
+        page_rows = rows[start:start + page_size]
+        for row in page_rows:
+            row["gt_url"] = self._ground_truth_url(row["source"], row["label"])
+        return {"rows": page_rows, "total": total, "page": page, "page_size": page_size}
 
     def set_group(self, result_ids: list[str], name: str | None) -> None:
         available = {record["result_id"] for record in self.records("users")}

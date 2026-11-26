@@ -1,8 +1,8 @@
-external_python: /home/xianxiaole/miniconda3/envs/yankai_outpainting/bin/python
+external_python: ${OUTPAINTING_PYTHON}
 cpu_offload: false
-research_path: /home/xianxiaole/Code/yankai/projects/pythonlearn/Image-Generate-Filed/Outpainting/research/ProOut/ProOut
-checkpoint: /home/xianxiaole/Code/yankai/projects/pythonlearn/Image-Generate-Filed/Outpainting/output/research/proout/v1/checkpoints/checkpoint-00020148
-base_model: /home/xianxiaole/Code/yankai/projects/Data/Model/Outpainting/stable-diffusion-v1.5-inpainting
+research_path: ${OUTPAINTING_ROOT}/research/ProOut/ProOut
+checkpoint: ${OUTPAINTING_ROOT}/output/research/proout/v1/checkpoints/checkpoint-00020148
+base_model: ${OUTPAINTING_MODEL_ROOT}/stable-diffusion-v1.5-inpainting
 precision: bf16
 window_size: 512
 overlap: 256

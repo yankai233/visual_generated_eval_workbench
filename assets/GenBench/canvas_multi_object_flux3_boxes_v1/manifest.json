@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "samples": [
+    {
+      "id": "01-cat-dog-swap",
+      "task_type": "TI2I",
+      "prompt": "Swap the ginger cat and the black-and-white dog using the specified source and target boxes. Preserve one of each animal, their individual identities and natural sitting poses; update contact shadows and preserve the patio and bench.",
+      "input_images": [
+        "01-cat-dog-swap/source.png"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "seed": 42,
+      "num_inference_steps": 16,
+      "evaluation_focus": [
+        "猫在原狗位置、狗在原猫位置，两个方向均完成",
+        "猫狗身份及各自毛色保留，数量各一，无融合或重复",
+        "原区域自然修复，坐姿和地面接触合理",
+        "庭院、长椅及无关对象保持，指令标记完全移除"
+      ],
+      "extra": {
+        "flux3_boxes": [
+          {
+            "id": "cat_1",
+            "from": "ref_image_0",
+            "src_bbox": [
+              0.36,
+              0.065,
+              0.8,
+              0.33
+            ],
+            "tgt_bbox": [
+              0.34,
+              0.6225,
+              0.78,
+              0.8875
+            ],
+            "desc": "ginger cat"
+          },
+          {
+            "id": "dog_1",
+            "from": "ref_image_0",
+            "src_bbox": [
+              0.28,
+              0.63,
+              0.8,
+              0.94
+            ],
+            "tgt_bbox": [
+              0.26,
+              0.095,
+              0.78,
+              0.405
+            ],
+            "desc": "black-and-white dog"
+          }
+        ],
+        "input_protocol": "human-explicit-boxes-v1",
+        "source_benchmark": "canvas_multi_object_v1",
+        "has_ground_truth": false,
+        "box_provenance": "Manual auxiliary source_box and target_anchor from pilot benchmark. No parsing of scribble raster and no GT image. Preserve source box dimensions; bottom anchors for animals/plant/ottoman, center anchors for cups."
+      }
+    },
+    {
+      "id": "02-three-cup-cycle",
+      "task_type": "TI2I",
+      "prompt": "Move the three whole mugs in a cycle using the source and target boxes: red to the original blue position, blue to the original yellow position, yellow to the original red position. The final left-to-right order is yellow, red, blue. Keep the cream bottom band on the red mug, the stars on the blue mug, and the flower on the yellow mug. Keep exactly three mugs and preserve the kitchen and countertop.",
+      "input_images": [
+        "02-three-cup-cycle/source.png"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "seed": 42,
+      "num_inference_steps": 16,
+      "evaluation_focus": [
+        "最终从左到右为黄、红、蓝，三个移动要求共同完成",
+        "白色底带跟随红杯、金色星星和杯口跟随蓝杯、白色花朵跟随黄杯移动，不能仅改色",
+        "杯子在台面上有合理的接触和阴影，数量为三",
+        "厨房及台面保持，圈线与文字不出现在结果中"
+      ],
+      "extra": {
+        "flux3_boxes": [
+          {
+            "id": "red_1",
+            "from": "ref_image_0",
+            "src_bbox": [
+              0.525,
+              0.151,
+              0.775,
+              0.339
+            ],
+            "tgt_bbox": [
+              0.525,
+              0.416,
+              0.775,
+              0.604
+            ],
+            "desc": "red mug"
+          },
+          {
+            "id": "blue_1",
+            "from": "ref_image_0",
+            "src_bbox": [
+              0.525,
+              0.424,
+              0.775,
+              0.61
+            ],
+            "tgt_bbox": [
+              0.525,
+              0.687,
+              0.775,
+              0.873
+            ],
+            "desc": "blue mug"
+          },
+          {
+            "id": "yellow_1",
+            "from": "ref_image_0",
+            "src_bbox": [
+              0.525,
+              0.698,
+              0.775,
+              0.884
+            ],
+            "tgt_bbox": [
+              0.525,
+              0.147,
+              0.775,
+              0.333
+            ],
+            "desc": "yellow mug"
+          }
+        ],
+        "input_protocol": "human-explicit-boxes-v1",
+        "source_benchmark": "canvas_multi_object_v1",
+        "has_ground_truth": false,
+        "box_provenance": "Manual auxiliary source_box and target_anchor from pilot benchmark. No parsing of scribble raster and no GT image. Preserve source box dimensions; bottom anchors for animals/plant/ottoman, center anchors for cups."
+      }
+    },
+    {
+      "id": "05-plant-ottoman-occlusion",
+      "task_type": "TI2I",
+      "prompt": "Swap the entire monstera plant with its terracotta pot and the teal ottoman using the source and target boxes. Preserve their sizes, appearances and floor support; update sofa occlusion and contact shadows and reconstruct the newly exposed sofa and floor. Preserve the side table and book.",
+      "input_images": [
+        "05-plant-ottoman-occlusion/source.png"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "seed": 42,
+      "num_inference_steps": 16,
+      "evaluation_focus": [
+        "整盆绿植到右侧、脚凳到左侧，两项均完成且各一个",
+        "绿植含叶片和陶盆完整移动，材质和物体尺度合理",
+        "修复原绿植后方的沙发和地面，新位置遮挡和光照成立",
+        "右侧边桌、书以及无关室内布局保持，去除标注"
+      ],
+      "extra": {
+        "flux3_boxes": [
+          {
+            "id": "plant_1",
+            "from": "ref_image_0",
+            "src_bbox": [
+              0.2,
+              0.025,
+              0.92,
+              0.395
+            ],
+            "tgt_bbox": [
+              0.16,
+              0.555,
+              0.88,
+              0.925
+            ],
+            "desc": "monstera and terracotta pot"
+          },
+          {
+            "id": "ottoman_1",
+            "from": "ref_image_0",
+            "src_bbox": [
+              0.61,
+              0.62,
+              0.94,
+              0.86
+            ],
+            "tgt_bbox": [
+              0.54,
+              0.085,
+              0.87,
+              0.325
+            ],
+            "desc": "teal ottoman"
+          }
+        ],
+        "input_protocol": "human-explicit-boxes-v1",
+        "source_benchmark": "canvas_multi_object_v1",
+        "has_ground_truth": false,
+        "box_provenance": "Manual auxiliary source_box and target_anchor from pilot benchmark. No parsing of scribble raster and no GT image. Preserve source box dimensions; bottom anchors for animals/plant/ottoman, center anchors for cups."
+      }
+    }
+  ]
+}

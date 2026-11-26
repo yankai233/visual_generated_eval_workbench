@@ -2,12 +2,63 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from urllib.parse import parse_qs, urlparse
 
 import pytest
 
 
 pytestmark = pytest.mark.skipif(not os.environ.get("WORKBENCH_BROWSER_URL"), reason="requires running workbench and Playwright")
+
+
+def test_version_folders_expand_and_keep_state_through_selection() -> None:
+    playwright = pytest.importorskip("playwright.sync_api")
+    bootstrap = {
+        "pipelines": [], "gpus": [], "cuda": {"available": False}, "jobs": [],
+        "benchmarks": [
+            {"name": "t2i", "sample_count": 1, "task_types": ["T2I"]},
+            {"name": "lighting_edit_v1", "sample_count": 1, "task_types": ["TI2I"]},
+            {"name": "lighting_edit_v2", "sample_count": 1, "task_types": ["TI2I"]},
+            {"name": "auto_relight_s", "sample_count": 1, "task_types": ["TI2I"], "deletable": True},
+        ],
+    }
+
+    with playwright.sync_playwright() as runtime:
+        browser = runtime.chromium.launch(headless=True, args=["--no-sandbox"])
+        page = browser.new_page()
+        page.route("**/api/bootstrap", lambda route: route.fulfill(json=bootstrap))
+        page.route("**/api/benchmarks/*/samples?*", lambda route: route.fulfill(json={
+            "samples": [{"id": "one", "task_type": "TI2I", "prompt": "sample", "input_images": []}],
+        }))
+        page.goto(os.environ["WORKBENCH_BROWSER_URL"])
+        workspace = page.locator("pipeline-workspace").first
+        workspace.locator('[data-mode="benchmark"]').click()
+        task = workspace.locator(".benchmark-folder > summary").filter(has_text="单图编辑")
+        family = workspace.locator(".benchmark-folder > summary").filter(has_text="lighting_edit")
+        version = workspace.locator('[data-benchmark-name="lighting_edit_v2"]')
+
+        playwright.expect(family).to_be_hidden()
+        task.focus()
+        task.press("Enter")
+        playwright.expect(family).to_be_visible()
+        playwright.expect(version).to_be_hidden()
+        family.click()
+        version.get_by_role("checkbox").check()
+        playwright.expect(workspace.locator("#sampleTotal")).to_have_text("2")
+        playwright.expect(family).to_contain_text("已选 1 / 2")
+        playwright.expect(version).to_be_visible()
+        task.click()
+        playwright.expect(version).to_be_hidden()
+        playwright.expect(workspace.locator("#sampleTotal")).to_have_text("2")
+        task.click()
+        version.get_by_role("combobox").select_option("en")
+        version.get_by_role("button", name="筛选样本").click()
+        picker = page.locator("benchmark-samples-page")
+        playwright.expect(picker.locator(".sample-item")).to_have_count(1)
+        picker.get_by_role("button", name="返回工作台").click()
+        playwright.expect(version.get_by_role("checkbox")).to_be_checked()
+        playwright.expect(version.get_by_role("combobox")).to_have_value("en")
+        browser.close()
 
 
 def test_multiple_benchmarks_filter_cancel_pagination_restore_and_independence() -> None:
@@ -49,14 +100,27 @@ def test_multiple_benchmarks_filter_cancel_pagination_restore_and_independence()
         workspace.locator('[data-benchmark-check="1"]').check()
         playwright.expect(workspace.locator("#sampleTotal")).to_have_text("63")
         workspace.locator('[data-benchmark-filter="0"]').click()
-        dialog = workspace.locator("#benchmarkSamplesDialog")
+        dialog = page.locator("benchmark-samples-page")
         playwright.expect(dialog).to_be_visible()
+        playwright.expect(page).to_have_url(re.compile(r"#benchmark-samples\?"))
+        playwright.expect(workspace).not_to_be_visible()
+        assert dialog.locator("#benchmarkSamplesPage").evaluate("e => e.tagName") == "MAIN"
         playwright.expect(dialog.locator(".sample-item")).to_have_count(50)
         dialog.locator("#nextSamplesBtn").click()
         playwright.expect(dialog.locator(".sample-item")).to_have_count(11)
         dialog.locator("#sampleSearch").fill("sample 61")
         playwright.expect(dialog.locator(".sample-item")).to_have_count(1)
         dialog.locator("#clearBenchmarkSamplesBtn").click()
+        # Browser back cancels the draft; forward and reload restore the page draft.
+        page.go_back()
+        playwright.expect(dialog).to_have_count(0)
+        playwright.expect(workspace.locator("#sampleTotal")).to_have_text("63")
+        page.go_forward()
+        playwright.expect(dialog.locator("#sampleSearch")).to_have_value("sample 61")
+        playwright.expect(dialog.locator('[data-sample-id="61"]')).not_to_be_checked()
+        page.reload(wait_until="networkidle")
+        playwright.expect(dialog.locator("#sampleSearch")).to_have_value("sample 61")
+        playwright.expect(dialog.locator('[data-sample-id="61"]')).not_to_be_checked()
         dialog.locator("#applyBenchmarkSamplesBtn").click()
         playwright.expect(workspace.locator("#sampleTotal")).to_have_text("62")
         workspace.locator('[data-benchmark-filter="1"]').click()
