@@ -1,0 +1,28 @@
+{
+  "id": "13-pattern-top",
+  "task_type": "TI2I",
+  "input_images": [
+    "source_image.png"
+  ],
+  "model_input": "source_image.png",
+  "prompt": "Relight with a soft key light directly above the person. Preserve the original subject, pose, camera angle, framing, and scene content. Return one edited photograph.",
+  "width": 194,
+  "height": 194,
+  "has_gt": false,
+  "source_issue": "top",
+  "source_issue_zh": "顶光",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 194,
+    "height": 194,
+    "sha256": "b487acdbad7461dcdde8515bbd1c56ccc3018a218a12d5fb016cb8850980623a"
+  },
+  "extra": {
+    "title": "顶光 · Top lighting",
+    "probe_family": "光位与光型",
+    "probe_name": "Top lighting",
+    "source_case": "deepflash_validation_r1c3",
+    "visual_checks_zh": "头顶、额头或鼻梁上面较亮；眼窝、鼻下和下巴下方相对变暗。",
+    "display_note": "光位与光型 · 头顶、额头或鼻梁上面较亮；眼窝、鼻下和下巴下方相对变暗。"
+  }
+}

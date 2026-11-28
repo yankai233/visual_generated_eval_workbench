@@ -22,7 +22,7 @@ class DemoPipeline(BaseGenerationPipeline):
     pipeline_group = "Test"
     display_name = "Demo Pipeline"
     description = "无需模型权重，用于验证页面、调度、暂停和输出目录。"
-    supported_tasks = ("T2I", "TI2I", "MultiReference")
+    supported_tasks = ("T2I", "TI2I", "MultiReference", "CanvasEdit")
     parameter_size = "无模型权重"
     max_reference_images = None
     reference_limit_note = "不限（仅用于工作台测试）"
@@ -83,4 +83,3 @@ class DemoPipeline(BaseGenerationPipeline):
         draw.rounded_rectangle(box, radius=18, fill=(255, 255, 255, 220))
         draw.multiline_text((54, 52), "\n".join(lines), fill=(20, 31, 26), font=font, spacing=10)
         return GenerationResult(images=[image], metadata={"seed": seed, "demo": True})
-

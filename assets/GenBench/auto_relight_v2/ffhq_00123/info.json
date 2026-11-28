@@ -1,0 +1,78 @@
+{
+  "id": "ffhq_00123",
+  "benchmark_title": "单图自动重打光_v2",
+  "task": "single_image_auto_relighting",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight this photograph as a photographer would on location. Return one photograph. Study the subject, the existing key light, surface shapes and materials, and the character of the scene. Choose a coherent lighting setup that makes the subject read clearly, reveals its form and texture, and gives the scene a deliberate photographic mood. Make the lighting improvement visibly apparent where it helps the composition.\n\nShape the key light with a suitable direction, softness, strength, and color. Use subtle fill to open unhelpful shadows while retaining depth. Use restrained separation light or reduce distracting background illumination when appropriate. Retain intentional shadows and believable falloff. Keep highlights, shadows, and reflections consistent with the chosen light and with nearby surfaces. Keep natural light colors where they support the mood.\n\nLimit the edit to illumination and its visible effects. Preserve identity, facial expression, pose, proportions, surface colors and textures, background contents, framing, viewpoint, focus and depth of field. Preserve text and logos. Keep visible fixtures and objects in place. Retain authentic detail and use restrained adjustments when the existing light already suits the photograph.",
+  "num_inference_steps": 1,
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "has_gt": true,
+  "gt_type": "photographer_captured_reference",
+  "category": "portrait",
+  "source_issue": "missing_fill",
+  "source_issue_zh": "主体缺少填充光",
+  "target_provenance": {
+    "dataset": "Flickr-Faces-HQ",
+    "dataset_url": "https://github.com/NVlabs/ffhq-dataset",
+    "split": "training",
+    "row_index": 123,
+    "revision": "ffhq-dataset-v2",
+    "image_id": "ffhq_00123",
+    "photo_title": "_MG_2972",
+    "photographer": "Tyler Johnson",
+    "photo_url": "https://www.flickr.com/photos/tylerrayphotography/4369549260/",
+    "file_url": "https://huggingface.co/datasets/marcosv/ffhq-dataset/resolve/main/Part1/00123.png",
+    "camera": null,
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "asset_cache_key": 100123,
+    "original_asset_sha256": "e91ae9dd7acea411c0679e40e152a2433b88a1a5a455607132bc85f73da07440",
+    "expected_md5": "930937d3d474c9dcccd41e8da2ae413d",
+    "processing": "EXIF orientation, RGB decoding, and LANCZOS downsampling to at most 1200 pixels on the long edge."
+  },
+  "source_construction": {
+    "kind": "synthetic_light_only",
+    "lighting_revision": "strong_light_v2",
+    "description_zh": "在主体区域减弱宽而柔的填充光，使主体暗面和背景分离不足。",
+    "selection": {
+      "row": 100123,
+      "category": "portrait",
+      "setup": "missing_fill",
+      "side": 1
+    },
+    "segments": []
+  },
+  "source_image": {
+    "file": "source_image.png",
+    "sha256": "43e3fdb41ecdba5a7e8d4f7ef0848ce799689608543a402e0ddc57ecf9d575c4",
+    "width": 1024,
+    "height": 1024
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "sha256": "6d2e418f69db2c1f8ac35f39686d353bd02d505de17854495530f8b13a09207c",
+    "width": 1024,
+    "height": 1024
+  },
+  "extra": {
+    "title": "主体缺少填充光",
+    "source_issue": "missing_fill",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_v2/ffhq_00123/target_image.png",
+    "display_note": "人像 · _MG_2972 · 在主体区域减弱宽而柔的填充光，使主体暗面和背景分离不足。",
+    "preview_images": [
+      {
+        "path": "ffhq_00123/source_image.png",
+        "label": "I_src · 布光退化"
+      },
+      {
+        "path": "ffhq_00123/target_image.png",
+        "label": "I_gt · 摄影实拍"
+      }
+    ]
+  }
+}

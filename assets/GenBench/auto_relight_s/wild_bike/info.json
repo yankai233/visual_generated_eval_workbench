@@ -1,0 +1,70 @@
+{
+  "id": "wild_bike",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "real_paired_capture",
+  "target_role": "one_captured_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "outdoor",
+  "dataset": "WildRelight",
+  "dataset_split": "small-aligned",
+  "dataset_url": "https://huggingface.co/datasets/Lez/wildrelight",
+  "paper_url": "https://arxiv.org/abs/2605.11696",
+  "attribution": "Lezhong Wang, Mehmet Onurcan Kaya, Siavash Bigdeli, Jeppe Revall Frisvad",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "capture_group": "bike",
+  "lighting_change": "Reveal an underlit bicycle, spokes, and the surrounding paving in daylight.",
+  "source_capture": {
+    "url": "https://huggingface.co/datasets/Lez/wildrelight/resolve/90ab579145da9f3ea998d706c8defd0d4b87641f/small-aligned/bike/photo/time5_hdr.exr",
+    "time_step": 5,
+    "sha256": "d4c0d31db0f38c3f327c76d842acad9aeafc6814bce630da7a270d90e1349bf8"
+  },
+  "target_capture": {
+    "url": "https://huggingface.co/datasets/Lez/wildrelight/resolve/90ab579145da9f3ea998d706c8defd0d4b87641f/small-aligned/bike/photo/time0_hdr.exr",
+    "time_step": 0,
+    "sha256": "28a7bf51b96e7707be4509f2636ddf5edd8ee8e0de8fdb5203b447d60e685918"
+  },
+  "preprocessing": "Pair-shared exposure based on the brighter frame’s 95th-percentile luminance, followed by x/(1+x) and sRGB encoding.",
+  "shared_exposure_scale": 7.689772395015682,
+  "review_note": "The input is very dark and this pair is a demanding exposure and relighting case. The reference is a daylight capture and changes the time-of-day look.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 1165,
+    "height": 774,
+    "sha256": "b70ad77726c898f6f4039dc0c8b3a119a5c04baf91d243bc0c8932bc3c8c3c45"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 1165,
+    "height": 774,
+    "sha256": "f9b0353b84f32b850a0134046c344ddd0b280e6aa0138581a6c2e11e22b7e51b"
+  },
+  "source_issue": "night_darkness",
+  "source_issue_zh": "夜间环境光不足",
+  "source_issue_note_zh": "夜间仅有少量环境光，自行车轮廓难以辨认。",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "extra": {
+    "title": "夜间环境光不足",
+    "source_issue": "night_darkness",
+    "display_note": "夜间仅有少量环境光，自行车轮廓难以辨认。 · WildRelight",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/wild_bike/target_image.png",
+    "preview_images": [
+      {
+        "path": "wild_bike/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "wild_bike/target_image.png",
+        "label": "实拍参考"
+      }
+    ]
+  }
+}

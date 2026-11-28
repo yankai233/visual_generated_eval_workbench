@@ -1,0 +1,16 @@
+external_python: /home/xianxiaole/miniconda3/envs/relight/bin/python
+repo_path: /home/xianxiaole/Code/yankai/projects/pythonlearn/Image-Generate-Filed/relighting/src/IC-Light
+base_model_path: /home/xianxiaole/Code/yankai/projects/Data/Model/basemodel/Gen/realistic-vision-v51
+text_encoder_path: /home/xianxiaole/Code/yankai/projects/Data/Model/encoder/clip-text-realistic-vision-v51
+rmbg_model_path: /home/xianxiaole/Code/yankai/projects/Data/Model/encoder/RMBG-1.4
+checkpoint: /home/xianxiaole/Code/yankai/projects/Data/Model/checkpoints/IC-Light/iclight_sd15_fbc.safetensors
+cpu_offload: false
+startup_timeout: 180
+generation_timeout: 600
+inference:
+  light_source: Use Background Image
+  guidance_scale: 7.0
+  highres_scale: 1.0
+  highres_denoise: 0.5
+  remove_background: true
+  positive_prompt: best quality

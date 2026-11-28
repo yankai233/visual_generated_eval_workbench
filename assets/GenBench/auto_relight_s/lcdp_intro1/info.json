@@ -1,0 +1,71 @@
+{
+  "id": "lcdp_intro1",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "expert_retouch",
+  "target_role": "one_image_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "portrait",
+  "dataset": "LCDP",
+  "dataset_url": "https://whyy.site/paper/lcdp",
+  "capture_group": "lcdp_intro1",
+  "license": "Derived from MIT-Adobe FiveK. Check the upstream file-specific terms.",
+  "source_issue": "backlighting",
+  "source_issue_zh": "逆光使主体正面变暗",
+  "source_issue_note_zh": "窗户逆光让合照人物的脸部难以辨认。",
+  "source_capture": {
+    "url": "https://whyy.site/_ipx/f_webp/imgs/lcdp/compare/intro1.test-input.webp",
+    "sha256": "b1394d016d72514bcb4c74e926b0ad6f743fcd5c00a48fe7607cdcf0767f0f51",
+    "size": [
+      800,
+      533
+    ]
+  },
+  "target_capture": {
+    "url": "https://whyy.site/_ipx/f_webp/imgs/lcdp/compare/intro1.test-gt.webp",
+    "sha256": "15a9cd2b324740e3724c1c3d1965d4d5a81935a03a9bf506cafc7c9647dea81c",
+    "size": [
+      800,
+      533
+    ]
+  },
+  "preprocessing": "Decoded to RGB PNG. Images with a longest edge above 1536 px were resized with Lanczos.",
+  "review_note": "Reference is an expert-retouched rendering of the same photo. Input was rendered by the LCDP authors from the same RAW to exhibit both over- and underexposure.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 800,
+    "height": 533,
+    "sha256": "6ad32ebc840d0cafb9562b756b1006562c5268c1ba958590f94bcf32cd918774"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 800,
+    "height": 533,
+    "sha256": "128b1145498498ae74d5ebaf5f15a733a3aa38631b6e11088c95b8433b98b42b"
+  },
+  "attribution": "Haoyuan Wang, Ke Xu, Rynson W. H. Lau",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "extra": {
+    "title": "逆光使主体正面变暗",
+    "source_issue": "backlighting",
+    "display_note": "窗户逆光让合照人物的脸部难以辨认。 · LCDP",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/lcdp_intro1/target_image.png",
+    "preview_images": [
+      {
+        "path": "lcdp_intro1/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "lcdp_intro1/target_image.png",
+        "label": "专家修图参考"
+      }
+    ]
+  }
+}

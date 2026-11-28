@@ -1,0 +1,74 @@
+{
+  "id": "flare_003967",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "real_paired_capture",
+  "target_role": "one_captured_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "outdoor",
+  "dataset": "FlareReal600",
+  "dataset_url": "https://zdafeng.github.io/projects/FlareReal600",
+  "capture_group": "flare_003967",
+  "license": "CC BY-NC-SA 4.0",
+  "source_issue": "lens_flare",
+  "source_issue_zh": "强光造成镜头眩光",
+  "source_issue_note_zh": "画面左侧灯光引起黄色镜头耀斑并遮住植物。",
+  "source_capture": {
+    "url": "https://zdafeng.github.io/projects/Packages/FlareReal600/Data/flare_pair/input/003967.jpg",
+    "sha256": "f17e6f1021dbb86c67694bc6e0b86cd68669f655e8e588034cd1c3b66b86e933",
+    "size": [
+      354,
+      768
+    ]
+  },
+  "target_capture": {
+    "url": "https://zdafeng.github.io/projects/Packages/FlareReal600/Data/flare_pair/gt/003967.jpg",
+    "sha256": "a71038774fb909aa550c886e397e6f1f7b11fa96ef4f29ed70f5bc0de6332bc2",
+    "size": [
+      354,
+      768
+    ]
+  },
+  "preprocessing": "Decoded to RGB PNG. Images with a longest edge above 1536 px were resized with Lanczos.",
+  "review_note": "Real paired flare-corrupted and flare-free captures published in the author gallery.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 354,
+    "height": 768,
+    "sha256": "02962a34078bd6beb3567618aa728305259dcf6ebb12b8f3f620211059f8dd4a"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 354,
+    "height": 768,
+    "sha256": "e03b5df24f9eafc2909f105e624124d53ddc2085e9cd37d531f5ea0883208fc4"
+  },
+  "attribution": "Dafeng Zhang and collaborators",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph as an on-location photographer would. Return one edited photograph. First study the existing light, the subject's shape and materials, and the relationship between the subject and background. Use visible cues such as the brighter side, the direction and edges of shadows, and the location of reflections. For a portrait, also inspect the cheeks, eye sockets, nose shadow, and hair or shoulder edges. Identify the lighting change, if any, that would most improve this particular photograph. Make the improvement clearly visible where it is needed, with its strength matched to the problem. Keep good lighting as it is or refine it subtly.\n\nUse the existing ambient and key light as a starting point. Choose only the adjustments that help this image. When shadows hide important detail, lift the affected area while keeping the subject's depth. When a harsh shadow distracts, soften its edge while keeping natural form shadows. When glare, flare, or an unintended color cast draws attention away from the subject, reduce it locally while retaining believable highlights and the scene's natural light colors. If the light is flat, a clearer direction or less fill may reveal form. A subtle edge highlight or a quieter background may help when the subject blends into its surroundings. Adjust direction, intensity, softness, contrast, warmth, coverage, and falloff as needed. Use lighting patterns only when their visible effect fits the scene. Keep highlights, shadows, and reflections consistent across nearby surfaces.\n\nLimit the edit to illumination and its visible effects. Preserve the subject's identity, expression, pose, proportions, colors and textures, the scene's contents and atmosphere, the framing and viewpoint, and the focus and depth of field. Keep existing objects, light fixtures, text, and logos in place. Retain authentic visible detail.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1536,
+  "extra": {
+    "title": "强光造成镜头眩光",
+    "source_issue": "lens_flare",
+    "display_note": "画面左侧灯光引起黄色镜头耀斑并遮住植物。 · FlareReal600",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_test_prompt/flare_003967/target_image.png",
+    "preview_images": [
+      {
+        "path": "flare_003967/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "flare_003967/target_image.png",
+        "label": "实拍参考"
+      }
+    ],
+    "source_benchmark": "auto_relight_s",
+    "source_case": "flare_003967",
+    "prompt_version": "v4"
+  }
+}

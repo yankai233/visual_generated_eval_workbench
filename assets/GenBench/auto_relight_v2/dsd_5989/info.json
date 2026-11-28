@@ -1,0 +1,86 @@
+{
+  "id": "dsd_5989",
+  "benchmark_title": "单图自动重打光_v2",
+  "task": "single_image_auto_relighting",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight this photograph as a photographer would on location. Return one photograph. Study the subject, the existing key light, surface shapes and materials, and the character of the scene. Choose a coherent lighting setup that makes the subject read clearly, reveals its form and texture, and gives the scene a deliberate photographic mood. Make the lighting improvement visibly apparent where it helps the composition.\n\nShape the key light with a suitable direction, softness, strength, and color. Use subtle fill to open unhelpful shadows while retaining depth. Use restrained separation light or reduce distracting background illumination when appropriate. Retain intentional shadows and believable falloff. Keep highlights, shadows, and reflections consistent with the chosen light and with nearby surfaces. Keep natural light colors where they support the mood.\n\nLimit the edit to illumination and its visible effects. Preserve identity, facial expression, pose, proportions, surface colors and textures, background contents, framing, viewpoint, focus and depth of field. Preserve text and logos. Keep visible fixtures and objects in place. Retain authentic detail and use restrained adjustments when the existing light already suits the photograph.",
+  "num_inference_steps": 1,
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "has_gt": true,
+  "gt_type": "photographer_captured_reference",
+  "category": "portrait",
+  "source_issue": "uneven_key",
+  "source_issue_zh": "主光偏向一侧",
+  "target_provenance": {
+    "dataset": "Dataseeds/DataSeeds.AI-Sample-Dataset-DSD",
+    "dataset_url": "https://huggingface.co/datasets/Dataseeds/DataSeeds.AI-Sample-Dataset-DSD",
+    "split": "train",
+    "row_index": 5989,
+    "revision": "ec9d657bedb70db5f70c9d49a634ad119153b993",
+    "image_id": "e8f58b36-98cb-42c5-8f8d-971bcb71e7fb",
+    "photo_title": "Festival figure.",
+    "photographer": null,
+    "photo_url": null,
+    "file_url": null,
+    "camera": "Canon EOS 70D",
+    "license": "Apache-2.0",
+    "license_url": null,
+    "asset_cache_key": 5989,
+    "original_asset_sha256": "6516790c3b6c57da678245d4b7aaa5f25c3833692bf71fa11906fece3488a11e",
+    "expected_md5": null,
+    "processing": "EXIF orientation, RGB decoding, and LANCZOS downsampling to at most 1200 pixels on the long edge."
+  },
+  "source_construction": {
+    "kind": "synthetic_light_only",
+    "lighting_revision": "strong_light_v2",
+    "description_zh": "改变主体上的左右照度分布，一侧偏暗、另一侧略亮。",
+    "selection": {
+      "row": 5989,
+      "category": "portrait",
+      "setup": "uneven_key",
+      "side": 1,
+      "segments": [
+        0,
+        2
+      ],
+      "strength": 1.12
+    },
+    "segments": [
+      "festival figure",
+      "flower crown"
+    ]
+  },
+  "source_image": {
+    "file": "source_image.png",
+    "sha256": "4635c703fd1d40b70c797f576483b9b15f099c921abe55e6825962e9a7482975",
+    "width": 1200,
+    "height": 857
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "sha256": "da9f80c0bce62cfe32f057ae96faca47df5f40c6b943662eac88e890bb735482",
+    "width": 1200,
+    "height": 857
+  },
+  "extra": {
+    "title": "主光偏向一侧",
+    "source_issue": "uneven_key",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_v2/dsd_5989/target_image.png",
+    "display_note": "人像 · Festival figure. · 改变主体上的左右照度分布，一侧偏暗、另一侧略亮。",
+    "preview_images": [
+      {
+        "path": "dsd_5989/source_image.png",
+        "label": "I_src · 布光退化"
+      },
+      {
+        "path": "dsd_5989/target_image.png",
+        "label": "I_gt · 摄影实拍"
+      }
+    ]
+  }
+}

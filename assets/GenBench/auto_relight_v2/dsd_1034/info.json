@@ -1,0 +1,83 @@
+{
+  "id": "dsd_1034",
+  "benchmark_title": "单图自动重打光_v2",
+  "task": "single_image_auto_relighting",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight this photograph as a photographer would on location. Return one photograph. Study the subject, the existing key light, surface shapes and materials, and the character of the scene. Choose a coherent lighting setup that makes the subject read clearly, reveals its form and texture, and gives the scene a deliberate photographic mood. Make the lighting improvement visibly apparent where it helps the composition.\n\nShape the key light with a suitable direction, softness, strength, and color. Use subtle fill to open unhelpful shadows while retaining depth. Use restrained separation light or reduce distracting background illumination when appropriate. Retain intentional shadows and believable falloff. Keep highlights, shadows, and reflections consistent with the chosen light and with nearby surfaces. Keep natural light colors where they support the mood.\n\nLimit the edit to illumination and its visible effects. Preserve identity, facial expression, pose, proportions, surface colors and textures, background contents, framing, viewpoint, focus and depth of field. Preserve text and logos. Keep visible fixtures and objects in place. Retain authentic detail and use restrained adjustments when the existing light already suits the photograph.",
+  "num_inference_steps": 1,
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "has_gt": true,
+  "gt_type": "photographer_captured_reference",
+  "category": "tabletop",
+  "source_issue": "missing_fill",
+  "source_issue_zh": "主体缺少填充光",
+  "target_provenance": {
+    "dataset": "Dataseeds/DataSeeds.AI-Sample-Dataset-DSD",
+    "dataset_url": "https://huggingface.co/datasets/Dataseeds/DataSeeds.AI-Sample-Dataset-DSD",
+    "split": "train",
+    "row_index": 1034,
+    "revision": "ec9d657bedb70db5f70c9d49a634ad119153b993",
+    "image_id": "061eae02-9c50-4bf7-9f01-434134e4957e",
+    "photo_title": "A close-up view of several type of food.",
+    "photographer": null,
+    "photo_url": null,
+    "file_url": null,
+    "camera": null,
+    "license": "Apache-2.0",
+    "license_url": null,
+    "asset_cache_key": 1034,
+    "original_asset_sha256": "49745e8746d62b57f1cb8b4182b1bb99dff03d7bb600c64ae254e86a0c7d7133",
+    "expected_md5": null,
+    "processing": "EXIF orientation, RGB decoding, and LANCZOS downsampling to at most 1200 pixels on the long edge."
+  },
+  "source_construction": {
+    "kind": "synthetic_light_only",
+    "lighting_revision": "strong_light_v2",
+    "description_zh": "在主体区域减弱宽而柔的填充光，使主体暗面和背景分离不足。",
+    "selection": {
+      "row": 1034,
+      "category": "tabletop",
+      "setup": "missing_fill",
+      "side": 1,
+      "segments": [
+        0
+      ]
+    },
+    "segments": [
+      "Food"
+    ]
+  },
+  "source_image": {
+    "file": "source_image.png",
+    "sha256": "d75a368f5b611657d2042acb74f663a7b422c0173ea3e654b96098e880f43dc9",
+    "width": 1200,
+    "height": 800
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "sha256": "1ebdead562c50c7b0fa3ca8aaec8eecfdeeea724b0ee590717921b80db239733",
+    "width": 1200,
+    "height": 800
+  },
+  "extra": {
+    "title": "主体缺少填充光",
+    "source_issue": "missing_fill",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_v2/dsd_1034/target_image.png",
+    "display_note": "静物与食物 · A close-up view of several type of food. · 在主体区域减弱宽而柔的填充光，使主体暗面和背景分离不足。",
+    "preview_images": [
+      {
+        "path": "dsd_1034/source_image.png",
+        "label": "I_src · 布光退化"
+      },
+      {
+        "path": "dsd_1034/target_image.png",
+        "label": "I_gt · 摄影实拍"
+      }
+    ]
+  }
+}

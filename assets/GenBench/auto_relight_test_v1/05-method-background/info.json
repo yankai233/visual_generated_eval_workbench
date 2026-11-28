@@ -1,0 +1,28 @@
+{
+  "id": "05-method-background",
+  "task_type": "TI2I",
+  "input_images": [
+    "source_image.png"
+  ],
+  "model_input": "source_image.png",
+  "prompt": "Add a soft pool of background light behind the cup. Hold the subject illumination steady. Preserve the original subject, pose, camera angle, framing, and scene content. Return one edited photograph.",
+  "width": 984,
+  "height": 1024,
+  "has_gt": false,
+  "source_issue": "background",
+  "source_issue_zh": "背景光",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 984,
+    "height": 1024,
+    "sha256": "e0f08b5bef5c79b4c80e3e34eafaf4f314a5518daf64bec63ecad6550bed4d1c"
+  },
+  "extra": {
+    "title": "背景光 · Background light",
+    "probe_family": "控光方法",
+    "probe_name": "Background light",
+    "source_case": "open_obj_13_ceramic_cup",
+    "visual_checks_zh": "背景出现局部亮区或渐变；杯子自身亮度和反射大致保持。",
+    "display_note": "控光方法 · 背景出现局部亮区或渐变；杯子自身亮度和反射大致保持。"
+  }
+}

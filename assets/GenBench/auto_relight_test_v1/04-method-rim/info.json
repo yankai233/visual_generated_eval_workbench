@@ -1,0 +1,28 @@
+{
+  "id": "04-method-rim",
+  "task_type": "TI2I",
+  "input_images": [
+    "source_image.png"
+  ],
+  "model_input": "source_image.png",
+  "prompt": "Add a subtle cool rim light from camera-right behind the person. Preserve the original subject, pose, camera angle, framing, and scene content. Return one edited photograph.",
+  "width": 194,
+  "height": 194,
+  "has_gt": false,
+  "source_issue": "rim",
+  "source_issue_zh": "轮廓光",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 194,
+    "height": 194,
+    "sha256": "b487acdbad7461dcdde8515bbd1c56ccc3018a218a12d5fb016cb8850980623a"
+  },
+  "extra": {
+    "title": "轮廓光 · Rim light",
+    "probe_family": "控光方法",
+    "probe_name": "Rim light",
+    "source_case": "deepflash_validation_r1c3",
+    "visual_checks_zh": "画面右侧发丝或肩缘出现局部细亮边；脸部没有被整体染蓝。",
+    "display_note": "控光方法 · 画面右侧发丝或肩缘出现局部细亮边；脸部没有被整体染蓝。"
+  }
+}

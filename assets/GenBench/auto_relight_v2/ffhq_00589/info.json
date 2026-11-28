@@ -1,0 +1,78 @@
+{
+  "id": "ffhq_00589",
+  "benchmark_title": "单图自动重打光_v2",
+  "task": "single_image_auto_relighting",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight this photograph as a photographer would on location. Return one photograph. Study the subject, the existing key light, surface shapes and materials, and the character of the scene. Choose a coherent lighting setup that makes the subject read clearly, reveals its form and texture, and gives the scene a deliberate photographic mood. Make the lighting improvement visibly apparent where it helps the composition.\n\nShape the key light with a suitable direction, softness, strength, and color. Use subtle fill to open unhelpful shadows while retaining depth. Use restrained separation light or reduce distracting background illumination when appropriate. Retain intentional shadows and believable falloff. Keep highlights, shadows, and reflections consistent with the chosen light and with nearby surfaces. Keep natural light colors where they support the mood.\n\nLimit the edit to illumination and its visible effects. Preserve identity, facial expression, pose, proportions, surface colors and textures, background contents, framing, viewpoint, focus and depth of field. Preserve text and logos. Keep visible fixtures and objects in place. Retain authentic detail and use restrained adjustments when the existing light already suits the photograph.",
+  "num_inference_steps": 1,
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "has_gt": true,
+  "gt_type": "photographer_captured_reference",
+  "category": "portrait",
+  "source_issue": "hard_shadow",
+  "source_issue_zh": "主体被硬阴影切割",
+  "target_provenance": {
+    "dataset": "Flickr-Faces-HQ",
+    "dataset_url": "https://github.com/NVlabs/ffhq-dataset",
+    "split": "training",
+    "row_index": 589,
+    "revision": "ffhq-dataset-v2",
+    "image_id": "ffhq_00589",
+    "photo_title": "Fórum de debate sobre a Medida Provisória 752/16",
+    "photographer": "Assembleia Legislativa do Paraná",
+    "photo_url": "https://www.flickr.com/photos/legislativopr/33170704180/",
+    "file_url": "https://huggingface.co/datasets/marcosv/ffhq-dataset/resolve/main/Part1/00589.png",
+    "camera": null,
+    "license": "PDM 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "asset_cache_key": 100589,
+    "original_asset_sha256": "86a8ec9809595f8061a4a9446b01a53f2b29386956d8ca5861d218af6da1ef39",
+    "expected_md5": "9c1d733bc9758808df39bafdbd5fc3d1",
+    "processing": "EXIF orientation, RGB decoding, and LANCZOS downsampling to at most 1200 pixels on the long edge."
+  },
+  "source_construction": {
+    "kind": "synthetic_light_only",
+    "lighting_revision": "strong_light_v2",
+    "description_zh": "用有半影的投影覆盖主体的局部区域，形成不利于构图的光影分割。",
+    "selection": {
+      "row": 100589,
+      "category": "portrait",
+      "setup": "hard_shadow",
+      "side": 1
+    },
+    "segments": []
+  },
+  "source_image": {
+    "file": "source_image.png",
+    "sha256": "60500be4cc03defc059fa062214c3408a5d7330e7345bc782d542ca3fada99c7",
+    "width": 1024,
+    "height": 1024
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "sha256": "ff2ef5850a933a0545f4304bc215c561d75b13d837b271147aa0cf251fd17817",
+    "width": 1024,
+    "height": 1024
+  },
+  "extra": {
+    "title": "主体被硬阴影切割",
+    "source_issue": "hard_shadow",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_v2/ffhq_00589/target_image.png",
+    "display_note": "人像 · Fórum de debate sobre a Medida Provisória 752/16 · 用有半影的投影覆盖主体的局部区域，形成不利于构图的光影分割。",
+    "preview_images": [
+      {
+        "path": "ffhq_00589/source_image.png",
+        "label": "I_src · 布光退化"
+      },
+      {
+        "path": "ffhq_00589/target_image.png",
+        "label": "I_gt · 摄影实拍"
+      }
+    ]
+  }
+}

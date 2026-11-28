@@ -1,0 +1,78 @@
+{
+  "id": "ffhq_00433",
+  "benchmark_title": "单图自动重打光_v2",
+  "task": "single_image_auto_relighting",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight this photograph as a photographer would on location. Return one photograph. Study the subject, the existing key light, surface shapes and materials, and the character of the scene. Choose a coherent lighting setup that makes the subject read clearly, reveals its form and texture, and gives the scene a deliberate photographic mood. Make the lighting improvement visibly apparent where it helps the composition.\n\nShape the key light with a suitable direction, softness, strength, and color. Use subtle fill to open unhelpful shadows while retaining depth. Use restrained separation light or reduce distracting background illumination when appropriate. Retain intentional shadows and believable falloff. Keep highlights, shadows, and reflections consistent with the chosen light and with nearby surfaces. Keep natural light colors where they support the mood.\n\nLimit the edit to illumination and its visible effects. Preserve identity, facial expression, pose, proportions, surface colors and textures, background contents, framing, viewpoint, focus and depth of field. Preserve text and logos. Keep visible fixtures and objects in place. Retain authentic detail and use restrained adjustments when the existing light already suits the photograph.",
+  "num_inference_steps": 1,
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "has_gt": true,
+  "gt_type": "photographer_captured_reference",
+  "category": "portrait",
+  "source_issue": "mixed_spill",
+  "source_issue_zh": "主光与局部杂光冲突",
+  "target_provenance": {
+    "dataset": "Flickr-Faces-HQ",
+    "dataset_url": "https://github.com/NVlabs/ffhq-dataset",
+    "split": "training",
+    "row_index": 433,
+    "revision": "ffhq-dataset-v2",
+    "image_id": "ffhq_00433",
+    "photo_title": "_AIA9321",
+    "photographer": "TÀI FOTO",
+    "photo_url": "https://www.flickr.com/photos/cutai/37964780021/",
+    "file_url": "https://huggingface.co/datasets/marcosv/ffhq-dataset/resolve/main/Part1/00433.png",
+    "camera": null,
+    "license": "PDM 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "asset_cache_key": 100433,
+    "original_asset_sha256": "df62d39027373d76c85b2b3d032c184c4b1bc4fdb744363c5fbeafdbb21e11d6",
+    "expected_md5": "1d6dbac14bf4c7d27244770cc418d166",
+    "processing": "EXIF orientation, RGB decoding, and LANCZOS downsampling to at most 1200 pixels on the long edge."
+  },
+  "source_construction": {
+    "kind": "synthetic_light_only",
+    "lighting_revision": "strong_light_v2",
+    "description_zh": "在主体一侧加入有色杂光，并改变该侧的照度。",
+    "selection": {
+      "row": 100433,
+      "category": "portrait",
+      "setup": "mixed_spill",
+      "side": -1
+    },
+    "segments": []
+  },
+  "source_image": {
+    "file": "source_image.png",
+    "sha256": "95baa39ab3383c48ad2bf8f672889b48e67ff441b9283ac049c972141e603dc6",
+    "width": 1024,
+    "height": 1024
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "sha256": "1751e641c1d11a51df87241c4559605a150c8a44c9a9fa3342f7d124f1a1cb7a",
+    "width": 1024,
+    "height": 1024
+  },
+  "extra": {
+    "title": "主光与局部杂光冲突",
+    "source_issue": "mixed_spill",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_v2/ffhq_00433/target_image.png",
+    "display_note": "人像 · _AIA9321 · 在主体一侧加入有色杂光，并改变该侧的照度。",
+    "preview_images": [
+      {
+        "path": "ffhq_00433/source_image.png",
+        "label": "I_src · 布光退化"
+      },
+      {
+        "path": "ffhq_00433/target_image.png",
+        "label": "I_gt · 摄影实拍"
+      }
+    ]
+  }
+}

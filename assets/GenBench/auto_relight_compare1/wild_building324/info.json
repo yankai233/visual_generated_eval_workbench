@@ -1,0 +1,73 @@
+{
+  "id": "wild_building324",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "real_paired_capture",
+  "target_role": "one_captured_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "outdoor",
+  "dataset": "WildRelight",
+  "dataset_split": "small-aligned",
+  "dataset_url": "https://huggingface.co/datasets/Lez/wildrelight",
+  "paper_url": "https://arxiv.org/abs/2605.11696",
+  "capture_group": "building324",
+  "attribution": "Lezhong Wang, Mehmet Onurcan Kaya, Siavash Bigdeli, Jeppe Revall Frisvad",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_issue": "flat_daylight",
+  "source_issue_zh": "漫射日光导致画面层次弱",
+  "source_issue_note_zh": "阴天漫射光下建筑缺少受光层次，参考图有更明确的天空和立面光感。",
+  "lighting_change": "Increase directional daylight contrast on the exterior.",
+  "source_capture": {
+    "url": "https://huggingface.co/datasets/Lez/wildrelight/resolve/90ab579145da9f3ea998d706c8defd0d4b87641f/small-aligned/building324/photo/time5_hdr.exr",
+    "time_step": 5,
+    "sha256": "41579fcfd39444b1f2eed64b931b409e053c99629d66ec141147aa0aa81ed1b1"
+  },
+  "target_capture": {
+    "url": "https://huggingface.co/datasets/Lez/wildrelight/resolve/90ab579145da9f3ea998d706c8defd0d4b87641f/small-aligned/building324/photo/time0_hdr.exr",
+    "time_step": 0,
+    "sha256": "e256a321dcb53e1f9a4ebf4cdf6e31b2de39dbe60f04f6b8b155827f17487959"
+  },
+  "preprocessing": "Pair-shared exposure based on 95th-percentile luminance, Reinhard tone mapping and sRGB encoding.",
+  "shared_exposure_scale": 10.203105991978612,
+  "review_note": "Clouds and foliage change between time steps.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 1162,
+    "height": 778,
+    "sha256": "fdc987ebdca09385f91f511a4965e20a4aea6683ce186a73a101bc17f4b82d64"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 1162,
+    "height": 778,
+    "sha256": "0f799c0d8b3a1ce684872147ab36fbf049554247defbdf9a819441d7bea46fa8"
+  },
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph as an on-location photographer would. Return one edited photograph. First study the existing light, the subject's shape and materials, and the relationship between the subject and background. Use visible cues such as the brighter side, the direction and edges of shadows, and the location of reflections. For a portrait, also inspect the cheeks, eye sockets, nose shadow, and hair or shoulder edges. Identify the lighting change, if any, that would most improve this particular photograph. Make the improvement clearly visible where it is needed, with its strength matched to the problem. Keep good lighting as it is or refine it subtly.\n\nUse the existing ambient and key light as a starting point. Choose only the adjustments that help this image. When shadows hide important detail, lift the affected area while keeping the subject's depth. When a harsh shadow distracts, soften its edge while keeping natural form shadows. When glare, flare, or an unintended color cast draws attention away from the subject, reduce it locally while retaining believable highlights and the scene's natural light colors. If the light is flat, a clearer direction or less fill may reveal form. A subtle edge highlight or a quieter background may help when the subject blends into its surroundings. Adjust direction, intensity, softness, contrast, warmth, coverage, and falloff as needed. Use lighting patterns only when their visible effect fits the scene. Keep highlights, shadows, and reflections consistent across nearby surfaces.\n\nLimit the edit to illumination and its visible effects. Preserve the subject's identity, expression, pose, proportions, colors and textures, the scene's contents and atmosphere, the framing and viewpoint, and the focus and depth of field. Keep existing objects, light fixtures, text, and logos in place. Retain authentic visible detail.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "extra": {
+    "title": "漫射日光导致画面层次弱",
+    "source_issue": "flat_daylight",
+    "display_note": "阴天漫射光下建筑缺少受光层次，参考图有更明确的天空和立面光感。 · WildRelight",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_test_prompt/wild_building324/target_image.png",
+    "preview_images": [
+      {
+        "path": "wild_building324/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "wild_building324/target_image.png",
+        "label": "实拍参考"
+      }
+    ],
+    "source_benchmark": "auto_relight_s",
+    "source_case": "wild_building324",
+    "prompt_version": "v4"
+  }
+}

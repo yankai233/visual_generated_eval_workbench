@@ -344,6 +344,7 @@ class JobManager:
                             "benchmark": message.get("benchmark"),
                             "sample_id": message.get("sample_id"),
                             "images": message["images"],
+                            "videos": message.get("videos", []),
                             "duration_seconds": message["duration_seconds"],
                             "request": message.get("request", {}),
                             "metadata": message.get("metadata", {}),

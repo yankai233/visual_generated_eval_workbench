@@ -1,0 +1,71 @@
+{
+  "id": "lcdp_cmp2",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "expert_retouch",
+  "target_role": "one_image_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "outdoor",
+  "dataset": "LCDP",
+  "dataset_url": "https://whyy.site/paper/lcdp",
+  "capture_group": "lcdp_cmp2",
+  "license": "Derived from MIT-Adobe FiveK. Check the upstream file-specific terms.",
+  "source_issue": "mixed_exposure",
+  "source_issue_zh": "局部过曝与欠曝同时存在",
+  "source_issue_note_zh": "天空和受光建筑过亮，街道及背光立面偏暗。",
+  "source_capture": {
+    "url": "https://whyy.site/_ipx/f_webp/imgs/lcdp/compare/cmp2.test-input.webp",
+    "sha256": "7c3a42ae2192e23d122dea18c62a6ee9a04bf45613ac2376c252d5fd00c783df",
+    "size": [
+      800,
+      537
+    ]
+  },
+  "target_capture": {
+    "url": "https://whyy.site/_ipx/f_webp/imgs/lcdp/compare/cmp2.test-gt.webp",
+    "sha256": "353cceb9ce78d47262b3ede9c6aef084bb074b86c89f8ec16f699117014deb29",
+    "size": [
+      800,
+      537
+    ]
+  },
+  "preprocessing": "Decoded to RGB PNG. Images with a longest edge above 1536 px were resized with Lanczos.",
+  "review_note": "Reference is an expert-retouched rendering of the same photo. Input was rendered by the LCDP authors from the same RAW to exhibit both over- and underexposure.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 800,
+    "height": 537,
+    "sha256": "ad3af03663d2ddd487cea55d4b97bf9536a31c45f87d1ac2fa6ef31e759e3360"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 800,
+    "height": 537,
+    "sha256": "b170e626778a72a44c8e0c5e4030728b3dde95f65d74a359998f6b44e92286be"
+  },
+  "attribution": "Haoyuan Wang, Ke Xu, Rynson W. H. Lau",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "extra": {
+    "title": "局部过曝与欠曝同时存在",
+    "source_issue": "mixed_exposure",
+    "display_note": "天空和受光建筑过亮，街道及背光立面偏暗。 · LCDP",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/lcdp_cmp2/target_image.png",
+    "preview_images": [
+      {
+        "path": "lcdp_cmp2/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "lcdp_cmp2/target_image.png",
+        "label": "专家修图参考"
+      }
+    ]
+  }
+}

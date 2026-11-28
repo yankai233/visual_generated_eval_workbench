@@ -1,0 +1,84 @@
+{
+  "id": "dsd_3212",
+  "benchmark_title": "单图自动重打光_v2",
+  "task": "single_image_auto_relighting",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight this photograph as a photographer would on location. Return one photograph. Study the subject, the existing key light, surface shapes and materials, and the character of the scene. Choose a coherent lighting setup that makes the subject read clearly, reveals its form and texture, and gives the scene a deliberate photographic mood. Make the lighting improvement visibly apparent where it helps the composition.\n\nShape the key light with a suitable direction, softness, strength, and color. Use subtle fill to open unhelpful shadows while retaining depth. Use restrained separation light or reduce distracting background illumination when appropriate. Retain intentional shadows and believable falloff. Keep highlights, shadows, and reflections consistent with the chosen light and with nearby surfaces. Keep natural light colors where they support the mood.\n\nLimit the edit to illumination and its visible effects. Preserve identity, facial expression, pose, proportions, surface colors and textures, background contents, framing, viewpoint, focus and depth of field. Preserve text and logos. Keep visible fixtures and objects in place. Retain authentic detail and use restrained adjustments when the existing light already suits the photograph.",
+  "num_inference_steps": 1,
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "has_gt": true,
+  "gt_type": "photographer_captured_reference",
+  "category": "portrait",
+  "source_issue": "missing_fill",
+  "source_issue_zh": "主体缺少填充光",
+  "target_provenance": {
+    "dataset": "Dataseeds/DataSeeds.AI-Sample-Dataset-DSD",
+    "dataset_url": "https://huggingface.co/datasets/Dataseeds/DataSeeds.AI-Sample-Dataset-DSD",
+    "split": "train",
+    "row_index": 3212,
+    "revision": "ec9d657bedb70db5f70c9d49a634ad119153b993",
+    "image_id": "9943ef90-0825-4c33-9363-994e70b7dd63",
+    "photo_title": "Sailor woman",
+    "photographer": null,
+    "photo_url": null,
+    "file_url": null,
+    "camera": "Canon EOS 5D Mark III",
+    "license": "Apache-2.0",
+    "license_url": null,
+    "asset_cache_key": 3212,
+    "original_asset_sha256": "07d48b86b17a9d02126cad1478da135e15d09680ed7a8504535cc642ca4d5543",
+    "expected_md5": null,
+    "processing": "EXIF orientation, RGB decoding, and LANCZOS downsampling to at most 1200 pixels on the long edge."
+  },
+  "source_construction": {
+    "kind": "synthetic_light_only",
+    "lighting_revision": "strong_light_v2",
+    "description_zh": "在主体区域减弱宽而柔的填充光，使主体暗面和背景分离不足。",
+    "selection": {
+      "row": 3212,
+      "category": "portrait",
+      "setup": "missing_fill",
+      "side": -1,
+      "region": [
+        0.45,
+        0.53,
+        0.36,
+        0.46
+      ]
+    },
+    "segments": []
+  },
+  "source_image": {
+    "file": "source_image.png",
+    "sha256": "f0c8cee7720ead29845afad11ef843b32888b57fec0df1ed38a1c0189571885d",
+    "width": 1200,
+    "height": 805
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "sha256": "345bfccdbf24bd5d94eb183516a16a3ced648464a4d81115b30cc43497ac252a",
+    "width": 1200,
+    "height": 805
+  },
+  "extra": {
+    "title": "主体缺少填充光",
+    "source_issue": "missing_fill",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_v2/dsd_3212/target_image.png",
+    "display_note": "人像 · Sailor woman · 在主体区域减弱宽而柔的填充光，使主体暗面和背景分离不足。",
+    "preview_images": [
+      {
+        "path": "dsd_3212/source_image.png",
+        "label": "I_src · 布光退化"
+      },
+      {
+        "path": "dsd_3212/target_image.png",
+        "label": "I_gt · 摄影实拍"
+      }
+    ]
+  }
+}

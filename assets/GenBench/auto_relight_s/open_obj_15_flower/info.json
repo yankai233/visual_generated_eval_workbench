@@ -1,0 +1,85 @@
+{
+  "id": "open_obj_15_flower",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "real_paired_capture",
+  "target_role": "one_captured_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "studio_object",
+  "dataset": "OpenIllumination",
+  "dataset_split": "lighting_patterns",
+  "dataset_url": "https://huggingface.co/datasets/OpenIllumination/OpenIllumination",
+  "paper_url": "https://papers.neurips.cc/paper_files/paper/2023/hash/74a67268c5cc5910f64938cac4526a90-Abstract-Datasets_and_Benchmarks.html",
+  "capture_group": "obj_15_flower",
+  "camera": "CB5",
+  "attribution": "Isabella Liu, Linghao Chen, Ziyang Fu, Liwen Wu, Haian Jin, Zhong Li, Chin Ming Ryan Wong, Yi Xu, Ravi Ramamoorthi, Zexiang Xu, Hao Su",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_issue": "poor_key_direction",
+  "source_issue_zh": "主光方向不利于材质和形状呈现",
+  "source_issue_note_zh": "侧向主光只打亮少量花瓣，花簇和绿叶层次不足。",
+  "lighting_change": "Change the active light group in the light stage while retaining object and camera pose.",
+  "source_capture": {
+    "url": "https://huggingface.co/datasets/OpenIllumination/OpenIllumination/resolve/006beced878d3fb7187ded8e20ee63d9c5020fcb/lighting_patterns/obj_15_flower/Lights/002/raw_undistorted/CB5.JPG",
+    "light_pattern": "002",
+    "sha256": "833f4916e333cf684f451941296fdedc3af4ec1961972f7fa3a444cbff325cc0",
+    "crop_xyxy": [
+      332,
+      551,
+      2112,
+      2716
+    ]
+  },
+  "target_capture": {
+    "url": "https://huggingface.co/datasets/OpenIllumination/OpenIllumination/resolve/006beced878d3fb7187ded8e20ee63d9c5020fcb/lighting_patterns/obj_15_flower/Lights/011/raw_undistorted/CB5.JPG",
+    "light_pattern": "011",
+    "sha256": "c08b2a8b33de04579d9ead072979adbe0f16121246d60112f41e1bab64fac311",
+    "crop_xyxy": [
+      332,
+      551,
+      2112,
+      2716
+    ]
+  },
+  "mask_capture": {
+    "url": "https://huggingface.co/datasets/OpenIllumination/OpenIllumination/resolve/006beced878d3fb7187ded8e20ee63d9c5020fcb/lighting_patterns/obj_15_flower/Lights/011/obj_masked_thumbnail/CB5.png",
+    "sha256": "c89b0f45db2201292bcfb4c8f37ccf9cf8682aea7500356eeeeb76b115452901"
+  },
+  "preprocessing": "Applied the same official alpha mask and crop to both undistorted captures. Composited on black and limited the longest edge to 1024 px.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 842,
+    "height": 1024,
+    "sha256": "b29baf8b042fa6d5b827663ef0c8d3908cd57b9810f06198b74ca7c3499cff39"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 842,
+    "height": 1024,
+    "sha256": "ed62a79722792441e1270fd7ff2d29a90510e004a3594639d373e1bd4f14c37e"
+  },
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1536,
+  "extra": {
+    "title": "主光方向不利于材质和形状呈现",
+    "source_issue": "poor_key_direction",
+    "display_note": "侧向主光只打亮少量花瓣，花簇和绿叶层次不足。 · OpenIllumination",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/open_obj_15_flower/target_image.png",
+    "preview_images": [
+      {
+        "path": "open_obj_15_flower/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "open_obj_15_flower/target_image.png",
+        "label": "实拍参考"
+      }
+    ]
+  }
+}

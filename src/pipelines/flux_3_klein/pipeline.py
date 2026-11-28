@@ -12,11 +12,11 @@ class Flux3KleinWorkbenchPipeline(DiffusersPipelineAdapter):
     pipeline_name = "flux_3_klein"
     pipeline_group = "FLUX"
     display_name = "FLUX.3 Image Klein"
-    description = "FLUX.3 的 16 步蒸馏版，支持文生图、单图编辑和多参考图生成。"
-    supported_tasks = ("T2I", "TI2I", "MultiReference")
+    description = "FLUX.3 的 16 步蒸馏版，可接收画布双图输入及显式源框/目标框布局控制。"
+    supported_tasks = ("T2I", "TI2I", "MultiReference", "CanvasEdit")
     parameter_size = "5.6B 图像 Transformer"
     max_reference_images = 10
-    reference_limit_note = "最多 10 张参考图；默认直接使用 Prompt，不加载独立 Prompt Upsampler"
+    reference_limit_note = "最多 10 张参考图；本地配置启用官方 Prompt Upsampler，保留扩写后的提示词"
     supported_devices = ("cuda",)
     default_num_inference_steps = 16
     diffusers_class_name = "ModularPipeline"
@@ -50,4 +50,9 @@ class Flux3KleinWorkbenchPipeline(DiffusersPipelineAdapter):
         # depending on the installed Diffusers revision, may be rejected.
         kwargs.pop("guidance_scale", None)
         kwargs.pop("negative_prompt", None)
+        kwargs["output"] = ["images", "prompt"]
+        if request.extra.get("flux3_boxes"):
+            if not self.config.get("prompt_upsampling", False):
+                raise ValueError("FLUX3 显式框控制需要启用 prompt_upsampling")
+            kwargs["boxes"] = request.extra["flux3_boxes"]
         return kwargs

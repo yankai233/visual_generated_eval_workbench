@@ -1,2 +1,2 @@
-"""Evaluation metrics will be added here in a later phase."""
+"""Task-specific image evaluation and saved Workbench scores."""
 

@@ -1,0 +1,56 @@
+{
+  "columns": [
+    {
+      "pipeline": "gpt_image_2",
+      "config_name": "commercial_v4"
+    },
+    {
+      "pipeline": "gpt_image_2",
+      "config_name": "commercial_v4_vlm_once"
+    },
+    {
+      "pipeline": "seedream_5_0",
+      "config_name": "commercial_v4"
+    },
+    {
+      "pipeline": "seedream_5_0",
+      "config_name": "commercial_v4_vlm_once"
+    },
+    {
+      "pipeline": "seedream_5_0_flash",
+      "config_name": "commercial_v4"
+    },
+    {
+      "pipeline": "seedream_5_0_flash",
+      "config_name": "commercial_v4_vlm_once"
+    },
+    {
+      "pipeline": "seedream_5_0_pro",
+      "config_name": "commercial_v4"
+    },
+    {
+      "pipeline": "seedream_5_0_pro",
+      "config_name": "commercial_v4_vlm_once"
+    },
+    {
+      "pipeline": "seedream_5_5",
+      "config_name": "commercial_v4"
+    },
+    {
+      "pipeline": "seedream_5_5",
+      "config_name": "commercial_v4_vlm_once"
+    },
+    {
+      "pipeline": "qwen_image_2_1",
+      "config_name": "commercial_v4"
+    },
+    {
+      "pipeline": "qwen_image_2_1",
+      "config_name": "commercial_v4_vlm_once"
+    },
+    {
+      "pipeline": "veraretouch",
+      "config_name": "default"
+    }
+  ]
+}

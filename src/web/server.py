@@ -14,7 +14,7 @@ from starlette.concurrency import run_in_threadpool
 from fastapi.staticfiles import StaticFiles
 from PIL import Image, UnidentifiedImageError
 
-from src.data.benchmark_loader import BenchmarkError, list_benchmarks, load_benchmark
+from src.data.benchmark_loader import AUTO_RELIGHT_BENCHMARK, BenchmarkError, list_benchmarks, load_benchmark
 from src.data.schemas import BenchmarkSelection, CreateJobRequest, SampleModel
 from src.data.sample_identity import prepare_sample
 from src.data.result_catalog import ResultCatalog
@@ -46,11 +46,15 @@ from src.utils.paths import (
     UPLOAD_ROOT,
     ensure_project_dirs,
 )
-from src.web.schemas import SaveConfigRequest
+from src.web.schemas import SaveConfigRequest, RenderCanvasRequest
+from src.data.canvas import render_canvas
 from src.web.comparison import comparison_router
 from src.web.auxiliary import auxiliary_router
 from src.web.pipeline_editor import pipeline_editor_router
 from src.web.outpainting_comparison import outpainting_comparison_router
+from src.web.datasets import dataset_router
+from src.web.canvas_board import canvas_board_router
+from src.tools.canvas_store import CanvasStore
 from src.tools.markdown_store import MarkdownStore
 from src.utils.paths import MARKDOWN_ROOT
 
@@ -93,6 +97,9 @@ def _public_snapshot(snapshot: dict[str, Any]) -> dict[str, Any]:
             target_path = request.get("extra", {}).get("target_image_path")
             if target_path and (target_url := _input_image_url(target_path)):
                 request["target_image_url"] = target_url
+        if isinstance(request, dict):
+            request["input_video_urls"] = [url for path in request.get("input_videos", []) if (url := _input_image_url(path))]
+        result["video_urls"] = [url for path in result.get("videos", []) if (url := _output_url(path))]
         if result.get("preview_id"):
             saved = result.get("saved_images", {})
             result["image_urls"] = [
@@ -169,6 +176,8 @@ def create_app() -> FastAPI:
     app.include_router(comparison_router(ResultCatalog(GEN_OUTPUT_ROOT, BENCHMARK_ROOT)))
     app.include_router(outpainting_comparison_router(OutpaintingResultCatalog(OUTPAINTING_EVAL_ROOT)))
     app.include_router(auxiliary_router(MarkdownStore(MARKDOWN_ROOT)))
+    app.include_router(dataset_router())
+    app.include_router(canvas_board_router(CanvasStore(OUTPUT_ROOT / "canvas"), ResultCatalog(GEN_OUTPUT_ROOT, BENCHMARK_ROOT)))
     app.mount("/static", StaticFiles(directory=STATIC_ROOT), name="static")
     app.mount("/files/output", StaticFiles(directory=OUTPUT_ROOT), name="output-files")
     app.mount(
@@ -196,6 +205,8 @@ def create_app() -> FastAPI:
     async def bootstrap() -> dict[str, Any]:
         pipelines = []
         for name, pipeline_cls in discover_pipelines().items():
+            if getattr(pipeline_cls, "hidden_from_selector", False):
+                continue
             pipelines.append(_pipeline_payload(name, pipeline_cls))
         return {
             "pipelines": pipelines,
@@ -279,9 +290,50 @@ def create_app() -> FastAPI:
                         raise HTTPException(status_code=400, detail="Benchmark 图片不在允许的目录中") from exc
                     urls.append("/files/outpainting-benchmark/" + "/".join(relative.parts))
             item["input_image_urls"] = urls
+            item["input_thumbnail_urls"] = [
+                _input_image_url(str(Path(path).with_name(Path(path).stem + "-preview.webp")))
+                if Path(path).with_name(Path(path).stem + "-preview.webp").is_file() else url
+                for path, url in zip(sample.input_images, urls)
+            ]
             item["input_images"] = [Path(path).name for path in sample.input_images]
+            # Display-only assets never become generation inputs (e.g. published model results).
+            if sample.extra.get("preview_images"):
+                previews = []
+                for asset in sample.extra["preview_images"]:
+                    path = (benchmark_dir / asset["path"]).resolve()
+                    try:
+                        relative = path.relative_to(benchmark_dir)
+                    except ValueError as exc:
+                        raise HTTPException(status_code=400, detail="Benchmark 预览图片不在允许的目录中") from exc
+                    if not path.is_file():
+                        raise HTTPException(status_code=400, detail="Benchmark 预览图片不存在")
+                    url = f"/files/benchmarks/{benchmark_name}/{relative.as_posix()}"
+                    thumbnail = path.with_name(path.stem + "-preview.webp")
+                    previews.append({"url": url, "label": asset["label"],
+                                     "thumbnail_url": _input_image_url(str(thumbnail)) if thumbnail.is_file() else url})
+                item["preview_images"] = previews
             public_samples.append(item)
         return {"name": benchmark_name, "samples": public_samples}
+
+    @app.delete(f"/api/benchmarks/{AUTO_RELIGHT_BENCHMARK}/samples/{{sample_id}}")
+    async def delete_auto_relight_sample(sample_id: str) -> dict[str, Any]:
+        benchmark = BENCHMARK_ROOT / AUTO_RELIGHT_BENCHMARK
+        sample_dir = benchmark / sample_id
+        record = sample_dir / "info.json"
+        if (safe_path_part(sample_id, "") != sample_id or benchmark.is_symlink()
+                or sample_dir.is_symlink() or record.is_symlink() or not record.is_file()):
+            raise HTTPException(status_code=404, detail="样本不存在或已删除")
+        archive = BENCHMARK_ROOT.parent.parent / "logs" / "benchmark-sample-archive" / AUTO_RELIGHT_BENCHMARK
+        archive.mkdir(parents=True, exist_ok=True)
+        # Keep image URLs available to existing jobs and history. Only the record controls membership.
+        try:
+            record.rename(archive / f"{sample_id}-{uuid.uuid4().hex}.json")
+        except FileNotFoundError as exc:
+            raise HTTPException(status_code=404, detail="样本不存在或已删除") from exc
+        return {"id": sample_id, "sample_count": sum(path.is_file() for path in benchmark.glob("*/info.json"))}
+
+    from src.web.video_uploads import video_upload_router
+    app.include_router(video_upload_router())
 
     @app.post("/api/uploads")
     async def upload_image(file: UploadFile = File(...)) -> dict[str, Any]:
@@ -314,6 +366,24 @@ def create_app() -> FastAPI:
         relative = destination.relative_to(OUTPUT_ROOT)
         path = "/".join(relative.parts)
         return {"path": path, "url": f"/files/output/{path}", "name": original_name}
+
+    @app.post("/api/canvas/render")
+    async def render_canvas_upload(payload: RenderCanvasRequest) -> dict[str, Any]:
+        source = Path(_resolve_uploaded_image(payload.source_path))
+        directory = UPLOAD_ROOT / uuid.uuid4().hex
+        directory.mkdir(parents=True)
+        try:
+            annotated, layer = await run_in_threadpool(render_canvas, source, payload.canvas)
+            annotated.save(directory / "annotated.png")
+            layer.save(directory / "instruction-layer.png")
+            (directory / "canvas.json").write_text(payload.canvas.model_dump_json(indent=2), encoding="utf-8")
+        except (ValueError, OSError) as exc:
+            shutil.rmtree(directory, ignore_errors=True)
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        relative = (directory / "annotated.png").relative_to(OUTPUT_ROOT).as_posix()
+        return {"input_images": [payload.source_path, relative],
+                "annotated_url": f"/files/output/{relative}",
+                "layer_url": _output_url(str(directory / "instruction-layer.png"))}
 
     @app.post("/api/jobs", status_code=201)
     async def create_job(payload: CreateJobRequest) -> dict[str, Any]:
@@ -351,9 +421,17 @@ def create_app() -> FastAPI:
             benchmark_name = "users"
             for sample in samples:
                 sample.benchmark_name = None
-                sample.input_images = [
-                    _resolve_uploaded_image(path) for path in sample.input_images
-                ]
+                sample.input_images = [_resolve_uploaded_image(path) for path in sample.input_images]
+                sample.input_videos = [_resolve_uploaded_image(path) for path in sample.input_videos]
+                if sample.input_videos:
+                    from src.web.video_uploads import probe_video
+                    if not payload.save_images:
+                        raise HTTPException(400, "视频结果需要保存，请启用保存视频")
+                    try:
+                        info = probe_video(Path(sample.input_videos[0]))
+                        if not 0 < info["duration"] <= 30.1: raise ValueError("视频最长30秒")
+                    except ValueError as exc:
+                        raise HTTPException(400, str(exc)) from exc
 
         if not samples:
             raise HTTPException(status_code=400, detail="至少需要一个生成样本")
@@ -541,4 +619,3 @@ def create_app() -> FastAPI:
         return control_job(job_id, "cancel")
 
     return app
-

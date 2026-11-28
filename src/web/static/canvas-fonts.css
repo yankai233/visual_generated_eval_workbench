@@ -1,0 +1,4 @@
+@font-face { font-family: "Canvas Sans"; src: local("Noto Sans SC"), local("Noto Sans CJK SC"), local("Microsoft YaHei"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Canvas Serif"; src: local("Noto Serif SC"), local("Noto Serif CJK SC"), local("SimSun"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Canvas Handwriting"; src: local("Ma Shan Zheng"), local("KaiTi"), local("Kaiti SC"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Canvas Mono"; src: url("/static/fonts/dejavu-mono.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }

@@ -1,0 +1,1702 @@
+[
+    {
+        "id": "Addition_0001",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1052014.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0001_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a black pen into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0002",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1746518.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0002_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a bottle into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0003",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1777986.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0003_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a billboard for a financial company into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0004",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1835482.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0004_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a family photo into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0005",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1853552.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0005_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add another yellow cab into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0006",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/185779.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0006_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add tropical fruits into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0007",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/2014616.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0007_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a green cab partially blocked by the people into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0008",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/2456159.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0008_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a square blue plate into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0009",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/256261.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0009_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a poster in the background into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0010",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/2569325.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0010_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a poster in the background into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0011",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/2648671.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0011_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a portrait of woman into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0012",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1284394.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0012_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a green rubbish bin into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0013",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/2799319.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0013_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a bowl with changes inside into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0014",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/3593263.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0014_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a dice with 2 points on the top into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0015",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/3599173.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0015_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a pink rabbit rubber into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0016",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/406901.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0016_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a wooden chair into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0017",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/416041.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0017_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a portable air conditioner into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0018",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/531071.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0018_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add three books piled up into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0019",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/5536448.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0019_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a statue in the background holding a shield into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0020",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/5664221.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0020_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add another yellow cushion on the ground into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0021",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/5979692.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0021_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a wooden chair into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0022",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/599202.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0022_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a man riding black bike rightwards into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0023",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/6006723.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0023_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a mountain picture hanging into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0024",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/61907.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0024_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a red cushion into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0025",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/6686057.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0025_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a football into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0026",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/7217599.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0026_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a red pen into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0027",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/728731.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0027_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a green plant into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0028",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/728732.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0028_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a blue rubbish bin into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0029",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/730681.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0029_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a laptop into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0030",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/741165.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0030_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a teacher into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0031",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/820389.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0031_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a teacher into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0032",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/8275327.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0032_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a dog into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0033",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/8907596.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0033_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a writing of a poem in English into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0034",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/9053405.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0034_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a yellow flower in the vase into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0035",
+        "file_paths": {
+            "source": "Common_Corpus/animation/1459688.png",
+            "visual_instruction": "annotated_images/layers/Addition_0035_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a boy playing with his phone into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0036",
+        "file_paths": {
+            "source": "Common_Corpus/animation/2312936.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0036_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add two dinosaurs into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0037",
+        "file_paths": {
+            "source": "Common_Corpus/animation/2313871.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0037_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a dog playing with a cat into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0038",
+        "file_paths": {
+            "source": "Common_Corpus/animation/2319466.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0038_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a boy playing baseball into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0039",
+        "file_paths": {
+            "source": "Common_Corpus/animation/3759269.png",
+            "visual_instruction": "annotated_images/layers/Addition_0039_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add an airplane into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0040",
+        "file_paths": {
+            "source": "Common_Corpus/animation/3961342.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0040_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a dog into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0041",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5251343.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0041_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a cat into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0042",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5659719.png",
+            "visual_instruction": "annotated_images/layers/Addition_0042_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a flappy bird game into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0043",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5803224.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0043_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a Barbie doll into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0044",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5875165.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0044_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a business man in suit into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0045",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5875240.png",
+            "visual_instruction": "annotated_images/layers/Addition_0045_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a yellow dog into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0046",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5892003.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0046_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add three bananas into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0047",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5892225.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0047_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a clock into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0048",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5892232.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0048_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a red book into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0049",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5892419.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0049_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a tennis racket into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0050",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5892424.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0050_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a hanging white T-shirt into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0051",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5908989.png",
+            "visual_instruction": "annotated_images/layers/Addition_0051_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a open suitcase into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0052",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5925603.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0052_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a coffee mug into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0053",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5931079.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0053_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a black backpack into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0054",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5931688.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0054_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a vase with flowers into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0055",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5975698.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0055_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a floor lamp into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0056",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5975781.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0056_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a wok into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0057",
+        "file_paths": {
+            "source": "Common_Corpus/animation/6022242.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0057_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a wok into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0058",
+        "file_paths": {
+            "source": "Common_Corpus/animation/6214991.png",
+            "visual_instruction": "annotated_images/layers/Addition_0058_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a candle into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0059",
+        "file_paths": {
+            "source": "Common_Corpus/animation/6234140.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0059_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a red cushion into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0060",
+        "file_paths": {
+            "source": "Common_Corpus/animation/7309711.png",
+            "visual_instruction": "annotated_images/layers/Addition_0060_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a guitar into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0061",
+        "file_paths": {
+            "source": "Common_Corpus/animation/7343956.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0061_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a Batman toy into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0062",
+        "file_paths": {
+            "source": "Common_Corpus/animation/7366550.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0062_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a teddy bear into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0063",
+        "file_paths": {
+            "source": "Common_Corpus/animation/8909162.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0063_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a clock with time 7:15 into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0064",
+        "file_paths": {
+            "source": "Common_Corpus/animation/9414115.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0064_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a half of cabinet into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0065",
+        "file_paths": {
+            "source": "Common_Corpus/animation/9503601.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0065_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a skiing picture into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0066",
+        "file_paths": {
+            "source": "Common_Corpus/animation/9595239.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0066_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a bag of tennis into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0067",
+        "file_paths": {
+            "source": "Common_Corpus/animation/9756342.png",
+            "visual_instruction": "annotated_images/layers/Addition_0067_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a lamp into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0068",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/1431207.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0068_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add people riding bicycle into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0069",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/1856129.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0069_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add six balloon into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0070",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/4081.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0070_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a plant into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0071",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/5067.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0071_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a man walking the dog into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0072",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/5650705.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0072_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a icecream vendor into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0073",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/5974069.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0073_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add an open laptop into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0074",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/6560356.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0074_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add some apples into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0075",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/6560359.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0075_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a tea pot into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0076",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/6560365.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0076_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a fork and knife into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0077",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/6560369.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0077_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a cushion into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0078",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/6560377.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0078_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a fireplace into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0079",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/7612.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0079_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a tape into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0080",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/7788.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0080_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a ruler into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0081",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/7851166.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0081_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a paper box into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0082",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/7912320.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0082_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a knight into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0083",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/8125942.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0083_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a soup spoon into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0084",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/8504945.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0084_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a parked car into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0085",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/8835808.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0085_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add two cows into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0086",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/8950261.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0086_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a cowboy into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0087",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9201749.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0087_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a Italian flag into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0088",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9201757.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0088_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a bike into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0089",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9201763.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0089_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a lady enjoying the view into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0090",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9304990.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0090_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a succulent plant into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0091",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9304991.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0091_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a football into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0092",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9903027.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0092_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add another yellow car into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0093",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9903030.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0093_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a waiter into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0094",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_a-continuous-of-a-living-room-with-a-couch-lamp-and-plants_73875208.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0094_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a fish tank into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0095",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_line-art-drawing-of-a-living-room-with-a-couch-and-lamp_73778155.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0095_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a coffee table into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0096",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_line-art-kitchen-interior-with-bar-stools_74036163.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0096_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add shoes into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0097",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_living-room-decoration_24273648.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0097_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add slippers into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0098",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_living-room-interior-sketch-hand-drawn-vector-illustration_.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0098_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a doll into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0099",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_modern-bathroom-interior-with-wash-basin-and-mirror-in_47423355.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0099_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a rubbish bin into the area delineated by the red bounding box."
+        }
+    },
+    {
+        "id": "Addition_0100",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_retro-living-room-illustration-with-mid-century-modern_55583616.jpg",
+            "visual_instruction": "annotated_images/layers/Addition_0100_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Addition",
+            "granularity": "Coarse"
+        },
+        "text_prompt": {
+            "input_prompt": "Add a window of city view into the area delineated by the red bounding box."
+        }
+    }
+]

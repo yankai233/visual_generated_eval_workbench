@@ -1,0 +1,28 @@
+{
+  "id": "03-method-fill",
+  "task_type": "TI2I",
+  "input_images": [
+    "source_image.png"
+  ],
+  "model_input": "source_image.png",
+  "prompt": "Add gentle fill light to the shadowed side of the face. Keep the original sunlight as the key. Preserve the original subject, pose, camera angle, framing, and scene content. Return one edited photograph.",
+  "width": 256,
+  "height": 256,
+  "has_gt": false,
+  "source_issue": "fill",
+  "source_issue_zh": "补光",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 256,
+    "height": 256,
+    "sha256": "c67463337930ce4c7daee3202f41579bc70448e97273e440e95e26ea35418080"
+  },
+  "extra": {
+    "title": "补光 · Fill light",
+    "probe_family": "控光方法",
+    "probe_name": "Fill light",
+    "source_case": "portrait_9156-004",
+    "visual_checks_zh": "左侧脸和眼窝暗部抬升，右侧原太阳亮面和明暗层次仍存在。",
+    "display_note": "控光方法 · 左侧脸和眼窝暗部抬升，右侧原太阳亮面和明暗层次仍存在。"
+  }
+}

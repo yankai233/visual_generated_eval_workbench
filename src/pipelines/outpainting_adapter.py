@@ -13,6 +13,8 @@ from typing import Any, Mapping
 
 from PIL import Image
 
+from src.utils.paths import expand_outpainting_paths
+
 from src.pipelines.base import (
     BaseGenerationPipeline,
     GenerationCancelled,
@@ -50,6 +52,7 @@ class ExternalOutpaintingPipeline(BaseGenerationPipeline):
     required_directories: tuple[str, ...] = ()
 
     def __init__(self, config: Mapping[str, Any], device: str) -> None:
+        config = expand_outpainting_paths(dict(config))
         self.config = dict(config)
         self.device = device
         python = str(Path(str(config["external_python"])).expanduser())
@@ -76,16 +79,23 @@ class ExternalOutpaintingPipeline(BaseGenerationPipeline):
 
     @classmethod
     def inspect_config(cls, config: Mapping[str, Any]) -> dict[str, Any]:
+        config = expand_outpainting_paths(dict(config))
         issues: list[str] = []
         python = Path(str(config.get("external_python", ""))).expanduser()
         if not python.is_file():
             issues.append(f"external_python 不存在: {python}")
         for key in cls.required_files:
+            if key == "external_python":
+                continue  # Already checked above for every external pipeline.
             if issue := _path_issue(config, key):
                 issues.append(issue)
         for key in cls.required_directories:
             if issue := _path_issue(config, key, directory=True):
                 issues.append(issue)
+        if cls.method == "proout" and config.get("checkpoint"):
+            checkpoint = Path(str(config["checkpoint"])).expanduser()
+            if checkpoint.is_dir() and not (checkpoint / "model.pth").is_file():
+                issues.append(f"ProOut checkpoint 缺少 model.pth（备份可能仅含元数据）: {checkpoint}")
         if cls.method == "pqdiff" and not issues:
             checkpoint = Path(str(config["checkpoint"])).expanduser()
             if checkpoint.stat().st_size < 100 * 1024 * 1024:

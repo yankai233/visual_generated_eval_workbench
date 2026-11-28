@@ -1,0 +1,19 @@
+.canvas-markdown { color: #24362b; line-height: 1.5; overflow-wrap: anywhere; }
+.canvas-markdown :is(h1, h2, h3, h4, h5, h6) { margin: .4em 0 .25em; line-height: 1.2; font-weight: 650; }
+.canvas-markdown h1 { font-size: 1.4em; }
+.canvas-markdown h2 { font-size: 1.25em; }
+.canvas-markdown h3 { font-size: 1.12em; }
+.canvas-markdown :is(h4, h5, h6) { font-size: 1em; }
+.canvas-markdown :is(p, ul, ol, pre, blockquote, table) { margin: .35em 0; font-size: inherit; }
+.canvas-markdown p { white-space: pre-wrap; }
+.canvas-markdown :is(ul, ol) { padding-inline-start: 1.5em; }
+.canvas-markdown blockquote { padding-inline-start: .65em; border-inline-start: .15em solid #9caf9e; }
+.canvas-markdown :is(code, pre) { background: #eef0e7; }
+.canvas-markdown code { padding: 0 .2em; }
+.canvas-markdown pre { padding: .35em; white-space: pre-wrap; }
+.canvas-markdown pre code { padding: 0; }
+.canvas-markdown a { color: #246447; text-decoration: underline; }
+.canvas-markdown table { border-collapse: collapse; width: 100%; }
+.canvas-markdown :is(th, td) { border: 1px solid #c4d0c3; padding: .15em .35em; }
+.canvas-markdown > :first-child { margin-top: 0; }
+.canvas-markdown > :last-child { margin-bottom: 0; }

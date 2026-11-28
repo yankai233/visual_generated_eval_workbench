@@ -1,0 +1,71 @@
+{
+  "id": "lcdp_intro5",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "expert_retouch",
+  "target_role": "one_image_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "outdoor",
+  "dataset": "LCDP",
+  "dataset_url": "https://whyy.site/paper/lcdp",
+  "capture_group": "lcdp_intro5",
+  "license": "Derived from MIT-Adobe FiveK. Check the upstream file-specific terms.",
+  "source_issue": "mixed_exposure",
+  "source_issue_zh": "局部过曝与欠曝同时存在",
+  "source_issue_note_zh": "地面强光把亮部冲白，自行车主体和背后车辆同时偏暗。",
+  "source_capture": {
+    "url": "https://whyy.site/_ipx/f_webp/imgs/lcdp/compare/intro5.test-input.webp",
+    "sha256": "5718eb00440ff00fb6d33cd28226ee0e87359d29e39776849ded135be3405094",
+    "size": [
+      800,
+      532
+    ]
+  },
+  "target_capture": {
+    "url": "https://whyy.site/_ipx/f_webp/imgs/lcdp/compare/intro5.test-gt.webp",
+    "sha256": "9649abab6e95f8496af1bfbbd61c4e3b3f7c69bf365c06f2eb9029cc2f1dbd42",
+    "size": [
+      800,
+      532
+    ]
+  },
+  "preprocessing": "Decoded to RGB PNG. Images with a longest edge above 1536 px were resized with Lanczos.",
+  "review_note": "Reference is an expert-retouched rendering of the same photo. Input was rendered by the LCDP authors from the same RAW to exhibit both over- and underexposure.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 800,
+    "height": 532,
+    "sha256": "a2bb582b468dfcc3c9794bcecd1f8bd4e0f1c43987b6e5d4050bdf64961f8ad2"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 800,
+    "height": 532,
+    "sha256": "d3c9f17907bdd16e3ed672366914bab3d4ff3da1022646d2b5178d2978e41f42"
+  },
+  "attribution": "Haoyuan Wang, Ke Xu, Rynson W. H. Lau",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "extra": {
+    "title": "局部过曝与欠曝同时存在",
+    "source_issue": "mixed_exposure",
+    "display_note": "地面强光把亮部冲白，自行车主体和背后车辆同时偏暗。 · LCDP",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/lcdp_intro5/target_image.png",
+    "preview_images": [
+      {
+        "path": "lcdp_intro5/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "lcdp_intro5/target_image.png",
+        "label": "专家修图参考"
+      }
+    ]
+  }
+}

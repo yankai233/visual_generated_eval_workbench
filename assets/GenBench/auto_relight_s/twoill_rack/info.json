@@ -1,0 +1,71 @@
+{
+  "id": "twoill_rack",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "measured_illuminant_correction",
+  "target_role": "one_image_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "indoor",
+  "dataset": "Two-Illuminant Dataset with Computed Ground Truth",
+  "dataset_split": "realworld",
+  "dataset_url": "https://www5.informatik.uni-erlangen.de/research/data/two-illuminant-dataset-with-computed-ground-truth/index.html",
+  "paper_url": "https://doi.org/10.1109/TIP.2013.2286327",
+  "license": "Dataset page requires citation. Separate redistribution terms are unstated.",
+  "attribution": "Shida Beigpour, Christian Riess, Joost van de Weijer, Elli Angelopoulou",
+  "capture_group": "rack",
+  "source_issue": "mixed_color_temperature",
+  "source_issue_zh": "不同区域的光源颜色冲突",
+  "source_issue_note_zh": "货架左下的暖黄照明与其余区域的冷光混合，包装颜色在画面中不一致。",
+  "lighting_change": "Correct local color casts using the published spatial illuminant ground truth.",
+  "preprocessing": "Decode the real-world linear RGB image. Invert the author-provided per-pixel RGB illuminant gains and preserve each pixel’s luminance. Apply the same exposure scale and sRGB conversion to both images.",
+  "source_capture": {
+    "url": "https://www5.informatik.uni-erlangen.de/fileadmin/research/datasets/color_and_reflectance/benchmark_mirf.tar.gz",
+    "member": "benchmark_mirf/realworld/img/rack.png",
+    "sha256": "00ec2fe321888c9244aa5209327bb6f27a0823611f43c796017519220ebe364b"
+  },
+  "target_capture": {
+    "url": "https://www5.informatik.uni-erlangen.de/fileadmin/research/datasets/color_and_reflectance/benchmark_mirf.tar.gz",
+    "member": "benchmark_mirf/realworld/groundtruth/rack.png",
+    "sha256": "3f290fc49ef39047bd1677e553aa7ebd0e49020d4c0373b867bfba346f340857",
+    "asset_role": "per_pixel_RGB_illuminant_ground_truth"
+  },
+  "shared_exposure_scale": 0.02229267929016693,
+  "illuminant_map_coverage": 0.9865864736564496,
+  "review_note": "Target image rendered from captured source and the authors’ estimated illumination map. Real-world map accuracy is approximate according to the dataset page.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 452,
+    "height": 302,
+    "sha256": "3b538824a5188e7214ec573ae9ee15ed6e91fcb5d6f9b0a5aef74300292c54f9"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 452,
+    "height": 302,
+    "sha256": "ab6d9901026ea9c8ef4d653776459904f3f4a748030eb14f3662f1410d1ebc11"
+  },
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "extra": {
+    "title": "不同区域的光源颜色冲突",
+    "source_issue": "mixed_color_temperature",
+    "display_note": "货架左下的暖黄照明与其余区域的冷光混合，包装颜色在画面中不一致。 · Two-Illuminant Dataset with Computed Ground Truth",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/twoill_rack/target_image.png",
+    "preview_images": [
+      {
+        "path": "twoill_rack/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "twoill_rack/target_image.png",
+        "label": "光照标定参考"
+      }
+    ]
+  }
+}

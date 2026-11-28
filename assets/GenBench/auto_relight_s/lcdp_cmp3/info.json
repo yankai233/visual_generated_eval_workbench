@@ -1,0 +1,71 @@
+{
+  "id": "lcdp_cmp3",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "expert_retouch",
+  "target_role": "one_image_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "portrait",
+  "dataset": "LCDP",
+  "dataset_url": "https://whyy.site/paper/lcdp",
+  "capture_group": "lcdp_cmp3",
+  "license": "Derived from MIT-Adobe FiveK. Check the upstream file-specific terms.",
+  "source_issue": "mixed_exposure",
+  "source_issue_zh": "局部过曝与欠曝同时存在",
+  "source_issue_note_zh": "人物受光面和衣服过亮，室内深处偏暗。",
+  "source_capture": {
+    "url": "https://whyy.site/_ipx/f_webp/imgs/lcdp/compare/cmp3.test-input.webp",
+    "sha256": "c3cfeb491dd808ab24ee713fafe58284e5371719948d65a0c386796ab4bfe87a",
+    "size": [
+      800,
+      1200
+    ]
+  },
+  "target_capture": {
+    "url": "https://whyy.site/_ipx/f_webp/imgs/lcdp/compare/cmp3.test-gt.webp",
+    "sha256": "022b65a3c74aab58215a1c1d4c62428a72dba540960d8c9ad308bf516a08b736",
+    "size": [
+      800,
+      1200
+    ]
+  },
+  "preprocessing": "Decoded to RGB PNG. Images with a longest edge above 1536 px were resized with Lanczos.",
+  "review_note": "Reference is an expert-retouched rendering of the same photo. Input was rendered by the LCDP authors from the same RAW to exhibit both over- and underexposure.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 800,
+    "height": 1200,
+    "sha256": "ba01cf00c13907a06e03a2b7d54bec5ec2e50a383c7083c9870a1aafe7acd9f7"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 800,
+    "height": 1200,
+    "sha256": "977b20fec0ca5c5bab0164a7a6c53d5645280715be6e41ff7de358e32c8f799c"
+  },
+  "attribution": "Haoyuan Wang, Ke Xu, Rynson W. H. Lau",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1536,
+  "extra": {
+    "title": "局部过曝与欠曝同时存在",
+    "source_issue": "mixed_exposure",
+    "display_note": "人物受光面和衣服过亮，室内深处偏暗。 · LCDP",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/lcdp_cmp3/target_image.png",
+    "preview_images": [
+      {
+        "path": "lcdp_cmp3/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "lcdp_cmp3/target_image.png",
+        "label": "专家修图参考"
+      }
+    ]
+  }
+}

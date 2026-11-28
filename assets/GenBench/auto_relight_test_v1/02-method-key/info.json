@@ -1,0 +1,28 @@
+{
+  "id": "02-method-key",
+  "task_type": "TI2I",
+  "input_images": [
+    "source_image.png"
+  ],
+  "model_input": "source_image.png",
+  "prompt": "Set a single soft key light from the upper camera-right. Preserve the original subject, pose, camera angle, framing, and scene content. Return one edited photograph.",
+  "width": 984,
+  "height": 1024,
+  "has_gt": false,
+  "source_issue": "key",
+  "source_issue_zh": "主光",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 984,
+    "height": 1024,
+    "sha256": "e0f08b5bef5c79b4c80e3e34eafaf4f314a5518daf64bec63ecad6550bed4d1c"
+  },
+  "extra": {
+    "title": "主光 · Key light",
+    "probe_family": "控光方法",
+    "probe_name": "Key light",
+    "source_case": "open_obj_13_ceramic_cup",
+    "visual_checks_zh": "右上出现主导亮面，侧背部自然变暗；主高光和身体投影方向与右上光一致。",
+    "display_note": "控光方法 · 右上出现主导亮面，侧背部自然变暗；主高光和身体投影方向与右上光一致。"
+  }
+}

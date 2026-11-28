@@ -1,0 +1,71 @@
+{
+  "id": "flare_003967",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "real_paired_capture",
+  "target_role": "one_captured_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "outdoor",
+  "dataset": "FlareReal600",
+  "dataset_url": "https://zdafeng.github.io/projects/FlareReal600",
+  "capture_group": "flare_003967",
+  "license": "CC BY-NC-SA 4.0",
+  "source_issue": "lens_flare",
+  "source_issue_zh": "强光造成镜头眩光",
+  "source_issue_note_zh": "画面左侧灯光引起黄色镜头耀斑并遮住植物。",
+  "source_capture": {
+    "url": "https://zdafeng.github.io/projects/Packages/FlareReal600/Data/flare_pair/input/003967.jpg",
+    "sha256": "f17e6f1021dbb86c67694bc6e0b86cd68669f655e8e588034cd1c3b66b86e933",
+    "size": [
+      354,
+      768
+    ]
+  },
+  "target_capture": {
+    "url": "https://zdafeng.github.io/projects/Packages/FlareReal600/Data/flare_pair/gt/003967.jpg",
+    "sha256": "a71038774fb909aa550c886e397e6f1f7b11fa96ef4f29ed70f5bc0de6332bc2",
+    "size": [
+      354,
+      768
+    ]
+  },
+  "preprocessing": "Decoded to RGB PNG. Images with a longest edge above 1536 px were resized with Lanczos.",
+  "review_note": "Real paired flare-corrupted and flare-free captures published in the author gallery.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 354,
+    "height": 768,
+    "sha256": "02962a34078bd6beb3567618aa728305259dcf6ebb12b8f3f620211059f8dd4a"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 354,
+    "height": 768,
+    "sha256": "e03b5df24f9eafc2909f105e624124d53ddc2085e9cd37d531f5ea0883208fc4"
+  },
+  "attribution": "Dafeng Zhang and collaborators",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1536,
+  "extra": {
+    "title": "强光造成镜头眩光",
+    "source_issue": "lens_flare",
+    "display_note": "画面左侧灯光引起黄色镜头耀斑并遮住植物。 · FlareReal600",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/flare_003967/target_image.png",
+    "preview_images": [
+      {
+        "path": "flare_003967/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "flare_003967/target_image.png",
+        "label": "实拍参考"
+      }
+    ]
+  }
+}

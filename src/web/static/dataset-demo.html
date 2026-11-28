@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>查看数据集 · PrismLayers v2</title>
+  <link rel="stylesheet" href="/static/dataset-demo.css?v=1">
+  <script defer src="/static/dataset-demo.js?v=1"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" id="backHome"><b>V</b><span>生成评测台 <i>/</i> 查看数据集</span></a><span class="service" id="service">正在连接数据集…</span></header>
+  <main>
+    <section class="intro"><div><span class="eyebrow">DATASET EXPLORER · PILOT v2</span><h1>PrismLayers 数据集实验室</h1><p>查看真实训练输入与目标图，检查编辑范围，亲手操作透明图层。</p></div><div class="intro-tag">VibeEdit 画布指令<br><span>兼容外部文本指令</span></div></section>
+    <div class="filters"><label>实验数据<select id="collectionSelect" aria-label="实验数据"></select></label></div>
+    <div class="metrics" id="metrics"></div>
+    <nav class="tabs" aria-label="数据集功能"><button data-tab="quality" aria-selected="true">输入与 GT</button><button data-tab="layers" aria-selected="false">PrismLayersPro · 图层演示</button><button data-tab="timing" aria-selected="false">逐样本耗时</button></nav>
+    <p id="error" role="alert" hidden></p>
+    <section id="qualityPanel" class="tab-panel">
+      <div class="filters"><label>数据来源<select id="datasetFilter"><option value="">全部来源</option><option>PrismLayersReal</option><option>PrismLayersPro</option></select></label><label>编辑任务<select id="operationFilter"><option value="">全部任务</option><option value="add">增加对象</option><option value="remove">删除对象</option><option value="move">移动对象</option><option value="replace">替换对象</option><option value="attribute">编辑属性</option></select></label><label>质量状态<select id="statusFilter"><option value="accepted">自动验收通过</option><option value="rejected_visual">视觉审核未通过</option><option value="blocked_by_audit">图层审核拦截</option><option value="">全部记录</option></select></label><label class="search">搜索<input id="recordSearch" type="search" placeholder="样本 ID、对象或指令…"></label></div>
+      <div class="quality-layout"><aside class="record-sidebar"><div class="list-heading"><b>编辑记录</b><span id="recordCount">—</span></div><div id="recordList" role="list" aria-label="编辑记录"></div></aside>
+        <article class="detail" id="recordDetail"><div class="empty">正在读取 v2 数据集…</div></article></div>
+    </section>
+    <section id="layersPanel" class="tab-panel" hidden>
+      <div class="layer-toolbar"><label>场景<select id="sceneSelect" aria-label="PrismLayersPro 场景"></select></label><form id="proSearchForm"><input id="proSearch" placeholder="搜索全部 Pro 样本 ID" aria-label="搜索 Pro 样本"><button>查找</button></form><select id="proResults" aria-label="全部 Pro 搜索结果" hidden></select><button id="loadPro" hidden>载入</button><span id="proTotal" class="muted"></span></div>
+      <p class="notice">拖动图层移动；Shift 多选后整体移动。移动后自动置于前景。右侧可缩放、旋转、显隐和调整层级。此处为手动预览，不修改数据集或生成新的 GT。</p>
+      <div class="editor"><div class="editor-stage"><div class="editor-actions"><button id="resetLayers">重置场景</button><button id="undoLayer">撤销</button><button id="exportPng">下载当前画布</button><label>画布缩放<select id="viewZoom"><option value="1">适应窗口</option><option value="1.5">150%</option><option value="2">200%</option></select></label></div><div class="stage-scroll"><svg id="layerCanvas" xmlns="http://www.w3.org/2000/svg" aria-label="可交互图层画布" tabindex="0"></svg></div><p id="sceneCaption" class="caption"></p></div>
+      <aside class="layer-panel"><div class="list-heading"><b>图层</b><span id="layerCount"></span></div><div id="layerList"></div><div class="properties"><strong id="selectedLabel">选择图层以调整</strong><div class="property-grid"><label>X<input id="layerX" type="number" step="1"></label><label>Y<input id="layerY" type="number" step="1"></label><label>缩放 %<input id="layerScale" type="number" min="5" max="500" step="5" value="100"></label><label>旋转 °<input id="layerRotation" type="number" step="5" value="0"></label></div><div class="property-buttons"><button id="layerFront">置顶</button><button id="layerBack">置底</button></div><p id="layerCaption" class="caption"></p><p id="layerAudit" class="audit-note"></p></div></aside></div>
+    </section>
+    <section id="timingPanel" class="tab-panel" hidden>
+      <div class="section-heading"><div><h2>每条编辑的构造与重建耗时</h2><p class="muted">CPU 重建实测、Qwen 属性生成与共享 VLM 审核分别统计。</p></div><button id="downloadTiming">下载完整统计 JSON</button></div>
+      <div id="timingSummary"></div>
+      <div class="filters"><label>任务<select id="timingOperation"><option value="">全部任务</option><option value="add">增加</option><option value="remove">删除</option><option value="move">移动</option><option value="replace">替换</option><option value="attribute">属性</option></select></label><label>状态<select id="timingStatus"><option value="">全部记录</option><option value="accepted">自动验收通过</option><option value="rejected_visual">视觉未通过</option><option value="blocked_by_audit">拦截</option></select></label><label>排序<select id="timingSort"><option value="uid">样本 ID</option><option value="slow">输入 + GT 从慢到快</option><option value="fast">输入 + GT 从快到慢</option></select></label><span id="timingCount" class="muted"></span></div>
+      <div class="table-scroll"><table><thead><tr><th>样本 / 编辑</th><th>任务 · 状态</th><th>合成图像</th><th>完整重建</th><th>输入 + GT PNG</th><th>Qwen 选中尝试</th><th>Qwen 累计尝试</th><th>历史端到端构造</th></tr></thead><tbody id="timingRows"></tbody></table></div>
+      <details class="shared-times"><summary>场景共享的 VLM 调用耗时（不分摊到单条编辑）</summary><div class="table-scroll"><table><thead><tr><th>场景</th><th>图层审核</th><th>视觉审核累计</th><th>视觉审核调用数</th></tr></thead><tbody id="sceneTimingRows"></tbody></table></div></details>
+    </section>
+    <footer>原始图层只读 · 输入和 GT 按需在内存中重建 · 自动验收结果仍需人工检查</footer>
+  </main>
+  <dialog id="imageDialog"><button id="closeImage" aria-label="关闭大图">×</button><img id="largeImage" alt="原分辨率预览"></dialog>
+</body>
+</html>

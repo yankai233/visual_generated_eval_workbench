@@ -5,10 +5,14 @@ from pathlib import Path
 from typing import Any
 
 from .schemas import SampleModel
+from src.utils.paths import expand_outpainting_paths
 
 
 class BenchmarkError(ValueError):
     pass
+
+
+AUTO_RELIGHT_BENCHMARK = "auto_relight_s"
 
 
 TASK_TYPE_ALIASES = {
@@ -17,6 +21,13 @@ TASK_TYPE_ALIASES = {
     "multi_reference": "MultiReference",
     "multireference": "MultiReference",
     "outpainting": "Outpainting",
+    "canvasedit": "CanvasEdit",
+    "canvas_edit": "CanvasEdit",
+    "relighting": "Relighting",
+    "lightguidedrelighting": "LightGuidedRelighting",
+    "light_guided_relighting": "LightGuidedRelighting",
+    "backgroundrelighting": "BackgroundRelighting",
+    "background_relighting": "BackgroundRelighting",
 }
 
 
@@ -34,9 +45,19 @@ def list_benchmarks(root: Path) -> list[dict[str, Any]]:
         return []
     results: list[dict[str, Any]] = []
     for directory in sorted(path for path in root.iterdir() if path.is_dir()):
+        # Retired sets stay readable for historical results, but are no longer selectable.
+        if (directory / ".retired").exists():
+            continue
         try:
             samples = load_benchmark(root, directory.name)
-            results.append({"name": directory.name, "sample_count": len(samples)})
+            entry = {
+                "name": directory.name,
+                "sample_count": len(samples),
+                "task_types": sorted({sample.task_type for sample in samples}),
+            }
+            if directory.name == AUTO_RELIGHT_BENCHMARK:
+                entry["deletable"] = True
+            results.append(entry)
         except BenchmarkError as exc:
             results.append({"name": directory.name, "sample_count": 0, "error": str(exc)})
     return results
@@ -76,7 +97,7 @@ def _external_outpainting_records(benchmark_dir: Path) -> list[tuple[dict[str, A
     if not descriptor.is_file():
         return None
     try:
-        settings = json.loads(descriptor.read_text(encoding="utf-8"))
+        settings = expand_outpainting_paths(json.loads(descriptor.read_text(encoding="utf-8")))
         manifest = Path(settings["manifest"]).expanduser().resolve()
         allowed_root = Path(settings["allowed_root"]).expanduser().resolve()
         manifest.relative_to(allowed_root)
@@ -94,8 +115,13 @@ def _external_outpainting_records(benchmark_dir: Path) -> list[tuple[dict[str, A
             source = json.loads(line)
             target = source.get("target_image_info", {})
             evaluation = source.get("evaluation_image_info", {})
-            input_path = Path(str(source["input_image_path"])).expanduser().resolve()
+            input_path = Path(str(source["input_image_path"])).expanduser()
+            input_path = (manifest.parent / input_path).resolve()
             input_path.relative_to(allowed_root)
+            target_path = (manifest.parent / Path(str(target["image_path"])).expanduser()).resolve()
+            target_path.relative_to(allowed_root)
+            if not target_path.is_file():
+                raise FileNotFoundError(f"扩图 GT 不存在: {target_path}")
             known_box = [int(value) for value in evaluation["evaluation_known_box"]]
             records.append(({
                 "id": str(source["id"]),
@@ -109,7 +135,7 @@ def _external_outpainting_records(benchmark_dir: Path) -> list[tuple[dict[str, A
                 "extra": {
                     "input_box": known_box,
                     "source_manifest": str(manifest),
-                    "target_image_path": str(target.get("image_path", "")),
+                    "target_image_path": str(target_path),
                 },
             }, input_path.parent))
     except (OSError, KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
@@ -187,7 +213,7 @@ def load_benchmark(root: Path, name: str, language: str = "zh") -> list[SampleMo
         raise BenchmarkError(f"读取 Benchmark {name} 失败: {exc}") from exc
     if not isinstance(records, list):
         raise BenchmarkError(f"Benchmark {name} 的 manifest 必须是数组或 JSONL")
-    if not records:
+    if not records and name != AUTO_RELIGHT_BENCHMARK:
         raise BenchmarkError(
             f"{name} 未找到 manifest，且未找到 *.json 或 */info.json 样本"
         )
@@ -214,4 +240,3 @@ def load_benchmark(root: Path, name: str, language: str = "zh") -> list[SampleMo
         sample.input_images = resolved_images
         samples.append(sample)
     return samples
-

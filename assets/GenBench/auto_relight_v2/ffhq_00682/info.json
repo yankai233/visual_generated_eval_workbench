@@ -1,0 +1,78 @@
+{
+  "id": "ffhq_00682",
+  "benchmark_title": "单图自动重打光_v2",
+  "task": "single_image_auto_relighting",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight this photograph as a photographer would on location. Return one photograph. Study the subject, the existing key light, surface shapes and materials, and the character of the scene. Choose a coherent lighting setup that makes the subject read clearly, reveals its form and texture, and gives the scene a deliberate photographic mood. Make the lighting improvement visibly apparent where it helps the composition.\n\nShape the key light with a suitable direction, softness, strength, and color. Use subtle fill to open unhelpful shadows while retaining depth. Use restrained separation light or reduce distracting background illumination when appropriate. Retain intentional shadows and believable falloff. Keep highlights, shadows, and reflections consistent with the chosen light and with nearby surfaces. Keep natural light colors where they support the mood.\n\nLimit the edit to illumination and its visible effects. Preserve identity, facial expression, pose, proportions, surface colors and textures, background contents, framing, viewpoint, focus and depth of field. Preserve text and logos. Keep visible fixtures and objects in place. Retain authentic detail and use restrained adjustments when the existing light already suits the photograph.",
+  "num_inference_steps": 1,
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "has_gt": true,
+  "gt_type": "photographer_captured_reference",
+  "category": "portrait",
+  "source_issue": "mixed_spill",
+  "source_issue_zh": "主光与局部杂光冲突",
+  "target_provenance": {
+    "dataset": "Flickr-Faces-HQ",
+    "dataset_url": "https://github.com/NVlabs/ffhq-dataset",
+    "split": "training",
+    "row_index": 682,
+    "revision": "ffhq-dataset-v2",
+    "image_id": "ffhq_00682",
+    "photo_title": "selfie",
+    "photographer": "Davidlohr Bueso",
+    "photo_url": "https://www.flickr.com/photos/daverugby83/5926415886/",
+    "file_url": "https://huggingface.co/datasets/marcosv/ffhq-dataset/resolve/main/Part1/00682.png",
+    "camera": null,
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "asset_cache_key": 100682,
+    "original_asset_sha256": "47e2076596eaf8f8c7e321bcdc8b51492ff72c200df256045bc74b29e063cfd9",
+    "expected_md5": "88ebc84f28ba1124024408963794971a",
+    "processing": "EXIF orientation, RGB decoding, and LANCZOS downsampling to at most 1200 pixels on the long edge."
+  },
+  "source_construction": {
+    "kind": "synthetic_light_only",
+    "lighting_revision": "strong_light_v2",
+    "description_zh": "在主体一侧加入有色杂光，并改变该侧的照度。",
+    "selection": {
+      "row": 100682,
+      "category": "portrait",
+      "setup": "mixed_spill",
+      "side": -1
+    },
+    "segments": []
+  },
+  "source_image": {
+    "file": "source_image.png",
+    "sha256": "9e65db2e00d632ae7c754d40bbd94105a0a4c0f4cb26f10fa1fbb4c3c83e0f9b",
+    "width": 1024,
+    "height": 1024
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "sha256": "28bf39a83968f8038f4c00dd87f34f97f4c91a3c5fb05504d673903aec28db68",
+    "width": 1024,
+    "height": 1024
+  },
+  "extra": {
+    "title": "主光与局部杂光冲突",
+    "source_issue": "mixed_spill",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_v2/ffhq_00682/target_image.png",
+    "display_note": "人像 · selfie · 在主体一侧加入有色杂光，并改变该侧的照度。",
+    "preview_images": [
+      {
+        "path": "ffhq_00682/source_image.png",
+        "label": "I_src · 布光退化"
+      },
+      {
+        "path": "ffhq_00682/target_image.png",
+        "label": "I_gt · 摄影实拍"
+      }
+    ]
+  }
+}

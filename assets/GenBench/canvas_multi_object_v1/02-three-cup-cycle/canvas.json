@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "width": 1536,
+  "height": 1024,
+  "annotations": [
+    {
+      "type": "ellipse",
+      "points": [
+        [
+          0.151,
+          0.525
+        ],
+        [
+          0.339,
+          0.775
+        ]
+      ],
+      "color": "#ef4444",
+      "width": 0.005,
+      "text": "",
+      "font_size": 0.029
+    },
+    {
+      "type": "ellipse",
+      "points": [
+        [
+          0.424,
+          0.525
+        ],
+        [
+          0.61,
+          0.775
+        ]
+      ],
+      "color": "#2563eb",
+      "width": 0.005,
+      "text": "",
+      "font_size": 0.029
+    },
+    {
+      "type": "ellipse",
+      "points": [
+        [
+          0.698,
+          0.525
+        ],
+        [
+          0.884,
+          0.775
+        ]
+      ],
+      "color": "#d97706",
+      "width": 0.005,
+      "text": "",
+      "font_size": 0.029
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          0.247,
+          0.53
+        ],
+        [
+          0.505,
+          0.53
+        ]
+      ],
+      "color": "#ef4444",
+      "width": 0.005,
+      "text": "",
+      "font_size": 0.029
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          0.52,
+          0.5
+        ],
+        [
+          0.785,
+          0.5
+        ]
+      ],
+      "color": "#2563eb",
+      "width": 0.005,
+      "text": "",
+      "font_size": 0.029
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          0.785,
+          0.43
+        ],
+        [
+          0.245,
+          0.43
+        ]
+      ],
+      "color": "#d97706",
+      "width": 0.005,
+      "text": "",
+      "font_size": 0.029
+    },
+    {
+      "type": "text",
+      "points": [
+        [
+          0.25,
+          0.31
+        ]
+      ],
+      "color": "#ef4444",
+      "width": 0.005,
+      "text": "Move mugs: red → blue → yellow → red",
+      "font_size": 0.027
+    }
+  ]
+}

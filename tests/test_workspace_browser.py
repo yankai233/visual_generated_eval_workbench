@@ -103,25 +103,27 @@ def test_workspace_inputs_jobs_and_controls_are_independent() -> None:
         playwright.expect(first.locator("#stepsInput")).to_have_value("28")
 
         def assert_equal_panels(workspace) -> None:
-            playwright.expect(workspace.locator(".workspace-grid > .panel").first).to_have_css("height", "360px")
+            playwright.expect(workspace.locator(".workspace-grid > .panel").first).to_have_css("height", "420px")
             sizes = workspace.evaluate("""host => [...host.shadowRoot.querySelector('.workspace-grid').children].map(panel => {
                 const box = panel.getBoundingClientRect(); return {height: box.height, top: box.top};
             })""")
             assert max(panel["height"] for panel in sizes) - min(panel["height"] for panel in sizes) < 1
             assert max(panel["top"] for panel in sizes) - min(panel["top"] for panel in sizes) < 1
-            assert all(panel["height"] == 360 for panel in sizes)
+            assert all(panel["height"] == 420 for panel in sizes)
 
         assert_equal_panels(first)
         first.locator('[data-mode="benchmark"]').click()
         first.locator('[data-benchmark-filter="0"]').click()
-        playwright.expect(first.locator("#benchmarkSamplesDialog")).to_be_visible()
-        playwright.expect(first.locator(".sample-item")).to_have_count(30)
-        assert_equal_panels(first)
+        sample_page = page.locator("benchmark-samples-page")
+        playwright.expect(sample_page).to_be_visible()
+        playwright.expect(sample_page.locator(".sample-item")).to_have_count(30)
+        playwright.expect(first).not_to_be_visible()
         input_body = first.locator("#inputFields")
-        assert first.locator("#sampleList").evaluate("element => element.scrollHeight > element.clientHeight")
-        first.locator("#sampleList").evaluate("element => { element.scrollTop = element.scrollHeight; }")
-        assert first.locator("#sampleList").evaluate("element => element.scrollTop > 0")
-        first.locator("#benchmarkSamplesDialog").get_by_role("button", name="取消").click()
+        assert page.evaluate("document.documentElement.scrollHeight > window.innerHeight")
+        sample_page.locator(".sample-item").last.scroll_into_view_if_needed()
+        assert page.evaluate("window.scrollY > 0")
+        sample_page.get_by_role("button", name="取消", exact=True).click()
+        assert_equal_panels(first)
         first.locator('[data-mode="custom"]').click()
         first.locator("#promptInput").fill("row one")
         first.locator("#taskType").select_option("TI2I")

@@ -1,0 +1,21 @@
+# LiveLight single-image Stage-2 inference. Prompt text is descriptive only.
+external_python: /home/xianxiaole/miniconda3/envs/relight/bin/python
+research_path: /home/xianxiaole/Code/yankai/projects/pythonlearn/Image-Generate-Filed/relighting/src/LiveLight
+train_config: /home/xianxiaole/Code/yankai/projects/pythonlearn/Image-Generate-Filed/relighting/src/LiveLight/configs/local/image.yaml
+checkpoint_dir: /home/xianxiaole/Code/yankai/projects/Data/Model/checkpoints/LiveLight
+ppd_root: /home/xianxiaole/Code/yankai/projects/pythonlearn/Image-Generate-Filed/relighting/src/LiveLight/third_party/pixel-perfect-depth
+ppd_checkpoint: /home/xianxiaole/Code/yankai/projects/Data/Model/checkpoints/Pixel-Perfect-Depth/ppd.pth
+depth_encoder: /home/xianxiaole/Code/yankai/projects/Data/Model/encoder/Depth-Anything-V2-Large/depth_anything_v2_vitl.pth
+depth_cache: /home/xianxiaole/Code/yankai/projects/pythonlearn/Image-Generate-Filed/relighting/output/cache/LiveLight/workbench_depth
+cpu_offload: true
+cpu_threads: 4
+use_xformers: true
+timesteps: [999, 666, 333, 0]
+light:
+  u: 0.2
+  v: 0.35
+  z_rel: 0.66
+  intensity: 1.0
+  color: [1.0, 1.0, 1.0]
+startup_timeout: 900
+generation_timeout: 600

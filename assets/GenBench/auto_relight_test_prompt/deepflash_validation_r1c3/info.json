@@ -1,0 +1,81 @@
+{
+  "id": "deepflash_validation_r1c3",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "real_paired_capture",
+  "target_role": "one_captured_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "portrait",
+  "dataset": "DeepFlash",
+  "dataset_split": "published validation examples",
+  "dataset_url": "https://vcg.isti.cnr.it/publication/2019/CBCGSE19/",
+  "paper_url": "https://doi.org/10.1016/j.image.2019.05.013",
+  "capture_group": "deepflash_validation_r1c3",
+  "attribution": "Nicola Capece, Francesco Banterle, Paolo Cignoni, Fabio Ganovelli, Roberto Scopigno, Ugo Erra",
+  "license": "Public paper figure. Separate image reuse terms not stated.",
+  "source_issue": "direct_flash",
+  "source_issue_zh": "机顶直闪导致肤色和面部层次失真",
+  "source_issue_note_zh": "近距离直闪使侧脸高光发白，面部立体感变弱。",
+  "lighting_change": "Replace the light from a smartphone flash with the captured studio-lighting setup.",
+  "source_capture": {
+    "url": "https://vcgdata.isti.cnr.it/Publications/2019/CBCGSE19/results_ssim.jpg",
+    "crop_xyxy": [
+      1705,
+      17,
+      1899,
+      211
+    ],
+    "sha256": "b36414a6030c74424349b3eaead4aeb300d8a33f24cb6423d65dbacd916394c8"
+  },
+  "target_capture": {
+    "url": "https://vcgdata.isti.cnr.it/Publications/2019/CBCGSE19/results_ssim.jpg",
+    "crop_xyxy": [
+      2340,
+      230,
+      2534,
+      424
+    ],
+    "sha256": "b36414a6030c74424349b3eaead4aeb300d8a33f24cb6423d65dbacd916394c8"
+  },
+  "preprocessing": "Cropped the original flash (top left) and physical ground truth (bottom right) from the public validation figure.",
+  "review_note": "The public image panels are 194 × 194 after margin removal. Separate exposures can have slight pose differences.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 194,
+    "height": 194,
+    "sha256": "b487acdbad7461dcdde8515bbd1c56ccc3018a218a12d5fb016cb8850980623a"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 194,
+    "height": 194,
+    "sha256": "7d9ebc72bf84b9ce4d3c318696d2309b73df486f69dc083a88b4753778ab2e95"
+  },
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph as an on-location photographer would. Return one edited photograph. First study the existing light, the subject's shape and materials, and the relationship between the subject and background. Use visible cues such as the brighter side, the direction and edges of shadows, and the location of reflections. For a portrait, also inspect the cheeks, eye sockets, nose shadow, and hair or shoulder edges. Identify the lighting change, if any, that would most improve this particular photograph. Make the improvement clearly visible where it is needed, with its strength matched to the problem. Keep good lighting as it is or refine it subtly.\n\nUse the existing ambient and key light as a starting point. Choose only the adjustments that help this image. When shadows hide important detail, lift the affected area while keeping the subject's depth. When a harsh shadow distracts, soften its edge while keeping natural form shadows. When glare, flare, or an unintended color cast draws attention away from the subject, reduce it locally while retaining believable highlights and the scene's natural light colors. If the light is flat, a clearer direction or less fill may reveal form. A subtle edge highlight or a quieter background may help when the subject blends into its surroundings. Adjust direction, intensity, softness, contrast, warmth, coverage, and falloff as needed. Use lighting patterns only when their visible effect fits the scene. Keep highlights, shadows, and reflections consistent across nearby surfaces.\n\nLimit the edit to illumination and its visible effects. Preserve the subject's identity, expression, pose, proportions, colors and textures, the scene's contents and atmosphere, the framing and viewpoint, and the focus and depth of field. Keep existing objects, light fixtures, text, and logos in place. Retain authentic visible detail.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "extra": {
+    "title": "机顶直闪导致肤色和面部层次失真",
+    "source_issue": "direct_flash",
+    "display_note": "近距离直闪使侧脸高光发白，面部立体感变弱。 · DeepFlash",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_test_prompt/deepflash_validation_r1c3/target_image.png",
+    "preview_images": [
+      {
+        "path": "deepflash_validation_r1c3/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "deepflash_validation_r1c3/target_image.png",
+        "label": "实拍参考"
+      }
+    ],
+    "source_benchmark": "auto_relight_s",
+    "source_case": "deepflash_validation_r1c3",
+    "prompt_version": "v4"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "portrait_9190-055",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "real_paired_capture",
+  "target_role": "one_captured_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "portrait",
+  "dataset": "Portrait Shadow Manipulation",
+  "dataset_split": "foreign-real",
+  "dataset_url": "https://ceciliavision.github.io/project-pages/portrait.html",
+  "paper_url": "https://arxiv.org/abs/2005.08925",
+  "attribution": "Xuaner Cecilia Zhang, Jonathan T. Barron, Yun-Ta Tsai, Rohit Pandey, Xiuming Zhang, Ren Ng, David E. Jacobs",
+  "license": "Academic use only (authors’ photo usage statement)",
+  "license_url": "https://github.com/google/portrait-shadow-manipulation#acknowledgement",
+  "capture_group": "9190",
+  "lighting_change": "Remove the external cast shadow from the face while preserving the sunlight and facial shading.",
+  "source_capture": {
+    "url": "https://drive.google.com/file/d/1UktOTK5Jsece-SdsiKOXEDnw-p9NykWc/view",
+    "member": "input/9190-055.png",
+    "sha256": "562cbb4d19145e883d0b89f5cdff13455fc5ad04e4dcd26a1ddd5f0af6af5ce7"
+  },
+  "target_capture": {
+    "url": "https://drive.google.com/file/d/18PJF8iVfhf1Dwc8knwfM9bVjZJuHMmTA/view",
+    "member": "gt/9190-055.png",
+    "sha256": "57e8a983d41d45dc2ac32e5e478402d754338390c6f9d8b45c3e121e7268bcdb"
+  },
+  "dataset_download_page": "https://drive.google.com/drive/folders/13Xe9FzP6b1BF4oZJCYsnKd5KakUcAzEA",
+  "preprocessing": "Native 256 × 256 author-provided aligned PNG pair, encoded as RGB PNG.",
+  "review_note": "The authors aligned adjacent video frames. Slight expression or pose differences can remain.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 256,
+    "height": 256,
+    "sha256": "f413411c1075d83ba037e97233cd9e92fa57bc86fce911a7e576a854b9ffed12"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 256,
+    "height": 256,
+    "sha256": "d2956944600cf3488b9502d710c0013ee283e272c814e10a0a44052a6ee3f247"
+  },
+  "source_issue": "cast_shadow",
+  "source_issue_zh": "外物投影遮挡人脸",
+  "source_issue_note_zh": "额头和眼周被条状投影遮挡。",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "extra": {
+    "title": "外物投影遮挡人脸",
+    "source_issue": "cast_shadow",
+    "display_note": "额头和眼周被条状投影遮挡。 · Portrait Shadow Manipulation",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/portrait_9190-055/target_image.png",
+    "preview_images": [
+      {
+        "path": "portrait_9190-055/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "portrait_9190-055/target_image.png",
+        "label": "实拍参考"
+      }
+    ]
+  }
+}

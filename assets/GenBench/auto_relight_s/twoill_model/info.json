@@ -1,0 +1,71 @@
+{
+  "id": "twoill_model",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "measured_illuminant_correction",
+  "target_role": "one_image_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "indoor",
+  "dataset": "Two-Illuminant Dataset with Computed Ground Truth",
+  "dataset_split": "realworld",
+  "dataset_url": "https://www5.informatik.uni-erlangen.de/research/data/two-illuminant-dataset-with-computed-ground-truth/index.html",
+  "paper_url": "https://doi.org/10.1109/TIP.2013.2286327",
+  "license": "Dataset page requires citation. Separate redistribution terms are unstated.",
+  "attribution": "Shida Beigpour, Christian Riess, Joost van de Weijer, Elli Angelopoulou",
+  "capture_group": "model",
+  "source_issue": "mixed_color_temperature",
+  "source_issue_zh": "不同区域的光源颜色冲突",
+  "source_issue_note_zh": "模型不同受光面分别被偏紫和偏黄的灯照亮，白色轮廓在两个区域显示不同颜色。",
+  "lighting_change": "Correct local color casts using the published spatial illuminant ground truth.",
+  "preprocessing": "Decode the real-world linear RGB image. Invert the author-provided per-pixel RGB illuminant gains and preserve each pixel’s luminance. Apply the same exposure scale and sRGB conversion to both images.",
+  "source_capture": {
+    "url": "https://www5.informatik.uni-erlangen.de/fileadmin/research/datasets/color_and_reflectance/benchmark_mirf.tar.gz",
+    "member": "benchmark_mirf/realworld/img/model.png",
+    "sha256": "55700d4cde7ed565403eae990d1d9e275ba57bf13bbc48032404986bf3844723"
+  },
+  "target_capture": {
+    "url": "https://www5.informatik.uni-erlangen.de/fileadmin/research/datasets/color_and_reflectance/benchmark_mirf.tar.gz",
+    "member": "benchmark_mirf/realworld/groundtruth/model.png",
+    "sha256": "29f8b7eca03798eee5f84bee7f8bc93a2355b7e7c472f30f746e5c39e6ce2858",
+    "asset_role": "per_pixel_RGB_illuminant_ground_truth"
+  },
+  "shared_exposure_scale": 0.006075112652292644,
+  "illuminant_map_coverage": 0.986667057375608,
+  "review_note": "Target image rendered from captured source and the authors’ estimated illumination map. Real-world map accuracy is approximate according to the dataset page.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 452,
+    "height": 302,
+    "sha256": "4c45c1811571f680893eaabb9fdedd8d39b46a0e87d9ad73cb2134d647b2b6db"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 452,
+    "height": 302,
+    "sha256": "d7b8a212f3424b88a99b302e8794ec7267b292cdd2c1c0115451808822770310"
+  },
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "extra": {
+    "title": "不同区域的光源颜色冲突",
+    "source_issue": "mixed_color_temperature",
+    "display_note": "模型不同受光面分别被偏紫和偏黄的灯照亮，白色轮廓在两个区域显示不同颜色。 · Two-Illuminant Dataset with Computed Ground Truth",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/twoill_model/target_image.png",
+    "preview_images": [
+      {
+        "path": "twoill_model/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "twoill_model/target_image.png",
+        "label": "光照标定参考"
+      }
+    ]
+  }
+}

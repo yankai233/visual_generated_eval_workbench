@@ -1,0 +1,74 @@
+{
+  "id": "lcdp_cmp1",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "expert_retouch",
+  "target_role": "one_image_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "architecture",
+  "dataset": "LCDP",
+  "dataset_url": "https://whyy.site/paper/lcdp",
+  "capture_group": "lcdp_cmp1",
+  "license": "Derived from MIT-Adobe FiveK. Check the upstream file-specific terms.",
+  "source_issue": "mixed_exposure",
+  "source_issue_zh": "局部过曝与欠曝同时存在",
+  "source_issue_note_zh": "亮天空发白，拱门内大面积欠曝。",
+  "source_capture": {
+    "url": "https://whyy.site/_ipx/f_webp/imgs/lcdp/compare/cmp1.test-input.webp",
+    "sha256": "329ee5bbf654328553c0bb19d83915bf2a7f4594c1e5f68731c1e4f117a39a00",
+    "size": [
+      800,
+      1200
+    ]
+  },
+  "target_capture": {
+    "url": "https://whyy.site/_ipx/f_webp/imgs/lcdp/compare/cmp1.test-gt.webp",
+    "sha256": "44222e9b99cab0efcbec15cf816581b0503786a8349c9cc1160c7cfe24bdadda",
+    "size": [
+      800,
+      1200
+    ]
+  },
+  "preprocessing": "Decoded to RGB PNG. Images with a longest edge above 1536 px were resized with Lanczos.",
+  "review_note": "Reference is an expert-retouched rendering of the same photo. Input was rendered by the LCDP authors from the same RAW to exhibit both over- and underexposure.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 800,
+    "height": 1200,
+    "sha256": "91fa1d99376c07417044ba256c35844d3731e5924525f092767f98db5aa9f077"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 800,
+    "height": 1200,
+    "sha256": "884eb7bc181a786d76f7d9a2d428c8ac06572b430cf95df0cf33856175dcdb38"
+  },
+  "attribution": "Haoyuan Wang, Ke Xu, Rynson W. H. Lau",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph as an on-location photographer would. Return one edited photograph. First study the existing light, the subject's shape and materials, and the relationship between the subject and background. Use visible cues such as the brighter side, the direction and edges of shadows, and the location of reflections. For a portrait, also inspect the cheeks, eye sockets, nose shadow, and hair or shoulder edges. Identify the lighting change, if any, that would most improve this particular photograph. Make the improvement clearly visible where it is needed, with its strength matched to the problem. Keep good lighting as it is or refine it subtly.\n\nUse the existing ambient and key light as a starting point. Choose only the adjustments that help this image. When shadows hide important detail, lift the affected area while keeping the subject's depth. When a harsh shadow distracts, soften its edge while keeping natural form shadows. When glare, flare, or an unintended color cast draws attention away from the subject, reduce it locally while retaining believable highlights and the scene's natural light colors. If the light is flat, a clearer direction or less fill may reveal form. A subtle edge highlight or a quieter background may help when the subject blends into its surroundings. Adjust direction, intensity, softness, contrast, warmth, coverage, and falloff as needed. Use lighting patterns only when their visible effect fits the scene. Keep highlights, shadows, and reflections consistent across nearby surfaces.\n\nLimit the edit to illumination and its visible effects. Preserve the subject's identity, expression, pose, proportions, colors and textures, the scene's contents and atmosphere, the framing and viewpoint, and the focus and depth of field. Keep existing objects, light fixtures, text, and logos in place. Retain authentic visible detail.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1536,
+  "extra": {
+    "title": "局部过曝与欠曝同时存在",
+    "source_issue": "mixed_exposure",
+    "display_note": "亮天空发白，拱门内大面积欠曝。 · LCDP",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_test_prompt/lcdp_cmp1/target_image.png",
+    "preview_images": [
+      {
+        "path": "lcdp_cmp1/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "lcdp_cmp1/target_image.png",
+        "label": "专家修图参考"
+      }
+    ],
+    "source_benchmark": "auto_relight_s",
+    "source_case": "lcdp_cmp1",
+    "prompt_version": "v4"
+  }
+}

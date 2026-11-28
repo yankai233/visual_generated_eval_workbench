@@ -21,7 +21,7 @@ class FakeGenerator:
 def test_turbo_metadata_uses_eight_default_steps() -> None:
     metadata = QwenImage21TurboWorkbenchPipeline.metadata()
     assert metadata["default_num_inference_steps"] == 8
-    assert metadata["supported_tasks"] == ["T2I", "TI2I", "MultiReference"]
+    assert metadata["supported_tasks"] == ["T2I", "TI2I", "MultiReference", "CanvasEdit"]
 
 
 def test_turbo_progress_uses_checkpoint_sigma_count(monkeypatch) -> None:

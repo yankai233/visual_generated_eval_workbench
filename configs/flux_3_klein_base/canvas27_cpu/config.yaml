@@ -1,0 +1,11 @@
+model_path: /home/xianxiaole/Code/yankai/projects/Data/Model/FLUX/FLUX.3-image-klein-base
+torch_dtype: bfloat16
+component_dtypes:
+  vae: float32
+local_files_only: true
+cpu_offload: false
+cpu_threads: 32
+guidance_scale: 3.5
+num_images_per_prompt: 1
+# Direct annotated-image benchmark baseline; no separate caption expansion.
+prompt_upsampling: false

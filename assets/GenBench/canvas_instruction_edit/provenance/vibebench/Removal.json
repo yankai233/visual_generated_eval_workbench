@@ -1,0 +1,1702 @@
+[
+    {
+        "id": "Removal_0001",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1052014.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0001_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0002",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1746518.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0002_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0003",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1777986.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0003_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0004",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1835482.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0004_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0005",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1853552.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0005_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0006",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/185779.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0006_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0007",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/2014616.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0007_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0008",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/2456159.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0008_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0009",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/256261.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0009_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0010",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/2569325.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0010_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0011",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/2648671.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0011_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0012",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1284394.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0012_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0013",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/2799319.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0013_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0014",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/3593263.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0014_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0015",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/3599173.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0015_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0016",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/406901.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0016_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0017",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/416041.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0017_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0018",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/531071.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0018_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0019",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/5536448.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0019_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0020",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/5664221.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0020_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0021",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/5979692.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0021_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0022",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/599202.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0022_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0023",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/6006723.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0023_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0024",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/61907.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0024_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0025",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/6686057.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0025_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0026",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/7217599.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0026_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0027",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/728731.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0027_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0028",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/728732.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0028_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0029",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/730681.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0029_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0030",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/741165.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0030_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0031",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/820389.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0031_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0032",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/8275327.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0032_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0033",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/8907596.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0033_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0034",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/9053405.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0034_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0035",
+        "file_paths": {
+            "source": "Common_Corpus/animation/1459688.png",
+            "visual_instruction": "annotated_images/layers/Removal_0035_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0036",
+        "file_paths": {
+            "source": "Common_Corpus/animation/2312936.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0036_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0037",
+        "file_paths": {
+            "source": "Common_Corpus/animation/2313871.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0037_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0038",
+        "file_paths": {
+            "source": "Common_Corpus/animation/2319466.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0038_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0039",
+        "file_paths": {
+            "source": "Common_Corpus/animation/3759269.png",
+            "visual_instruction": "annotated_images/layers/Removal_0039_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0040",
+        "file_paths": {
+            "source": "Common_Corpus/animation/3961342.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0040_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0041",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5251343.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0041_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0042",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5659719.png",
+            "visual_instruction": "annotated_images/layers/Removal_0042_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0043",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5803224.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0043_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0044",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5875165.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0044_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0045",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5875240.png",
+            "visual_instruction": "annotated_images/layers/Removal_0045_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0046",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5892003.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0046_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0047",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5892225.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0047_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0048",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5892232.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0048_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0049",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5892419.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0049_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0050",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5892424.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0050_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0051",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5908989.png",
+            "visual_instruction": "annotated_images/layers/Removal_0051_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0052",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5925603.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0052_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0053",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5931079.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0053_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0054",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5931688.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0054_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0055",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5975698.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0055_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0056",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5975781.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0056_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0057",
+        "file_paths": {
+            "source": "Common_Corpus/animation/6022242.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0057_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0058",
+        "file_paths": {
+            "source": "Common_Corpus/animation/6214991.png",
+            "visual_instruction": "annotated_images/layers/Removal_0058_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0059",
+        "file_paths": {
+            "source": "Common_Corpus/animation/6234140.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0059_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0060",
+        "file_paths": {
+            "source": "Common_Corpus/animation/7309711.png",
+            "visual_instruction": "annotated_images/layers/Removal_0060_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0061",
+        "file_paths": {
+            "source": "Common_Corpus/animation/7343956.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0061_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0062",
+        "file_paths": {
+            "source": "Common_Corpus/animation/7366550.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0062_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0063",
+        "file_paths": {
+            "source": "Common_Corpus/animation/8909162.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0063_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0064",
+        "file_paths": {
+            "source": "Common_Corpus/animation/9414115.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0064_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0065",
+        "file_paths": {
+            "source": "Common_Corpus/animation/9503601.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0065_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0066",
+        "file_paths": {
+            "source": "Common_Corpus/animation/9595239.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0066_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0067",
+        "file_paths": {
+            "source": "Common_Corpus/animation/9756342.png",
+            "visual_instruction": "annotated_images/layers/Removal_0067_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0068",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/1431207.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0068_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0069",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/1856129.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0069_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0070",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/4081.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0070_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0071",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/5067.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0071_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0072",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/5650705.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0072_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0073",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/5974069.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0073_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0074",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/6560356.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0074_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0075",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/6560359.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0075_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0076",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/6560365.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0076_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0077",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/6560369.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0077_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0078",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/6560377.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0078_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0079",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/7612.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0079_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0080",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/7788.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0080_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0081",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/7851166.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0081_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0082",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/7912320.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0082_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0083",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/8125942.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0083_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0084",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/8504945.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0084_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0085",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/8835808.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0085_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0086",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/8950261.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0086_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0087",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9201749.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0087_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0088",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9201757.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0088_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0089",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9201763.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0089_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0090",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9304990.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0090_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0091",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9304991.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0091_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0092",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9903027.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0092_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0093",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9903030.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0093_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0094",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_a-continuous-of-a-living-room-with-a-couch-lamp-and-plants_73875208.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0094_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0095",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_line-art-drawing-of-a-living-room-with-a-couch-and-lamp_73778155.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0095_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0096",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_line-art-kitchen-interior-with-bar-stools_74036163.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0096_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0097",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_living-room-decoration_24273648.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0097_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0098",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_living-room-interior-sketch-hand-drawn-vector-illustration_.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0098_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0099",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_modern-bathroom-interior-with-wash-basin-and-mirror-in_47423355.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0099_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    },
+    {
+        "id": "Removal_0100",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_retro-living-room-illustration-with-mid-century-modern_55583616.jpg",
+            "visual_instruction": "annotated_images/layers/Removal_0100_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Removal",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Remove all the objects in the marked region."
+        }
+    }
+]

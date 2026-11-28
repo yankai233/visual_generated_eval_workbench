@@ -1,0 +1,69 @@
+{
+  "id": "mit_everett_kitchen4",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "real_paired_capture",
+  "target_role": "one_captured_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "indoor",
+  "dataset": "MIT Multi-Illumination",
+  "dataset_split": "official JPEG test set",
+  "dataset_url": "https://projects.csail.mit.edu/illumination/",
+  "paper_url": "https://openaccess.thecvf.com/content_ICCV_2019/html/Murmann_A_Dataset_of_Multi-Illumination_Images_in_the_Wild_ICCV_2019_paper.html",
+  "attribution": "Lukas Murmann, Michael Gharbi, Miika Aittala, Fredo Durand",
+  "license": "CC BY (version unspecified on project page)",
+  "capture_group": "everett_kitchen4",
+  "lighting_change": "Reduce glare on the metal and soften the bright specular patches on the sink fixtures.",
+  "source_capture": {
+    "url": "https://data.csail.mit.edu/multilum/multi_illumination_test_mip2_jpg.zip",
+    "member": "everett_kitchen4/dir_14_mip2.jpg",
+    "light_index": 14,
+    "sha256": "639d53c6df1188658e0611415f05f9be47c8ea8b79cac868fb86626c4d3e9c3d"
+  },
+  "target_capture": {
+    "url": "https://data.csail.mit.edu/multilum/multi_illumination_test_mip2_jpg.zip",
+    "member": "everett_kitchen4/dir_0_mip2.jpg",
+    "light_index": 0,
+    "sha256": "554c990c1c6918f4554f757d58debf5503b55f2fd16274d1e1149bf4a8bee453"
+  },
+  "preprocessing": "Decoded the original test JPEG members to RGB PNG at their native resolution.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 1500,
+    "height": 1000,
+    "sha256": "d1245f7e9b9f26288a8458147cba914c7019b7cd8c6f2c1e94761624f1b5d549"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 1500,
+    "height": 1000,
+    "sha256": "38d98fcf8459b4e9cb2608ad4682fce4f8b90ad3bc6f351ff1ee62b9a4ab335d"
+  },
+  "source_issue": "specular_glare",
+  "source_issue_zh": "材质镜面反光遮住细节",
+  "source_issue_note_zh": "不锈钢和厨具表面有强反光。",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "extra": {
+    "title": "材质镜面反光遮住细节",
+    "source_issue": "specular_glare",
+    "display_note": "不锈钢和厨具表面有强反光。 · MIT Multi-Illumination",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/mit_everett_kitchen4/target_image.png",
+    "preview_images": [
+      {
+        "path": "mit_everett_kitchen4/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "mit_everett_kitchen4/target_image.png",
+        "label": "实拍参考"
+      }
+    ]
+  }
+}

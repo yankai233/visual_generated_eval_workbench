@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "width": 1536,
+  "height": 1024,
+  "annotations": [
+    {
+      "type": "ellipse",
+      "points": [
+        [
+          0.065,
+          0.36
+        ],
+        [
+          0.33,
+          0.8
+        ]
+      ],
+      "color": "#ef4444",
+      "width": 0.005,
+      "text": "",
+      "font_size": 0.029
+    },
+    {
+      "type": "ellipse",
+      "points": [
+        [
+          0.63,
+          0.28
+        ],
+        [
+          0.94,
+          0.8
+        ]
+      ],
+      "color": "#2563eb",
+      "width": 0.005,
+      "text": "",
+      "font_size": 0.029
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          0.31,
+          0.42
+        ],
+        [
+          0.71,
+          0.42
+        ]
+      ],
+      "color": "#ef4444",
+      "width": 0.005,
+      "text": "",
+      "font_size": 0.029
+    },
+    {
+      "type": "arrow",
+      "points": [
+        [
+          0.66,
+          0.73
+        ],
+        [
+          0.29,
+          0.73
+        ]
+      ],
+      "color": "#2563eb",
+      "width": 0.005,
+      "text": "",
+      "font_size": 0.029
+    },
+    {
+      "type": "text",
+      "points": [
+        [
+          0.35,
+          0.28
+        ]
+      ],
+      "color": "#ef4444",
+      "width": 0.005,
+      "text": "Swap positions",
+      "font_size": 0.029
+    }
+  ]
+}

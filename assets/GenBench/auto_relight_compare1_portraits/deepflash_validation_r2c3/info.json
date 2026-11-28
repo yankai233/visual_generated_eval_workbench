@@ -1,0 +1,78 @@
+{
+  "id": "deepflash_validation_r2c3",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "real_paired_capture",
+  "target_role": "one_captured_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "portrait",
+  "dataset": "DeepFlash",
+  "dataset_split": "published validation examples",
+  "dataset_url": "https://vcg.isti.cnr.it/publication/2019/CBCGSE19/",
+  "paper_url": "https://doi.org/10.1016/j.image.2019.05.013",
+  "capture_group": "deepflash_validation_r2c3",
+  "attribution": "Nicola Capece, Francesco Banterle, Paolo Cignoni, Fabio Ganovelli, Roberto Scopigno, Ugo Erra",
+  "license": "Public paper figure. Separate image reuse terms not stated.",
+  "source_issue": "direct_flash",
+  "source_issue_zh": "机顶直闪导致肤色和面部层次失真",
+  "source_issue_note_zh": "直闪在眼镜和面部产生明显高光，肤色偏冷。",
+  "lighting_change": "Replace the light from a smartphone flash with the captured studio-lighting setup.",
+  "source_capture": {
+    "url": "https://vcgdata.isti.cnr.it/Publications/2019/CBCGSE19/results_ssim.jpg",
+    "crop_xyxy": [
+      1705,
+      446,
+      1899,
+      640
+    ],
+    "sha256": "b36414a6030c74424349b3eaead4aeb300d8a33f24cb6423d65dbacd916394c8"
+  },
+  "target_capture": {
+    "url": "https://vcgdata.isti.cnr.it/Publications/2019/CBCGSE19/results_ssim.jpg",
+    "crop_xyxy": [
+      2340,
+      659,
+      2534,
+      853
+    ],
+    "sha256": "b36414a6030c74424349b3eaead4aeb300d8a33f24cb6423d65dbacd916394c8"
+  },
+  "preprocessing": "Cropped the original flash (top left) and physical ground truth (bottom right) from the public validation figure.",
+  "review_note": "The public image panels are 194 × 194 after margin removal. Separate exposures can have slight pose differences.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 194,
+    "height": 194,
+    "sha256": "eafd234662fe38f2cb521b0126397f3509d9d523606b5d232afc604a23ab4ab6"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 194,
+    "height": 194,
+    "sha256": "5c1ec1f3e33480d3a44be0951a5ee30227efae30ed0089822aef2d3dd3720311"
+  },
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "extra": {
+    "title": "机顶直闪导致肤色和面部层次失真",
+    "source_issue": "direct_flash",
+    "display_note": "直闪在眼镜和面部产生明显高光，肤色偏冷。 · DeepFlash",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/deepflash_validation_r2c3/target_image.png",
+    "preview_images": [
+      {
+        "path": "deepflash_validation_r2c3/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "deepflash_validation_r2c3/target_image.png",
+        "label": "实拍参考"
+      }
+    ]
+  }
+}

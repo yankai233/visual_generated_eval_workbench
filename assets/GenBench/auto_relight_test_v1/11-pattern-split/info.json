@@ -1,0 +1,28 @@
+{
+  "id": "11-pattern-split",
+  "task_type": "TI2I",
+  "input_images": [
+    "source_image.png"
+  ],
+  "model_input": "source_image.png",
+  "prompt": "Relight this portrait using classic split lighting with the illuminated half on camera-right. Preserve the original subject, pose, camera angle, framing, and scene content. Return one edited photograph.",
+  "width": 256,
+  "height": 256,
+  "has_gt": false,
+  "source_issue": "split",
+  "source_issue_zh": "分割光",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 256,
+    "height": 256,
+    "sha256": "c67463337930ce4c7daee3202f41579bc70448e97273e440e95e26ea35418080"
+  },
+  "extra": {
+    "title": "分割光 · Split lighting",
+    "probe_family": "光位与光型",
+    "probe_name": "Split lighting",
+    "source_case": "portrait_9156-004",
+    "visual_checks_zh": "右半脸明显亮、左半脸暗，界线大体沿脸部中线；非纯局部遮挡或原有斑驳影。",
+    "display_note": "光位与光型 · 右半脸明显亮、左半脸暗，界线大体沿脸部中线；非纯局部遮挡或原有斑驳影。"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "wb_mobile",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "camera_calibrated_render",
+  "target_role": "one_image_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "outdoor",
+  "dataset": "Rendered White Balance",
+  "dataset_url": "https://yorkucvil.github.io/projects/public_html/sRGB_WB_correction/dataset.html",
+  "capture_group": "wb_mobile",
+  "license": "Academic fair use per the dataset page.",
+  "source_issue": "white_balance_error",
+  "source_issue_zh": "整体白平衡偏色",
+  "source_issue_note_zh": "白平衡偏冷，草地和人物都带有蓝紫色。",
+  "source_capture": {
+    "url": "https://raw.githubusercontent.com/mahmoudnafifi/WB_sRGB/master/examples_from_datasets/RenderedWB_Set2/input/Mobile_00202.png",
+    "sha256": "ba928fe7bc7c062965457e9630dff5c4f028a9ed30dd20cd405829c03f349407",
+    "size": [
+      1393,
+      1111
+    ]
+  },
+  "target_capture": {
+    "url": "https://raw.githubusercontent.com/mahmoudnafifi/WB_sRGB/master/examples_from_datasets/RenderedWB_Set2/groundtruth/Mobile_00202.png",
+    "sha256": "c8bbdcd9db576ffa9c2a97a0d2b7e17ec604428777a49b1e1a4ed785c773fcbc",
+    "size": [
+      1393,
+      1111
+    ]
+  },
+  "preprocessing": "Decoded to RGB PNG. Images with a longest edge above 1536 px were resized with Lanczos.",
+  "review_note": "Authors’ original same-photo white-balance reference.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 1393,
+    "height": 1111,
+    "sha256": "7c9a9f54cde9ffe3c5a39fbe4bcd3b6a8b236e24e1d6fbb7fc75ca58314c73f8"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 1393,
+    "height": 1111,
+    "sha256": "7917156a934d524272ca11715d4f51eeaeb271cee96c76941fe6e1c35db95f5b"
+  },
+  "attribution": "Mahmoud Afifi and collaborators",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "extra": {
+    "title": "整体白平衡偏色",
+    "source_issue": "white_balance_error",
+    "display_note": "白平衡偏冷，草地和人物都带有蓝紫色。 · Rendered White Balance",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/wb_mobile/target_image.png",
+    "preview_images": [
+      {
+        "path": "wb_mobile/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "wb_mobile/target_image.png",
+        "label": "相机标定参考"
+      }
+    ]
+  }
+}

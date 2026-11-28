@@ -1,0 +1,5 @@
+# 画板自动保存
+
+用户要求编辑后自动保存，无需点击保存。canvas-board.js原有800ms防抖，但冲突会停保存且失败不重试。现所有编辑自动提交；临时失败保留草稿并2秒重试，联网恢复与页面切入后台时立即尝试保存。版本冲突自动POST恢复副本，不覆盖服务器的原画板，导航与下拉同步到恢复副本。保存期间新增编辑通过sequence再次提交。保留“立即保存”作为可选入口，状态明确显示自动保存。静态脚本版本升为v4，无需重启服务器。
+
+真实浏览器与临时CanvasStore验证13项通过：不点击保存的图片/拖动/文字布局保存及刷新恢复、版本冲突自动副本保留双方内容、瞬时503自动重试、持续失败情况下切换画板保留草稿。测试未修改用户正式画板。证据logs/canvas-autosave-20261120-01/validation.json。测试文件test_canvas_board_autosave_browser.py、test_canvas_board_switch_browser.py、test_canvas_board_browser.py、test_canvas_board.py。

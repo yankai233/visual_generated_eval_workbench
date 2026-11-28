@@ -1,0 +1,70 @@
+{
+  "id": "wild_building324",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "real_paired_capture",
+  "target_role": "one_captured_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "outdoor",
+  "dataset": "WildRelight",
+  "dataset_split": "small-aligned",
+  "dataset_url": "https://huggingface.co/datasets/Lez/wildrelight",
+  "paper_url": "https://arxiv.org/abs/2605.11696",
+  "capture_group": "building324",
+  "attribution": "Lezhong Wang, Mehmet Onurcan Kaya, Siavash Bigdeli, Jeppe Revall Frisvad",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_issue": "flat_daylight",
+  "source_issue_zh": "漫射日光导致画面层次弱",
+  "source_issue_note_zh": "阴天漫射光下建筑缺少受光层次，参考图有更明确的天空和立面光感。",
+  "lighting_change": "Increase directional daylight contrast on the exterior.",
+  "source_capture": {
+    "url": "https://huggingface.co/datasets/Lez/wildrelight/resolve/90ab579145da9f3ea998d706c8defd0d4b87641f/small-aligned/building324/photo/time5_hdr.exr",
+    "time_step": 5,
+    "sha256": "41579fcfd39444b1f2eed64b931b409e053c99629d66ec141147aa0aa81ed1b1"
+  },
+  "target_capture": {
+    "url": "https://huggingface.co/datasets/Lez/wildrelight/resolve/90ab579145da9f3ea998d706c8defd0d4b87641f/small-aligned/building324/photo/time0_hdr.exr",
+    "time_step": 0,
+    "sha256": "e256a321dcb53e1f9a4ebf4cdf6e31b2de39dbe60f04f6b8b155827f17487959"
+  },
+  "preprocessing": "Pair-shared exposure based on 95th-percentile luminance, Reinhard tone mapping and sRGB encoding.",
+  "shared_exposure_scale": 10.203105991978612,
+  "review_note": "Clouds and foliage change between time steps.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 1162,
+    "height": 778,
+    "sha256": "fdc987ebdca09385f91f511a4965e20a4aea6683ce186a73a101bc17f4b82d64"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 1162,
+    "height": 778,
+    "sha256": "0f799c0d8b3a1ce684872147ab36fbf049554247defbdf9a819441d7bea46fa8"
+  },
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "extra": {
+    "title": "漫射日光导致画面层次弱",
+    "source_issue": "flat_daylight",
+    "display_note": "阴天漫射光下建筑缺少受光层次，参考图有更明确的天空和立面光感。 · WildRelight",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/wild_building324/target_image.png",
+    "preview_images": [
+      {
+        "path": "wild_building324/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "wild_building324/target_image.png",
+        "label": "实拍参考"
+      }
+    ]
+  }
+}

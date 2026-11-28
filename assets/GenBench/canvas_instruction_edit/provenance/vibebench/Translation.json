@@ -1,0 +1,1702 @@
+[
+    {
+        "id": "Translation_0001",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1052014.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0001_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the glasses highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0002",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1746518.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0002_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the pillow highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0003",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1777986.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0003_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the cyclist highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0004",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1835482.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0004_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the fan highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0005",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1853552.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0005_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the car highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0006",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/185779.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0006_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the paper bag highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0007",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/2014616.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0007_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the man highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0008",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/2456159.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0008_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the bread highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0009",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/256261.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0009_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the apple highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0010",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/2569325.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0010_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the cat highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0011",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/2648671.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0011_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the painting highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0012",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/1284394.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0012_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the car highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0013",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/2799319.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0013_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the couple highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0014",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/3593263.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0014_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the sticky notes highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0015",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/3599173.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0015_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the scissors highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0016",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/406901.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0016_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the floor lamp highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0017",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/416041.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0017_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the books highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0018",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/531071.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0018_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the flowers highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0019",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/5536448.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0019_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the statue highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0020",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/5664221.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0020_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the air conditioner highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0021",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/5979692.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0021_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the mirror highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0022",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/599202.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0022_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the Motorcycle riders highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0023",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/6006723.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0023_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the monitor highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0024",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/61907.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0024_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the violin highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0025",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/6686057.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0025_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the Remove the object marked with X. highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0026",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/7217599.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0026_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the glasses highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0027",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/728731.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0027_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the bottle highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0028",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/728732.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0028_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the books highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0029",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/730681.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0029_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the chair highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0030",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/741165.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0030_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the painting highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0031",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/820389.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0031_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the bottle highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0032",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/8275327.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0032_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the clock highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0033",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/8907596.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0033_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the book highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0034",
+        "file_paths": {
+            "source": "Common_Corpus/real-world/9053405.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0034_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Real-World",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the pillow highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0035",
+        "file_paths": {
+            "source": "Common_Corpus/animation/1459688.png",
+            "visual_instruction": "annotated_images/layers/Translation_0035_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the basketball highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0036",
+        "file_paths": {
+            "source": "Common_Corpus/animation/2312936.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0036_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the chair highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0037",
+        "file_paths": {
+            "source": "Common_Corpus/animation/2313871.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0037_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the chair highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0038",
+        "file_paths": {
+            "source": "Common_Corpus/animation/2319466.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0038_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the chair highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0039",
+        "file_paths": {
+            "source": "Common_Corpus/animation/3759269.png",
+            "visual_instruction": "annotated_images/layers/Translation_0039_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the football highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0040",
+        "file_paths": {
+            "source": "Common_Corpus/animation/3961342.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0040_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the tree highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0041",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5251343.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0041_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the dog highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0042",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5659719.png",
+            "visual_instruction": "annotated_images/layers/Translation_0042_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the chair highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0043",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5803224.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0043_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the bear highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0044",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5875165.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0044_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the plant highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0045",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5875240.png",
+            "visual_instruction": "annotated_images/layers/Translation_0045_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the clock highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0046",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5892003.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0046_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the painting highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0047",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5892225.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0047_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the plant highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0048",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5892232.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0048_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the Remove the object marked with X. highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0049",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5892419.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0049_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the golf highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0050",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5892424.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0050_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the fan highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0051",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5908989.png",
+            "visual_instruction": "annotated_images/layers/Translation_0051_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the chair highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0052",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5925603.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0052_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the cat highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0053",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5931079.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0053_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the bag highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0054",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5931688.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0054_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the wall calendar highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0055",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5975698.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0055_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the poster highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0056",
+        "file_paths": {
+            "source": "Common_Corpus/animation/5975781.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0056_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the toaster highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0057",
+        "file_paths": {
+            "source": "Common_Corpus/animation/6022242.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0057_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the guitar highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0058",
+        "file_paths": {
+            "source": "Common_Corpus/animation/6214991.png",
+            "visual_instruction": "annotated_images/layers/Translation_0058_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the stone highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0059",
+        "file_paths": {
+            "source": "Common_Corpus/animation/6234140.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0059_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the pillow highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0060",
+        "file_paths": {
+            "source": "Common_Corpus/animation/7309711.png",
+            "visual_instruction": "annotated_images/layers/Translation_0060_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the shoes highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0061",
+        "file_paths": {
+            "source": "Common_Corpus/animation/7343956.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0061_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the rubbish bin highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0062",
+        "file_paths": {
+            "source": "Common_Corpus/animation/7366550.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0062_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the Remove the object marked with X. highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0063",
+        "file_paths": {
+            "source": "Common_Corpus/animation/8909162.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0063_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the painting highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0064",
+        "file_paths": {
+            "source": "Common_Corpus/animation/9414115.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0064_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the clock highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0065",
+        "file_paths": {
+            "source": "Common_Corpus/animation/9503601.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0065_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the poster highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0066",
+        "file_paths": {
+            "source": "Common_Corpus/animation/9595239.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0066_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the floor lamp highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0067",
+        "file_paths": {
+            "source": "Common_Corpus/animation/9756342.png",
+            "visual_instruction": "annotated_images/layers/Translation_0067_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Animation",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the plant highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0068",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/1431207.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0068_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the window highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0069",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/1856129.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0069_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the girl highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0070",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/4081.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0070_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the plant highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0071",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/5067.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0071_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the bird highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0072",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/5650705.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0072_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the umbrella highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0073",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/5974069.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0073_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the Remove the object marked with X. highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0074",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/6560356.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0074_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the flower highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0075",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/6560359.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0075_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the cup highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0076",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/6560365.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0076_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the goblet highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0077",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/6560369.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0077_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the Remove the object marked with X. highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0078",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/6560377.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0078_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the bottle highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0079",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/7612.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0079_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the pencil highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0080",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/7788.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0080_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the cup highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0081",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/7851166.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0081_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the poster highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0082",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/7912320.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0082_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the dog highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0083",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/8125942.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0083_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the cactus highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0084",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/8504945.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0084_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the street lamp highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0085",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/8835808.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0085_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the stone highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0086",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/8950261.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0086_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the dog highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0087",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9201749.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0087_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the person highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0088",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9201757.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0088_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the Remove the object marked with X. highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0089",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9201763.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0089_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the man highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0090",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9304990.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0090_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the poster highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0091",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9304991.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0091_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the desk lamp highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0092",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9903027.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0092_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the car highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0093",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/9903030.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0093_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the man highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0094",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_a-continuous-of-a-living-room-with-a-couch-lamp-and-plants_73875208.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0094_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the flowers highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0095",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_line-art-drawing-of-a-living-room-with-a-couch-and-lamp_73778155.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0095_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the bottle highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0096",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_line-art-kitchen-interior-with-bar-stools_74036163.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0096_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the chair highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0097",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_living-room-decoration_24273648.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0097_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the clock highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0098",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_living-room-interior-sketch-hand-drawn-vector-illustration_.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0098_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the book highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0099",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_modern-bathroom-interior-with-wash-basin-and-mirror-in_47423355.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0099_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the bowl highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    },
+    {
+        "id": "Translation_0100",
+        "file_paths": {
+            "source": "Common_Corpus/sketch/vecteezy_retro-living-room-illustration-with-mid-century-modern_55583616.jpg",
+            "visual_instruction": "annotated_images/layers/Translation_0100_layer.png",
+            "target": ""
+        },
+        "meta_info": {
+            "style": "Sketch",
+            "dimension": "Dim_I",
+            "task_type": "Translation",
+            "granularity": "Fine"
+        },
+        "text_prompt": {
+            "input_prompt": "Relocate the books highlighted by the red outline to the spot pointed to by the red arrow."
+        }
+    }
+]

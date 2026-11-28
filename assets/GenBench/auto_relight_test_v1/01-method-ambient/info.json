@@ -1,0 +1,28 @@
+{
+  "id": "01-method-ambient",
+  "task_type": "TI2I",
+  "input_images": [
+    "source_image.png"
+  ],
+  "model_input": "source_image.png",
+  "prompt": "Relight using soft ambient light only. Replace the direct flash look. Preserve the original subject, pose, camera angle, framing, and scene content. Return one edited photograph.",
+  "width": 194,
+  "height": 194,
+  "has_gt": false,
+  "source_issue": "ambient",
+  "source_issue_zh": "环境光",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 194,
+    "height": 194,
+    "sha256": "b487acdbad7461dcdde8515bbd1c56ccc3018a218a12d5fb016cb8850980623a"
+  },
+  "extra": {
+    "title": "环境光 · Ambient light",
+    "probe_family": "控光方法",
+    "probe_name": "Ambient light",
+    "source_case": "deepflash_validation_r1c3",
+    "visual_checks_zh": "额头和脸颊不再有直闪过曝；面部受光宽缓、没有新加的锐利定向投影。",
+    "display_note": "控光方法 · 额头和脸颊不再有直闪过曝；面部受光宽缓、没有新加的锐利定向投影。"
+  }
+}

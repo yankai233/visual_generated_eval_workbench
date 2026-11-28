@@ -1,0 +1,10 @@
+external_python: /home/xianxiaole/miniconda3/envs/veraretouch/bin/python
+checkpoint: /home/xianxiaole/Code/yankai/projects/Data/Model/checkpoints/VeraRetouch
+model_revision: 0cccf3ef2ff16fd1f8b7867ab5cb3e725142696e
+seed: 42
+temperature: 0.2
+top_p: 0.8
+max_new_tokens: 4096
+chunk: 262144
+startup_timeout: 600
+generation_timeout: 300

@@ -1,0 +1,78 @@
+{
+  "id": "reed_578",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "real_paired_capture",
+  "target_role": "one_captured_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "outdoor",
+  "dataset": "REED",
+  "dataset_url": "https://github.com/juvenoia/REED",
+  "capture_group": "reed_578",
+  "license": "No separate dataset license stated in the public repository.",
+  "source_issue": "overexposure",
+  "source_issue_zh": "整体过曝和高光截断",
+  "source_issue_note_zh": "草地和部分树干曝光过高，颜色和纹理发白。",
+  "source_capture": {
+    "url": "https://drive.google.com/file/d/1vLDF-kjxJTimpBlLYMf9d-39FMpX_a5R/view",
+    "member": "REED_Publish/testing/cnt_578_P2.5.JPG",
+    "relative_ev": 2.5,
+    "sha256": "b64a979d3ebefd2e38a733f11700b3444b31c57f040600511321bb0b346335d0",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  "target_capture": {
+    "url": "https://drive.google.com/file/d/1vLDF-kjxJTimpBlLYMf9d-39FMpX_a5R/view",
+    "member": "REED_Publish/testing/cnt_578_P0.JPG",
+    "relative_ev": 0,
+    "sha256": "e5c06469c9b2c159ce3f0658b616bb2dc3ea294e11381f24da73a9de935c351d",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  "preprocessing": "Decoded to RGB PNG. Images with a longest edge above 1536 px were resized with Lanczos.",
+  "review_note": "Two aligned exposures from the official test burst, +2.5 EV and P0 (0 EV).",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 1536,
+    "height": 864,
+    "sha256": "0f3d2d8b85dbb15ed0436907f45f2bbbeb80146e5ad1b73ea5af0eff01f1eade"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 1536,
+    "height": 864,
+    "sha256": "57294fb32313370769c45be15b8e6b6199fca75a04870311d917a4441af55f7f"
+  },
+  "attribution": "Bo Wang, Huiyuan Fu, Zhiye Huang, Siru Zhang, Xin Wang, Huadong Ma",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph as an on-location photographer would. Return one edited photograph. First study the existing light, the subject's shape and materials, and the relationship between the subject and background. Use visible cues such as the brighter side, the direction and edges of shadows, and the location of reflections. For a portrait, also inspect the cheeks, eye sockets, nose shadow, and hair or shoulder edges. Identify the lighting change, if any, that would most improve this particular photograph. Make the improvement clearly visible where it is needed, with its strength matched to the problem. Keep good lighting as it is or refine it subtly.\n\nUse the existing ambient and key light as a starting point. Choose only the adjustments that help this image. When shadows hide important detail, lift the affected area while keeping the subject's depth. When a harsh shadow distracts, soften its edge while keeping natural form shadows. When glare, flare, or an unintended color cast draws attention away from the subject, reduce it locally while retaining believable highlights and the scene's natural light colors. If the light is flat, a clearer direction or less fill may reveal form. A subtle edge highlight or a quieter background may help when the subject blends into its surroundings. Adjust direction, intensity, softness, contrast, warmth, coverage, and falloff as needed. Use lighting patterns only when their visible effect fits the scene. Keep highlights, shadows, and reflections consistent across nearby surfaces.\n\nLimit the edit to illumination and its visible effects. Preserve the subject's identity, expression, pose, proportions, colors and textures, the scene's contents and atmosphere, the framing and viewpoint, and the focus and depth of field. Keep existing objects, light fixtures, text, and logos in place. Retain authentic visible detail.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "extra": {
+    "title": "整体过曝和高光截断",
+    "source_issue": "overexposure",
+    "display_note": "草地和部分树干曝光过高，颜色和纹理发白。 · REED",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_test_prompt/reed_578/target_image.png",
+    "preview_images": [
+      {
+        "path": "reed_578/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "reed_578/target_image.png",
+        "label": "实拍参考"
+      }
+    ],
+    "source_benchmark": "auto_relight_s",
+    "source_case": "reed_578",
+    "prompt_version": "v4"
+  }
+}

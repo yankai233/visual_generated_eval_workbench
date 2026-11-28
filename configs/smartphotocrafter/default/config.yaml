@@ -1,0 +1,8 @@
+external_python: /home/xianxiaole/miniconda3/envs/relight/bin/python
+checkpoint: /home/xianxiaole/Code/yankai/projects/Data/Model/checkpoints/SmartPhotoCrafter
+vae_path: /home/xianxiaole/Code/yankai/projects/Data/Model/basemodel/Gen/Qwen-Image-Edit-2509/vae/diffusion_pytorch_model.safetensors
+cpu_offload: true
+vlm_gpu_memory: 8GiB
+seed: 42
+startup_timeout: 1800
+generation_timeout: 3600
