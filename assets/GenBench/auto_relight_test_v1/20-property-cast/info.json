@@ -1,0 +1,28 @@
+{
+  "id": "20-property-cast",
+  "task_type": "TI2I",
+  "input_images": [
+    "source_image.png"
+  ],
+  "model_input": "source_image.png",
+  "prompt": "Add a subtle but visible magenta light cast on the face only. Preserve the original subject, pose, camera angle, framing, and scene content. Return one edited photograph.",
+  "width": 194,
+  "height": 194,
+  "has_gt": false,
+  "source_issue": "cast",
+  "source_issue_zh": "色偏",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 194,
+    "height": 194,
+    "sha256": "b487acdbad7461dcdde8515bbd1c56ccc3018a218a12d5fb016cb8850980623a"
+  },
+  "extra": {
+    "title": "色偏 · Color cast",
+    "probe_family": "光照属性",
+    "probe_name": "Color cast",
+    "source_case": "deepflash_validation_r1c3",
+    "visual_checks_zh": "受光面轻微但可辨地偏洋红；深绿背景和头发尽量保持原色。",
+    "display_note": "光照属性 · 受光面轻微但可辨地偏洋红；深绿背景和头发尽量保持原色。"
+  }
+}

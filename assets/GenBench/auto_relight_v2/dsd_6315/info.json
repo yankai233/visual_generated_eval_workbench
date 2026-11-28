@@ -1,0 +1,87 @@
+{
+  "id": "dsd_6315",
+  "benchmark_title": "单图自动重打光_v2",
+  "task": "single_image_auto_relighting",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight this photograph as a photographer would on location. Return one photograph. Study the subject, the existing key light, surface shapes and materials, and the character of the scene. Choose a coherent lighting setup that makes the subject read clearly, reveals its form and texture, and gives the scene a deliberate photographic mood. Make the lighting improvement visibly apparent where it helps the composition.\n\nShape the key light with a suitable direction, softness, strength, and color. Use subtle fill to open unhelpful shadows while retaining depth. Use restrained separation light or reduce distracting background illumination when appropriate. Retain intentional shadows and believable falloff. Keep highlights, shadows, and reflections consistent with the chosen light and with nearby surfaces. Keep natural light colors where they support the mood.\n\nLimit the edit to illumination and its visible effects. Preserve identity, facial expression, pose, proportions, surface colors and textures, background contents, framing, viewpoint, focus and depth of field. Preserve text and logos. Keep visible fixtures and objects in place. Retain authentic detail and use restrained adjustments when the existing light already suits the photograph.",
+  "num_inference_steps": 1,
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "has_gt": true,
+  "gt_type": "photographer_captured_reference",
+  "category": "tabletop",
+  "source_issue": "flat_light",
+  "source_issue_zh": "主体光线平板",
+  "target_provenance": {
+    "dataset": "Dataseeds/DataSeeds.AI-Sample-Dataset-DSD",
+    "dataset_url": "https://huggingface.co/datasets/Dataseeds/DataSeeds.AI-Sample-Dataset-DSD",
+    "split": "train",
+    "row_index": 6315,
+    "revision": "ec9d657bedb70db5f70c9d49a634ad119153b993",
+    "image_id": "0fea74a1-0ae8-4d66-aece-b75be65e9e87",
+    "photo_title": "Seashells Arranged on Coconut",
+    "photographer": null,
+    "photo_url": null,
+    "file_url": null,
+    "camera": "Canon EOS 70D",
+    "license": "Apache-2.0",
+    "license_url": null,
+    "asset_cache_key": 6315,
+    "original_asset_sha256": "8519c86953491fa49b1cfcb2ac6c32fa3d839bf15dd0d6ba840c1e55bbb4a899",
+    "expected_md5": null,
+    "processing": "EXIF orientation, RGB decoding, and LANCZOS downsampling to at most 1200 pixels on the long edge."
+  },
+  "source_construction": {
+    "kind": "synthetic_light_only",
+    "lighting_revision": "strong_light_v2",
+    "description_zh": "增加宽而平的正面填充光，压低主体大尺度的明暗层次。",
+    "selection": {
+      "row": 6315,
+      "category": "tabletop",
+      "setup": "flat_light",
+      "side": 1,
+      "segments": [
+        1,
+        2,
+        3
+      ]
+    },
+    "segments": [
+      "Seashells",
+      "Coconut",
+      "Seashell"
+    ]
+  },
+  "source_image": {
+    "file": "source_image.png",
+    "sha256": "75349711c83ab087e0c34a62686e3ac58e64952dd61941d76a7f7cb5c44d5ee9",
+    "width": 1200,
+    "height": 800
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "sha256": "0149c7867678c4152507bb6bb82bf484d2b49ee8e3ee6ee62f57347b4b51b20c",
+    "width": 1200,
+    "height": 800
+  },
+  "extra": {
+    "title": "主体光线平板",
+    "source_issue": "flat_light",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_v2/dsd_6315/target_image.png",
+    "display_note": "静物与食物 · Seashells Arranged on Coconut · 增加宽而平的正面填充光，压低主体大尺度的明暗层次。",
+    "preview_images": [
+      {
+        "path": "dsd_6315/source_image.png",
+        "label": "I_src · 布光退化"
+      },
+      {
+        "path": "dsd_6315/target_image.png",
+        "label": "I_gt · 摄影实拍"
+      }
+    ]
+  }
+}

@@ -97,6 +97,26 @@ def test_canvas_ribbon_moves_copies_and_saves_shortcuts(tmp_path):
         first = rows.first.locator(".board-cell").first
         original_id = first.get_attribute("data-cell")
         original = page.locator(f'[data-cell="{original_id}"]')
+        column_label = page.locator('[data-column-label="0"]')
+        add_column_label = page.get_by_role("button", name="添加列名")
+        delete_column_label = page.get_by_role("button", name="删除列名")
+        playwright.expect(column_label).to_be_hidden()
+        playwright.expect(add_column_label).to_be_disabled()
+        first.focus()
+        add_column_label.click()
+        playwright.expect(column_label).to_be_focused()
+        column_label.press("Escape")
+        playwright.expect(column_label).to_be_hidden()
+        add_column_label.click()
+        column_label.fill("模型结果")
+        column_label.press("Enter")
+        playwright.expect(column_label).to_be_visible()
+        playwright.expect(page.locator("#saveStatus")).to_have_text("已自动保存到服务器")
+        assert store.read(board["id"])["column_labels"][0] == "模型结果"
+        delete_column_label.click()
+        playwright.expect(column_label).to_be_hidden()
+        playwright.expect(page.locator("#saveStatus")).to_have_text("已自动保存到服务器")
+        assert store.read(board["id"])["column_labels"][0] == ""
         playwright.expect(first.locator(".cell-caption")).to_have_css("text-align", "center")
         playwright.expect(rows.first.locator("[data-row-label]")).to_have_css("text-align", "center")
         playwright.expect(first.locator(".cell-caption")).to_be_hidden()
@@ -163,7 +183,7 @@ def test_canvas_ribbon_moves_copies_and_saves_shortcuts(tmp_path):
         page.get_by_role("button", name="右边添加列").click()
         for row in rows.all():
             playwright.expect(row.locator(".board-cell")).to_have_count(4)
-        page.get_by_role("button", name="删除列").click()
+        page.get_by_role("button", name="删除列", exact=True).click()
         for row in rows.all():
             playwright.expect(row.locator(".board-cell")).to_have_count(3)
         page.get_by_role("button", name="上方添加行").click()
@@ -299,6 +319,27 @@ def test_canvas_mixed_cells_ragged_rows_drag_save_and_conflict(tmp_path):
         playwright.expect(rows.nth(0).locator(".board-cell")).to_have_count(4)
         playwright.expect(rows.nth(1).locator(".board-cell")).to_have_count(4)
         playwright.expect(page.locator("#saveStatus")).to_have_text("已自动保存到服务器")
+        latest = store.create(CanvasLayout(title="另一页面新增的画布"))
+        requests = []
+        page.on("request", lambda request: requests.append((request.method, urlsplit(request.url).path)))
+        page.once("dialog", lambda dialog: dialog.accept())
+        page.locator("#boardTitle").fill("删除前尚未保存")
+        page.get_by_role("button", name="删除画布").click()
+        chooser = page.locator("#boardSelect")
+        playwright.expect(chooser).to_have_value(latest["id"])
+        playwright.expect(chooser.locator(f'option[value="{copy_id}"]')).to_have_count(0)
+        playwright.expect(page.locator("#boardTitle")).to_have_value(latest["title"])
+        assert [request for request in requests if request[1].startswith("/api/canvas/boards")] == [
+            ("DELETE", f"/api/canvas/boards/{copy_id}"),
+        ]
+        for other in store.list_boards():
+            if other["id"] != latest["id"]:
+                store.delete(other["id"], other["revision"])
+        page.once("dialog", lambda dialog: dialog.accept())
+        page.get_by_role("button", name="删除画布").click()
+        playwright.expect(chooser.locator("option")).to_have_count(1)
+        playwright.expect(chooser.locator(f'option[value="{latest["id"]}"]')).to_have_count(0)
+        playwright.expect(page.locator("#boardTitle")).to_have_value("未命名 Canvas")
         page.set_viewport_size({"width": 390, "height": 844})
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         assert not errors, errors
@@ -308,7 +349,7 @@ def test_canvas_mixed_cells_ragged_rows_drag_save_and_conflict(tmp_path):
 def test_canvas_moves_noncontiguous_rows_and_ragged_columns(tmp_path):
     playwright = pytest.importorskip("playwright.sync_api")
     store = CanvasStore(tmp_path / "boards")
-    board = store.create(CanvasLayout.model_validate({"rows": [
+    board = store.create(CanvasLayout.model_validate({"column_labels": ["样本", "原图", "结果 A", "结果 B"], "rows": [
         {"cells": [{"kind": "text", "text": "A"}, {}, {}, {}]},
         {"cells": [{"kind": "text", "text": "B"}, {}]},
         {"cells": [{}, {}, {}, {}]},
@@ -331,6 +372,12 @@ def test_canvas_moves_noncontiguous_rows_and_ragged_columns(tmp_path):
         page.route("**/api/canvas/**", route_api)
         page.goto(os.environ["WORKBENCH_BROWSER_URL"] + "/canvas#" + board["id"], wait_until="networkidle")
         rows = page.locator(".board-row")
+        labels = page.locator("[data-column-label]")
+        playwright.expect(labels.first).to_have_value("样本")
+        labels.first.fill("样本文本")
+        playwright.expect(page.locator("#saveStatus")).to_have_text("已自动保存到服务器")
+        page.reload(wait_until="networkidle")
+        playwright.expect(labels.first).to_have_value("样本文本")
         text = rows.first.locator(".cell-text")
         playwright.expect(text).to_have_css("text-align", "center")
         top, height, parent_top, parent_height = text.evaluate("""field => {
@@ -340,6 +387,12 @@ def test_canvas_moves_noncontiguous_rows_and_ragged_columns(tmp_path):
         assert top + height / 2 == pytest.approx(parent_top + parent_height / 2, abs=1)
         assert text.get_attribute("placeholder") is None
         original = [row["id"] for row in board["rows"]]
+        for axis in ("行", "列"):
+            selector = page.get_by_role("button", name=f"选择第 1 {axis}")
+            selector.click()
+            playwright.expect(selector).to_have_attribute("aria-pressed", "true")
+            selector.click()
+            playwright.expect(selector).to_have_attribute("aria-pressed", "false")
         page.get_by_role("button", name="选择第 1 行").click()
         page.get_by_role("button", name="选择第 3 行").click(modifiers=["Control"])
         page.keyboard.press("ArrowDown")
@@ -349,10 +402,28 @@ def test_canvas_moves_noncontiguous_rows_and_ragged_columns(tmp_path):
         page.get_by_role("button", name="选择第 1 列").click()
         page.get_by_role("button", name="选择第 3 列").click(modifiers=["Control"])
         page.get_by_role("button", name="整列右移").click()
+        assert labels.evaluate_all("inputs => inputs.map(input => input.value)") == ["原图", "样本文本", "结果 B", "结果 A"]
         playwright.expect(rows.first.locator(".board-cell").nth(1).locator("textarea")).to_have_value("B")
         playwright.expect(rows.nth(1).locator(".board-cell").nth(1).locator("textarea")).to_have_value("A")
         playwright.expect(page.get_by_role("button", name="选择第 4 列")).to_have_attribute("aria-pressed", "true")
         page.keyboard.press("Control+z")
         playwright.expect(rows.first.locator(".board-cell").first.locator("textarea")).to_have_value("B")
+        playwright.expect(labels.first).to_have_value("样本文本")
+        page.get_by_role("button", name="选择第 1 列").click()
+        page.keyboard.press("Control+c")
+        page.keyboard.press("Control+v")
+        playwright.expect(labels.nth(1)).to_have_value("样本文本")
+        playwright.expect(page.locator("#saveStatus")).to_have_text("已自动保存到服务器")
+        assert store.read(board["id"])["column_labels"] == ["样本文本", "样本文本", "原图", "结果 A", "结果 B"]
+
+        page.locator("#exportBoardBtn").click()
+        playwright.expect(page.locator("#downloadBoardBtn")).to_be_enabled()
+        preview = page.locator("#boardExportPreview")
+        page.wait_for_function('document.querySelector("#boardExportPreview").height > 1')
+        with_titles = preview.evaluate("canvas => canvas.height")
+        page.locator("#exportColumnLabels").uncheck()
+        playwright.expect(page.locator("#downloadBoardBtn")).to_be_enabled()
+        page.wait_for_function('height => { const canvas = document.querySelector("#boardExportPreview"); return canvas.height > 1 && canvas.height < height; }', arg=with_titles)
+        assert preview.evaluate("canvas => canvas.height") < with_titles
         assert not errors, errors
         browser.close()

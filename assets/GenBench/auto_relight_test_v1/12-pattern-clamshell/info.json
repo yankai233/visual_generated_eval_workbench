@@ -1,0 +1,28 @@
+{
+  "id": "12-pattern-clamshell",
+  "task_type": "TI2I",
+  "input_images": [
+    "source_image.png"
+  ],
+  "model_input": "source_image.png",
+  "prompt": "Relight this portrait using classic clamshell lighting. Preserve the original subject, pose, camera angle, framing, and scene content. Return one edited photograph.",
+  "width": 256,
+  "height": 256,
+  "has_gt": false,
+  "source_issue": "clamshell",
+  "source_issue_zh": "贝壳光",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 256,
+    "height": 256,
+    "sha256": "c67463337930ce4c7daee3202f41579bc70448e97273e440e95e26ea35418080"
+  },
+  "extra": {
+    "title": "贝壳光 · Clamshell lighting",
+    "probe_family": "光位与光型",
+    "probe_name": "Clamshell lighting",
+    "source_case": "portrait_9156-004",
+    "visual_checks_zh": "高位正面主光主导，下方有可见的柔和补光，鼻下和下巴阴影更浅，脸仍有立体感。",
+    "display_note": "光位与光型 · 高位正面主光主导，下方有可见的柔和补光，鼻下和下巴阴影更浅，脸仍有立体感。"
+  }
+}

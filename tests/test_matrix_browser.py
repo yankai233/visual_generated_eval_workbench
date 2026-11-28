@@ -54,7 +54,7 @@ def test_result_comparison_evaluation_dialog() -> None:
         }""")
         page.locator('[data-source-id="benchmark:auto_relight_s"]').click()
         button = page.locator(".compare-header").get_by_role("button", name="评估指标", exact=True)
-        assert button.evaluate("(element) => element.nextElementSibling.matches('[data-auxiliary-trigger]')")
+        assert button.locator("xpath=following-sibling::*").filter(visible=True).first.get_attribute("data-auxiliary-trigger") is not None
         button.click()
         dialog = page.get_by_role("dialog", name="评估指标")
         task = page.locator("#evaluationTaskSelect")

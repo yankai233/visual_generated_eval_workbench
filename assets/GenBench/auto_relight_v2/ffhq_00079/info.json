@@ -1,0 +1,78 @@
+{
+  "id": "ffhq_00079",
+  "benchmark_title": "单图自动重打光_v2",
+  "task": "single_image_auto_relighting",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight this photograph as a photographer would on location. Return one photograph. Study the subject, the existing key light, surface shapes and materials, and the character of the scene. Choose a coherent lighting setup that makes the subject read clearly, reveals its form and texture, and gives the scene a deliberate photographic mood. Make the lighting improvement visibly apparent where it helps the composition.\n\nShape the key light with a suitable direction, softness, strength, and color. Use subtle fill to open unhelpful shadows while retaining depth. Use restrained separation light or reduce distracting background illumination when appropriate. Retain intentional shadows and believable falloff. Keep highlights, shadows, and reflections consistent with the chosen light and with nearby surfaces. Keep natural light colors where they support the mood.\n\nLimit the edit to illumination and its visible effects. Preserve identity, facial expression, pose, proportions, surface colors and textures, background contents, framing, viewpoint, focus and depth of field. Preserve text and logos. Keep visible fixtures and objects in place. Retain authentic detail and use restrained adjustments when the existing light already suits the photograph.",
+  "num_inference_steps": 1,
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "has_gt": true,
+  "gt_type": "photographer_captured_reference",
+  "category": "portrait",
+  "source_issue": "uneven_key",
+  "source_issue_zh": "主光偏向一侧",
+  "target_provenance": {
+    "dataset": "Flickr-Faces-HQ",
+    "dataset_url": "https://github.com/NVlabs/ffhq-dataset",
+    "split": "training",
+    "row_index": 79,
+    "revision": "ffhq-dataset-v2",
+    "image_id": "ffhq_00079",
+    "photo_title": "NEG_2950",
+    "photographer": "Montclair Film",
+    "photo_url": "https://www.flickr.com/photos/montclairfilmfest/40825468130/",
+    "file_url": "https://huggingface.co/datasets/marcosv/ffhq-dataset/resolve/main/Part1/00079.png",
+    "camera": null,
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "asset_cache_key": 100079,
+    "original_asset_sha256": "f740f3533ceb0d22ff85d580700007117d3c272fe306320a48e31e917f9386ff",
+    "expected_md5": "6fc9c834f35552e27508f2c670fa76a0",
+    "processing": "EXIF orientation, RGB decoding, and LANCZOS downsampling to at most 1200 pixels on the long edge."
+  },
+  "source_construction": {
+    "kind": "synthetic_light_only",
+    "lighting_revision": "strong_light_v2",
+    "description_zh": "改变主体上的左右照度分布，一侧偏暗、另一侧略亮。",
+    "selection": {
+      "row": 100079,
+      "category": "portrait",
+      "setup": "uneven_key",
+      "side": 1
+    },
+    "segments": []
+  },
+  "source_image": {
+    "file": "source_image.png",
+    "sha256": "f8612de6faf10d4d3fc146032acdf214a814b88618a0660a6318fe8321e423d5",
+    "width": 1024,
+    "height": 1024
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "sha256": "2a6b0869992db4336e43bffd66b75b815a23fd028469628361d45d8d7090c9d5",
+    "width": 1024,
+    "height": 1024
+  },
+  "extra": {
+    "title": "主光偏向一侧",
+    "source_issue": "uneven_key",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_v2/ffhq_00079/target_image.png",
+    "display_note": "人像 · NEG_2950 · 改变主体上的左右照度分布，一侧偏暗、另一侧略亮。",
+    "preview_images": [
+      {
+        "path": "ffhq_00079/source_image.png",
+        "label": "I_src · 布光退化"
+      },
+      {
+        "path": "ffhq_00079/target_image.png",
+        "label": "I_gt · 摄影实拍"
+      }
+    ]
+  }
+}

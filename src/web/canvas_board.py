@@ -53,8 +53,7 @@ def canvas_board_router(store: CanvasStore, catalog: ResultCatalog) -> APIRouter
 
     @router.delete("/api/canvas/boards/{board_id}")
     def delete(board_id: str, revision: int = Query(ge=1)):
-        operation(lambda: store.delete(board_id, revision))
-        return {"ok": True}
+        return operation(lambda: store.delete(board_id, revision))
 
     @router.get("/api/canvas/catalog")
     def library_catalog():

@@ -1,4 +1,4 @@
-model_path: /home/yankai/work/data/models/basemodel/Gen/Qwen-Image-2.1
+model_path: /home/xianxiaole/Code/yankai/projects/Data/Model/Qwen/Qwen-Image-2.1
 torch_dtype: bfloat16
 local_files_only: true
 cpu_offload: false

@@ -179,6 +179,31 @@ def test_comparison_matrix_filters_versions_and_manual_groups(tmp_path) -> None:
         playwright.expect(page.locator(".comparison-table tbody tr").first.locator("td").nth(1).locator("img")).to_have_attribute(
             "alt", "Method B · 1"
         )
+        cards = page.locator(".method-column")
+        dropdowns = cards.locator('[data-method-field="pipeline"]')
+        assert dropdowns.evaluate_all("nodes => nodes.map(node => node.value)") == ["b", "a"]
+        playwright.expect(cards.locator(".method-position span")).to_have_text(["方法 1", "方法 2"])
+        cards.nth(1).get_by_role("combobox", name="配置", exact=True).select_option("default")
+        cards.nth(1).get_by_role("combobox", name="生成批次").select_option("20261019T110000")
+        playwright.expect(page.locator("#rowCount")).to_have_text("1 个样本")
+        image_choice = page.locator("[data-cell-image]")
+        image_choice.select_option("1")
+        handle = page.get_by_role("button", name="移动方法 2", exact=True).bounding_box()
+        target = cards.first.bounding_box()
+        page.mouse.move(handle["x"] + handle["width"] / 2, handle["y"] + handle["height"] / 2)
+        page.mouse.down()
+        page.mouse.move(target["x"] + target["width"] / 2, target["y"] + 20, steps=8)
+        page.mouse.up()
+        assert dropdowns.evaluate_all("nodes => nodes.map(node => node.value)") == ["a", "b"]
+        playwright.expect(cards.locator(".method-position span")).to_have_text(["方法 1", "方法 2"])
+        playwright.expect(cards.first.get_by_role("combobox", name="配置", exact=True)).to_have_value("default")
+        playwright.expect(cards.first.get_by_role("combobox", name="生成批次")).to_have_value("20261019T110000")
+        playwright.expect(image_choice).to_have_value("1")
+        playwright.expect(page.locator(".comparison-table .column-title")).to_have_text(["样本", "Method A · default", "Method B"])
+        cards.first.get_by_role("combobox", name="配置", exact=True).select_option("")
+        playwright.expect(page.locator(".comparison-table .column-title")).to_have_text(["样本", "Method A", "Method B"])
+        page.get_by_role("button", name="移动列 Method B", exact=True).press("ArrowLeft")
+        assert dropdowns.evaluate_all("nodes => nodes.map(node => node.value)") == ["b", "a"]
         page.reload(wait_until="networkidle")
         playwright.expect(page.locator(".comparison-table .column-title")).to_have_text(
             ["样本", "Method B", "Method A"]
@@ -215,30 +240,97 @@ def test_comparison_matrix_filters_versions_and_manual_groups(tmp_path) -> None:
         page.set_viewport_size({"width": 390, "height": 844})
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
         assert preview.bounding_box()["width"] <= 220
-        assert page.locator("#matrixViewport").evaluate("element => element.scrollWidth > element.clientWidth")
+        matrix = page.locator("#matrixViewport")
+        assert matrix.evaluate("element => element.scrollWidth > element.clientWidth")
+        playwright.expect(page.locator("#matrixScrollControls")).to_have_count(0)
+        matrix.hover(position={"x": 50, "y": 60})
+        page.mouse.wheel(2000, 0)
+        page.wait_for_function("""() => {
+            const matrix = document.querySelector("#matrixViewport");
+            return matrix.scrollLeft >= matrix.scrollWidth - matrix.clientWidth - 1;
+        }""")
+        rightmost_header = page.locator(".comparison-table thead th").last.bounding_box()
+        viewport = matrix.bounding_box()
+        assert rightmost_header["x"] + rightmost_header["width"] <= viewport["x"] + viewport["width"] + 1
+        page.keyboard.down("Shift")
+        page.mouse.wheel(0, -2000)
+        page.keyboard.up("Shift")
+        page.wait_for_function('document.querySelector("#matrixViewport").scrollLeft === 0')
         page.set_viewport_size({"width": 1550, "height": 1000})
         choose_source(page, "benchmark:test")
         playwright.expect(page.locator(".column-title")).to_have_text(["样本", "Method B", "Method A"])
+        page.locator("#sampleLayoutSelect").select_option("split")
+        page.get_by_role("button", name="编辑列名 Method A", exact=True).click()
+        page.get_by_role("textbox", name="列名").fill("自定义方法 A")
+        page.get_by_role("textbox", name="列名").press("Enter")
+        headers = page.locator(".column-title").all_text_contents()
+        assert headers[0] == "样本文本" and "输入 / 参考图" in headers
+        assert headers.index("Method B") < headers.index("自定义方法 A")
+        page.evaluate("""() => {
+            window.drawnExportText = [];
+            const context = (globalThis.OffscreenCanvasRenderingContext2D || CanvasRenderingContext2D).prototype;
+            const original = context.fillText;
+            context.fillText = function (text, ...args) {
+                window.drawnExportText.push(text);
+                return original.call(this, text, ...args);
+            };
+        }""")
         page.locator("#exportBoardBtn").click()
+        playwright.expect(page.locator("#exportColumnLabels")).to_be_checked()
         page.locator("#exportQuality").select_option("0.85")
         playwright.expect(page.locator("#boardExportSize")).to_contain_text("MB")
         playwright.expect(page.locator("#downloadBoardBtn")).to_have_text("下载 JPEG")
         playwright.expect(page.locator("#downloadBoardBtn")).to_be_enabled()
+        assert set(headers + ["first case", "second case"]).issubset(page.evaluate("window.drawnExportText"))
         with page.expect_download() as event: page.locator("#downloadBoardBtn").click()
         assert event.value.suggested_filename.endswith(".jpg")
+        page.locator("#exportQuality").select_option("html")
+        table_preview = page.locator("#boardExportTablePreview")
+        playwright.expect(table_preview.locator("th .column-title")).to_have_text(headers)
+        playwright.expect(page.locator("#exportAspectRatio")).to_be_hidden()
+        html_button = page.get_by_role("button", name="下载 HTML")
+        playwright.expect(html_button).to_be_enabled()
+        with page.expect_download() as event:
+            html_button.click()
+        path = tmp_path / "comparison.html"
+        event.value.save_as(path)
+        offline = browser.new_context(offline=True).new_page()
+        offline.goto(path.as_uri())
+        playwright.expect(offline.locator(".comparison-table th .column-title")).to_have_text(headers)
+        playwright.expect(offline.locator(".comparison-table .sample-column strong")).to_have_text(["1", "2"])
+        playwright.expect(offline.locator(".sample-column .row-tags").first).to_contain_text("T2I")
+        playwright.expect(offline.locator(".sample-prompt").first).to_have_text("first case")
+        picture = offline.locator(".cell-image-button img").first
+        assert picture.evaluate("image => image.src.startsWith('data:image/') && image.naturalWidth > 0")
+        offline.locator(".cell-details summary").first.click()
+        playwright.expect(offline.locator(".cell-details").first).to_contain_text("生成耗时 2.50 秒")
+        offline.context.close()
         page.locator("#closeBoardExportBtn").click()
         page.locator("[data-cell-image]").select_option("1")
         page.get_by_role("button", name="选择行 1", exact=True).click()
         page.get_by_role("button", name="选择行 2", exact=True).click(modifiers=["Control"])
         page.get_by_role("button", name="复制所选到 Canvas").click()
         playwright.expect(page.locator("#compareCopyStatus")).to_contain_text("已复制 2 行")
-        page.get_by_role("button", name="选择列 Method A", exact=True).click()
+        copied_rows = page.evaluate("JSON.parse(localStorage.getItem('canvas-board-table-clipboard:v1'))")
+        assert copied_rows["column_labels"] == headers
+        assert copied_rows["rows"][0]["cells"][0]["text"] == "1\nfirst case"
+        method_a = page.get_by_role("button", name="选择列 自定义方法 A", exact=True)
+        method_b = page.get_by_role("button", name="选择列 Method B", exact=True)
+        method_b.click()
+        method_a.click()
+        playwright.expect(method_b).to_have_attribute("aria-pressed", "true")
+        method_b.click()
+        playwright.expect(method_b).to_have_attribute("aria-pressed", "false")
+        playwright.expect(method_a).to_have_attribute("aria-pressed", "true")
         page.keyboard.press("Control+c")
         playwright.expect(page.locator("#compareCopyStatus")).to_contain_text("已复制 1 列")
         fragment = page.evaluate("JSON.parse(localStorage.getItem('canvas-board-table-clipboard:v1'))")
         assert fragment["axis"] == "column" and len(fragment["rows"]) == 2
+        assert fragment["column_labels"] == ["自定义方法 A"]
         assert all(len(row["cells"]) == 1 and row["cells"][0]["provenance"]["pipeline"] == "a" for row in fragment["rows"])
         assert fragment["rows"][0]["cells"][0]["url"].endswith("generated_1.png")
+        method_a.click()
+        playwright.expect(page.locator("#copySelectionCanvasBtn")).to_be_disabled()
         board_store = CanvasStore(tmp_path / "boards")
         imported = []
 
@@ -254,8 +346,10 @@ def test_comparison_matrix_filters_versions_and_manual_groups(tmp_path) -> None:
         assert len(imported) == 1 and page.url.endswith("#" + imported[0]["id"])
         rows = imported[0]["rows"]
         assert len(rows) == 2 and rows[0]["label"] == ""
-        assert [cell["provenance"]["pipeline"] for cell in rows[0]["cells"]] == ["b", "a"]
-        assert rows[0]["cells"][1]["url"].endswith("generated_1.png")
-        assert rows[0]["cells"][1]["caption"] == ""
+        assert imported[0]["column_labels"] == headers
+        assert rows[0]["cells"][0]["text"] == "1\nfirst case"
+        a_cell = rows[0]["cells"][headers.index("自定义方法 A")]
+        assert a_cell["provenance"]["pipeline"] == "a" and a_cell["url"].endswith("generated_1.png")
+        assert a_cell["caption"] == ""
         assert not errors
         browser.close()

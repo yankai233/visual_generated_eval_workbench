@@ -1,5 +1,5 @@
 import { mountBenchmarkSamplesPage } from "./benchmark-samples-page.js?v=7";
-import { buildBenchmarkFolders } from "./benchmark-folders.js?v=2";
+import { buildBenchmarkFolders } from "./benchmark-folders.js?v=4";
 
 const backgroundBenchmarks = new Set(["ic_light_official_fbc", "ic_light_real_backgrounds", "ic_light_real_portraits_fbc"]);
 

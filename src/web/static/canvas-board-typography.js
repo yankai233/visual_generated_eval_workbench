@@ -6,6 +6,7 @@ export const BOARD_FONTS = {
 };
 export const TEXT_DEFAULTS = {
   row_label: { align: "center", font_size: 12, font_family: "sans" },
+  column_label: { align: "center", font_size: 12, font_family: "sans" },
   caption: { align: "center", font_size: 12, font_family: "sans" },
   text: { align: "center", font_size: 16, font_family: "sans" },
 };
@@ -21,6 +22,7 @@ export function boardTextCSS(board, item, kind) {
 }
 export async function loadBoardFonts(board) {
   const families = new Set();
+  if (board.column_labels?.some(label => label.trim())) families.add(boardTextStyle(board, null, "column_label").font_family);
   for (const row of board.rows) {
     families.add(boardTextStyle(board, row, "row_label").font_family);
     for (const cell of row.cells) {

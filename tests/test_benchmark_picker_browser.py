@@ -37,6 +37,9 @@ def test_version_folders_expand_and_keep_state_through_selection() -> None:
         family = workspace.locator(".benchmark-folder > summary").filter(has_text="lighting_edit")
         version = workspace.locator('[data-benchmark-name="lighting_edit_v2"]')
 
+        playwright.expect(task).to_have_css("display", "grid")
+        playwright.expect(task).to_have_css("list-style-type", "none")
+        playwright.expect(task.locator(".benchmark-folder-icon")).to_have_css("width", "14px")
         playwright.expect(family).to_be_hidden()
         task.focus()
         task.press("Enter")

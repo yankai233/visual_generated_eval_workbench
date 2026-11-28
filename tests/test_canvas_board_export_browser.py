@@ -51,7 +51,7 @@ def test_export_blank_slot_text_autosaves_and_downloads_without_captions(tmp_pat
         expect(page.locator("#saveStatus")).to_have_text("已自动保存到服务器")
         expect(page.locator("#downloadBoardBtn")).to_be_enabled()
         expect(page.locator("#exportIncludeText")).not_to_be_checked()
-        assert page.locator("#boardExportPreview").evaluate("e=>[e.naturalWidth,e.naturalHeight]") == [838, 1042]
+        assert page.locator("#boardExportPreview").evaluate("e=>[e.width,e.height]") == [838, 1042]
         saved = store.read(board["id"])
         assert [len(row["cells"]) for row in saved["rows"]] == [2, 2]
         assert saved["rows"][0]["cells"][1]["id"] == cell_id
@@ -70,9 +70,19 @@ def test_export_blank_slot_text_autosaves_and_downloads_without_captions(tmp_pat
             assert 180 < (bounds[0] + bounds[2]) / 2 < 230
             assert 220 < (bounds[1] + bounds[3]) / 2 < 290
         expect(page.locator("#boardExportSize")).to_contain_text("MB")
+        page.evaluate("""() => {
+            window.exportDraws = 0;
+            const context = (globalThis.OffscreenCanvasRenderingContext2D || CanvasRenderingContext2D).prototype;
+            const drawImage = context.drawImage;
+            context.drawImage = function (...args) {
+                window.exportDraws++;
+                return drawImage.apply(this, args);
+            };
+        }""")
         page.locator("#exportQuality").select_option("0.68")
         expect(page.locator("#downloadBoardBtn")).to_have_text("下载 JPEG")
         expect(page.locator("#downloadBoardBtn")).to_be_enabled()
+        assert page.evaluate("window.exportDraws") == 0
         with page.expect_download() as event: page.locator("#downloadBoardBtn").click()
         assert event.value.suggested_filename.endswith(".jpg")
         jpeg = tmp_path / "model-label.jpg"; event.value.save_as(jpeg)
@@ -97,6 +107,39 @@ def test_export_blank_slot_text_autosaves_and_downloads_without_captions(tmp_pat
         page.locator("#exportBoardBtn").click()
         expect(page.locator(f'.export-text-slot[data-cell-id="{cell_id}"] textarea')).to_have_value("Qwen-Image-2.1\n人物打光")
         expect(page.locator("#downloadBoardBtn")).to_be_enabled()
+        page.locator("#closeBoardExportBtn").click()
+        markdown = "## 光照示例\n\n**补光** *柔和*\n\n- 第一项\n- 第二项"
+        source = page.locator(".cell-text")
+        source.fill(markdown)
+        source.press("Escape")
+        preview = page.locator(".cell-markdown")
+        expect(preview.get_by_role("heading", name="光照示例")).to_be_visible()
+        expect(preview.locator("strong")).to_have_text("补光")
+        expect(preview.locator("li")).to_have_count(2)
+        expect(page.locator("#saveStatus")).to_have_attribute("data-save-state", "saved")
+        page.reload(wait_until="networkidle")
+        expect(preview.locator("em")).to_have_text("柔和")
+        preview.click()
+        expect(source).to_be_focused()
+        expect(source).to_have_value(markdown)
+        source.press("Escape")
+        page.evaluate("""() => {
+            const ctx = (globalThis.OffscreenCanvasRenderingContext2D || CanvasRenderingContext2D).prototype;
+            const drawImage = ctx.drawImage;
+            window.drawnMarkdown = false;
+            ctx.drawImage = function (image, ...args) {
+                if (image.src?.startsWith("data:image/svg+xml") && decodeURIComponent(image.src).includes("<strong>补光</strong>")) {
+                    window.drawnMarkdown = true;
+                }
+                return drawImage.call(this, image, ...args);
+            };
+        }""")
+        page.locator("#exportBoardBtn").click()
+        expect(page.locator("#downloadBoardBtn")).to_be_enabled()
+        assert page.evaluate("window.drawnMarkdown")
+        with page.expect_download() as event: page.locator("#downloadBoardBtn").click()
+        with Image.open(event.value.path()).convert("RGB") as image:
+            assert image.crop((630, 15, image.width - 6, 480)).getextrema()[0][0] < 180
         assert not errors, errors
         browser.close()
 
@@ -202,8 +245,159 @@ def test_export_compact_source_images_svg_bulb_and_clear_row_label(tmp_path):
         expect(page.locator("#boardExportStatus")).to_have_text("2048 × 1536 像素 · 单图 512 × 512 · PNG")
         page.locator("#exportIncludeText").check()
         expect(page.locator("#downloadBoardBtn")).to_be_enabled()
+        page.locator("#exportIncludeText").uncheck()
+        page.locator("#exportImageHeight").select_option("1024")
+        expect(page.locator("#boardExportStatus")).to_have_text("4096 × 3072 像素 · 单图 1024 × 1024 · PNG")
+        assert page.locator("#boardExportPreview").evaluate("canvas => canvas.width * canvas.height") < 2_000_000
+        with page.expect_download() as event:
+            page.locator("#downloadBoardBtn").click()
+        with Image.open(event.value.path()) as image:
+            assert image.size == (4096, 3072)
         page.locator("#closeBoardExportBtn").click()
         page.reload(wait_until="networkidle")
         expect(page.locator("[data-row-label]").first).to_be_hidden()
         assert not errors, errors
+        browser.close()
+
+
+def test_live_preview_updates_while_export_is_still_loading_images(tmp_path):
+    from playwright.sync_api import sync_playwright, expect
+
+    assets = {}
+    for color in ("red", "blue"):
+        buffer = io.BytesIO()
+        Image.new("RGB", (410, 512), color).save(buffer, format="PNG")
+        assets[f"/files/output/{color}.png"] = buffer.getvalue()
+    store = CanvasStore(tmp_path / "boards")
+    board = store.create(CanvasLayout.model_validate({
+        "rows": [{"cells": [{"kind": "image", "url": f"/files/output/{color}.png"}]}
+                 for color in ["red"] * 6 + ["blue"]],
+    }))
+    app = FastAPI()
+    app.include_router(canvas_board_router(store, ResultCatalog(tmp_path / "gen", tmp_path / "benchmarks")))
+    with TestClient(app) as client, sync_playwright() as runtime:
+        browser = runtime.chromium.launch(headless=True, args=["--no-sandbox"])
+        page = browser.new_page()
+
+        def route_api(route):
+            url = urlsplit(route.request.url)
+            response = client.get(url.path + ("?" + url.query if url.query else ""))
+            route.fulfill(status=response.status_code, body=response.content, content_type="application/json")
+
+        page.route("**/api/canvas/**", route_api)
+        page.route("**/files/output/*.png", lambda route: route.fulfill(
+            body=assets[urlsplit(route.request.url).path], content_type="image/png"))
+        page.goto(os.environ["WORKBENCH_BROWSER_URL"] + "/canvas#" + board["id"], wait_until="networkidle")
+        page.evaluate("""() => {
+            const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+            window.heldImages = [];
+            Object.defineProperty(HTMLImageElement.prototype, "src", {
+                ...src,
+                set(url) {
+                    if (url.endsWith("/blue.png")) window.heldImages.push(() => src.set.call(this, url));
+                    else src.set.call(this, url);
+                },
+            });
+        }""")
+        page.locator("#exportBoardBtn").click()
+        status = page.locator("#boardExportStatus")
+        preview = page.locator("#boardExportPreview")
+        expect(preview).to_be_visible()
+        expect(status).to_have_text("正在预览 · 6 / 7 行")
+        expect(page.locator("#downloadBoardBtn")).to_be_disabled()
+        expect(page.locator("#boardExportSize")).to_have_text("")
+        assert preview.evaluate("c => [...c.getContext('2d').getImageData(c.width >> 1, 30, 1, 1).data]") == [255, 0, 0, 255]
+        page.locator("#exportAspectRatio").select_option("1")
+        page.wait_for_function("window.heldImages.length === 2")
+        assert preview.evaluate("c => c.style.width") == "780px"
+        expect(status).to_have_text("正在预览 · 6 / 7 行")
+        page.evaluate("window.heldImages.forEach(load => load())")
+        expect(status).to_have_text("780 × 5424 像素 · 单图 768 × 768 · PNG")
+        expect(page.locator("#boardExportSize")).to_contain_text("MB")
+        with page.expect_download() as event:
+            page.locator("#downloadBoardBtn").click()
+        with Image.open(event.value.path()).convert("RGB") as image:
+            assert image.size == (780, 5424)
+            assert image.getpixel((390, 5400)) == (0, 0, 255)
+        browser.close()
+
+
+def test_html_export_opens_offline_with_images_and_selectable_markdown(tmp_path):
+    from playwright.sync_api import sync_playwright, expect
+
+    image = io.BytesIO()
+    Image.new("RGB", (100, 80), "red").save(image, format="PNG")
+    store = CanvasStore(tmp_path / "boards")
+    long_text = "保留主体和背景的明暗层次。" * 12 + "纯文本结尾。"
+    markdown = "### 观察\n\n**看脸部暗侧**\n\n" + "记录受光和阴影的变化。" * 12 + "\n\n<em>保留为原文</em>"
+    board = store.create(CanvasLayout.model_validate({
+        "title": "离线画布", "column_labels": ["模型结果", "看图时看哪里"],
+        "rows": [{"label": "01 环境光", "cells": [
+            {"kind": "image", "url": "/files/output/html-image.png", "caption": "柔和光照"},
+            {"kind": "text", "text": markdown},
+        ]}, {"cells": [
+            {"kind": "text", "text": long_text},
+            {"kind": "text", "text": "短点评直接显示"},
+        ]}],
+    }))
+    app = FastAPI()
+    app.include_router(canvas_board_router(store, ResultCatalog(tmp_path / "gen", tmp_path / "benchmarks")))
+    with TestClient(app) as client, sync_playwright() as runtime:
+        browser = runtime.chromium.launch(headless=True, args=["--no-sandbox"])
+        page = browser.new_page()
+
+        def route_api(route):
+            url = urlsplit(route.request.url)
+            response = client.get(url.path + ("?" + url.query if url.query else ""))
+            route.fulfill(status=response.status_code, body=response.content, content_type="application/json")
+
+        page.route("**/api/canvas/**", route_api)
+        page.route("**/files/output/html-image.png", lambda route: route.fulfill(
+            body=image.getvalue(), content_type="image/png"))
+        page.goto(os.environ["WORKBENCH_BROWSER_URL"] + "/canvas#" + board["id"], wait_until="networkidle")
+        page.locator("#exportBoardBtn").click()
+        page.locator("#exportQuality").select_option("html")
+        page.locator("#exportFit").select_option("cover")
+        page.locator("#exportIncludeText").check()
+        button = page.locator("#downloadBoardBtn")
+        expect(button).to_have_text("下载 HTML")
+        expect(page.locator("#boardExportPreview")).to_be_visible()
+        expect(page.locator("#boardExportStatus")).to_contain_text("图片已内嵌")
+        with page.expect_download() as event:
+            button.click()
+        assert event.value.suggested_filename == "离线画布.html"
+        path = tmp_path / "board.html"
+        event.value.save_as(path)
+        mb = path.stat().st_size / 1_000_000
+        expect(page.locator("#boardExportSize")).to_have_text("< 0.01 MB" if mb < 0.01 else f"{mb:.2f} MB")
+
+        offline = browser.new_context(offline=True).new_page()
+        remote_requests = []
+        offline.on("request", lambda request: remote_requests.append(request.url) if request.url.startswith("http") else None)
+        offline.goto(path.as_uri())
+        expect(offline.get_by_role("heading", name="离线画布")).to_be_visible()
+        expect(offline.get_by_role("heading", name="01 环境光")).to_be_visible()
+        expect(offline.locator(".column-headings > div")).to_have_text(["模型结果", "看图时看哪里"])
+        picture = offline.get_by_role("img", name="柔和光照")
+        expect(picture).to_have_css("object-fit", "cover")
+        assert picture.evaluate("image => image.complete && image.naturalWidth === 100")
+        folded = offline.locator(".text-details")
+        expect(folded).to_have_count(2)
+        expect(offline.locator(".text-details[open]")).to_have_count(0)
+        expect(folded.first.locator(".text-excerpt")).to_contain_text("看脸部暗侧")
+        expect(folded.first.locator(".text-excerpt")).not_to_contain_text("**")
+        expect(folded.first.locator(".canvas-markdown")).to_be_hidden()
+        folded.first.get_by_text("展开全文", exact=True).click()
+        expect(folded.first.locator(".canvas-markdown strong")).to_be_visible()
+        expect(folded.first.locator(".canvas-markdown strong")).to_have_text("看脸部暗侧")
+        expect(folded.first.locator(".canvas-markdown")).to_contain_text("<em>保留为原文</em>")
+        expect(folded.first.locator(".canvas-markdown em")).to_have_count(0)
+        folded.first.get_by_text("收起全文", exact=True).click()
+        expect(folded.first.locator(".canvas-markdown")).to_be_hidden()
+        expect(folded.last.locator(".plain-text")).to_be_hidden()
+        folded.last.locator("summary").press("Enter")
+        expect(folded.last.locator(".plain-text")).to_have_text(long_text)
+        expect(folded.last.locator(".plain-text")).to_be_visible()
+        expect(offline.get_by_text("短点评直接显示", exact=True)).to_be_visible()
+        assert not remote_requests
         browser.close()

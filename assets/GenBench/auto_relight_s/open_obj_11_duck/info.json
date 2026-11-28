@@ -1,0 +1,85 @@
+{
+  "id": "open_obj_11_duck",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "real_paired_capture",
+  "target_role": "one_captured_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "studio_object",
+  "dataset": "OpenIllumination",
+  "dataset_split": "lighting_patterns",
+  "dataset_url": "https://huggingface.co/datasets/OpenIllumination/OpenIllumination",
+  "paper_url": "https://papers.neurips.cc/paper_files/paper/2023/hash/74a67268c5cc5910f64938cac4526a90-Abstract-Datasets_and_Benchmarks.html",
+  "capture_group": "obj_11_duck",
+  "camera": "CB5",
+  "attribution": "Isabella Liu, Linghao Chen, Ziyang Fu, Liwen Wu, Haian Jin, Zhong Li, Chin Ming Ryan Wong, Yi Xu, Ravi Ramamoorthi, Zexiang Xu, Hao Su",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_issue": "backlighting",
+  "source_issue_zh": "逆光使主体正面变暗",
+  "source_issue_note_zh": "鸭形物体逆光时背部边缘亮，主体正面纹理很暗。",
+  "lighting_change": "Change the active light group in the light stage while retaining object and camera pose.",
+  "source_capture": {
+    "url": "https://huggingface.co/datasets/OpenIllumination/OpenIllumination/resolve/006beced878d3fb7187ded8e20ee63d9c5020fcb/lighting_patterns/obj_11_duck/Lights/003/raw_undistorted/CB5.JPG",
+    "light_pattern": "003",
+    "sha256": "dd87a92f06cd9aacda4b5699cc72cc7a7dd29d38d8e5c4f78275d626a0140af7",
+    "crop_xyxy": [
+      0,
+      717,
+      2304,
+      2769
+    ]
+  },
+  "target_capture": {
+    "url": "https://huggingface.co/datasets/OpenIllumination/OpenIllumination/resolve/006beced878d3fb7187ded8e20ee63d9c5020fcb/lighting_patterns/obj_11_duck/Lights/011/raw_undistorted/CB5.JPG",
+    "light_pattern": "011",
+    "sha256": "abdd7f794275c6c003493da3691d79e1fc878ce60621677848983ba1a194fd76",
+    "crop_xyxy": [
+      0,
+      717,
+      2304,
+      2769
+    ]
+  },
+  "mask_capture": {
+    "url": "https://huggingface.co/datasets/OpenIllumination/OpenIllumination/resolve/006beced878d3fb7187ded8e20ee63d9c5020fcb/lighting_patterns/obj_11_duck/Lights/011/obj_masked_thumbnail/CB5.png",
+    "sha256": "8d6c1afb31247a52e35ec1d6fa649756fbc90a4b5009adafe1daaba2a8b2e6df"
+  },
+  "preprocessing": "Applied the same official alpha mask and crop to both undistorted captures. Composited on black and limited the longest edge to 1024 px.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 1024,
+    "height": 912,
+    "sha256": "8d5047194ac65584e4d48dda6178c23c797a67f9567deb73d93592588bb38148"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 1024,
+    "height": 912,
+    "sha256": "ab77deb780f9a0bb2ddf0a7f173e5479abfb292cf6bbbfb2ed829d2043dce82a"
+  },
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "extra": {
+    "title": "逆光使主体正面变暗",
+    "source_issue": "backlighting",
+    "display_note": "鸭形物体逆光时背部边缘亮，主体正面纹理很暗。 · OpenIllumination",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/open_obj_11_duck/target_image.png",
+    "preview_images": [
+      {
+        "path": "open_obj_11_duck/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "open_obj_11_duck/target_image.png",
+        "label": "实拍参考"
+      }
+    ]
+  }
+}

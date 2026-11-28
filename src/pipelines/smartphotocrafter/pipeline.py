@@ -22,7 +22,7 @@ class SmartPhotoCrafter(ExternalOutpaintingPipeline):
     required_files = ("vae_path",)
     required_directories = ("checkpoint",)
     bridge_script = Path(
-        "/home/yankai/work/projects/relighting/src/SmartPhotoCrafter/scripts/workbench_worker.py"
+        "/home/xianxiaole/Code/yankai/projects/pythonlearn/Image-Generate-Filed/relighting/src/SmartPhotoCrafter/scripts/workbench_worker.py"
     )
     bridge_stderr = None
 

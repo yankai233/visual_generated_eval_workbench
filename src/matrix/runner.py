@@ -152,7 +152,7 @@ def main() -> None:
         parser.error("该任务未配置这个评测 Benchmark")
     try:
         if args.command == "import":
-            result = import_run(args.source, MATRIX_OUTPUT_ROOT, args.benchmark, task.metrics)
+            result = import_run(args.source, MATRIX_OUTPUT_ROOT, args.benchmark, (*task.metrics, *task.recorded_metrics))
         else:
             metrics = tuple(dict.fromkeys(args.metrics or task.metrics))
             if not set(metrics).issubset(task.metrics):

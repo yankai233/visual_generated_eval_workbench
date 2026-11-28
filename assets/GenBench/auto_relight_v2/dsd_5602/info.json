@@ -1,0 +1,84 @@
+{
+  "id": "dsd_5602",
+  "benchmark_title": "单图自动重打光_v2",
+  "task": "single_image_auto_relighting",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight this photograph as a photographer would on location. Return one photograph. Study the subject, the existing key light, surface shapes and materials, and the character of the scene. Choose a coherent lighting setup that makes the subject read clearly, reveals its form and texture, and gives the scene a deliberate photographic mood. Make the lighting improvement visibly apparent where it helps the composition.\n\nShape the key light with a suitable direction, softness, strength, and color. Use subtle fill to open unhelpful shadows while retaining depth. Use restrained separation light or reduce distracting background illumination when appropriate. Retain intentional shadows and believable falloff. Keep highlights, shadows, and reflections consistent with the chosen light and with nearby surfaces. Keep natural light colors where they support the mood.\n\nLimit the edit to illumination and its visible effects. Preserve identity, facial expression, pose, proportions, surface colors and textures, background contents, framing, viewpoint, focus and depth of field. Preserve text and logos. Keep visible fixtures and objects in place. Retain authentic detail and use restrained adjustments when the existing light already suits the photograph.",
+  "num_inference_steps": 1,
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "has_gt": true,
+  "gt_type": "photographer_captured_reference",
+  "category": "portrait",
+  "source_issue": "missing_fill",
+  "source_issue_zh": "主体缺少填充光",
+  "target_provenance": {
+    "dataset": "Dataseeds/DataSeeds.AI-Sample-Dataset-DSD",
+    "dataset_url": "https://huggingface.co/datasets/Dataseeds/DataSeeds.AI-Sample-Dataset-DSD",
+    "split": "train",
+    "row_index": 5602,
+    "revision": "ec9d657bedb70db5f70c9d49a634ad119153b993",
+    "image_id": "6d9ff0ca-b2c0-47b9-9576-0df75cf3af88",
+    "photo_title": "A Fisher Moving His Boat.",
+    "photographer": null,
+    "photo_url": null,
+    "file_url": null,
+    "camera": "DSC-H50",
+    "license": "Apache-2.0",
+    "license_url": null,
+    "asset_cache_key": 5602,
+    "original_asset_sha256": "411d99a43cecaf0b6a44849239726f1141bb1dceee9ced85e8e151e77e3c30f9",
+    "expected_md5": null,
+    "processing": "EXIF orientation, RGB decoding, and LANCZOS downsampling to at most 1200 pixels on the long edge."
+  },
+  "source_construction": {
+    "kind": "synthetic_light_only",
+    "lighting_revision": "strong_light_v2",
+    "description_zh": "在主体区域减弱宽而柔的填充光，使主体暗面和背景分离不足。",
+    "selection": {
+      "row": 5602,
+      "category": "portrait",
+      "setup": "missing_fill",
+      "side": -1,
+      "region": [
+        0.49,
+        0.47,
+        0.32,
+        0.29
+      ]
+    },
+    "segments": []
+  },
+  "source_image": {
+    "file": "source_image.png",
+    "sha256": "57265a1f574463d30c8534875310c743c7e73b4fc427866153c8f36fd59b3838",
+    "width": 1200,
+    "height": 800
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "sha256": "edef725d8a2b6c57b1e1d10de143b84253b2e502a7aa9d3c857bdedcfc154b79",
+    "width": 1200,
+    "height": 800
+  },
+  "extra": {
+    "title": "主体缺少填充光",
+    "source_issue": "missing_fill",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_v2/dsd_5602/target_image.png",
+    "display_note": "人像 · A Fisher Moving His Boat. · 在主体区域减弱宽而柔的填充光，使主体暗面和背景分离不足。",
+    "preview_images": [
+      {
+        "path": "dsd_5602/source_image.png",
+        "label": "I_src · 布光退化"
+      },
+      {
+        "path": "dsd_5602/target_image.png",
+        "label": "I_gt · 摄影实拍"
+      }
+    ]
+  }
+}

@@ -11,6 +11,45 @@ from src.matrix.tasks import EvaluationTask, TASKS
 from src.web.comparison import comparison_router
 
 
+def test_recorded_wait_is_published_only_for_a_complete_matching_run(tmp_path: Path, monkeypatch) -> None:
+    task = "benchmark:timed"
+    monkeypatch.setitem(TASKS, task, EvaluationTask("计时", {"timed": "计时"}, ("psnr",), ("api_wait_seconds",)))
+    output = tmp_path / "output"
+    source = tmp_path / "external-scores"
+    manifest = source / "manifest.json"
+    atomic_json(manifest, {
+        "benchmark": "timed", "run": "batch",
+        "samples": [{"pipeline": method, "sample_id": "sample"} for method in ("first", "review")],
+    })
+    digest = sha256(manifest.read_bytes()).hexdigest()
+    atomic_json(source / "psnr.json", {
+        "metadata": {"metric": "psnr", "manifest_sha256": digest},
+        "model_statistics": {method: {"count": 1, "mean": 25.0} for method in ("first", "review")},
+    })
+    stored = import_run(source, output / "matrix", "timed", ("psnr",))
+    wait = {
+        "metadata": {"metric": "api_wait_seconds", "manifest_sha256": digest},
+        "model_statistics": {"first": {"count": 1, "mean": 12.5}},
+    }
+    atomic_json(stored / "api_wait_seconds.json", wait)
+    app = FastAPI()
+    app.include_router(comparison_router(ResultCatalog(output / "gen", tmp_path / "benchmarks")))
+    client = TestClient(app)
+    route = "/api/comparison/evaluation/results"
+    params = {"task": task, "benchmark": "timed"}
+    assert [item["id"] for item in client.get(route, params=params).json()["metrics"]] == ["psnr"]
+
+    (stored / "api_wait_seconds.json").unlink()
+    wait["model_statistics"]["review"] = {"count": 1, "mean": 19.25}
+    atomic_json(source / "api_wait_seconds.json", wait)
+    import_run(source, output / "matrix", "timed", ("psnr", "api_wait_seconds"))
+    result = client.get(route, params=params).json()
+    assert [item["id"] for item in result["metrics"]] == ["psnr", "api_wait_seconds"]
+    assert {row["pipeline"]: row["scores"]["api_wait_seconds"] for row in result["rows"]} == {
+        "first": 12.5, "review": 19.25,
+    }
+
+
 def test_evaluation_routes_isolate_tasks_benchmarks_and_enabled_metrics(tmp_path: Path, monkeypatch) -> None:
     task = "benchmark:example-v1"
     other = "benchmark:other"

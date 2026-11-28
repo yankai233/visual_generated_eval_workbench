@@ -1,0 +1,15 @@
+{
+  "parent": "auto_relight_s",
+  "samples": [
+    "deepflash_validation_r1c3",
+    "flare_003967",
+    "lcdp_cmp1",
+    "lcdp_cmp4",
+    "open_obj_13_ceramic_cup",
+    "portrait_9156-004",
+    "reed_578",
+    "wb_canon",
+    "wild_bike",
+    "wild_building324"
+  ]
+}

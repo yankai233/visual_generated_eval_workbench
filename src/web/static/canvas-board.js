@@ -1,10 +1,11 @@
-import { BOARD_FONTS, TEXT_DEFAULTS, boardTextStyle, boardTextCSS } from "./canvas-board-typography.js?v=3";
-import { mountBoardExport } from "./canvas-board-export.js?v=11";
+import { BOARD_FONTS, TEXT_DEFAULTS, boardTextStyle, boardTextCSS } from "./canvas-board-typography.js?v=4";
+import { mountBoardExport } from "./canvas-board-export.js?v=21";
+import { hasBoardMarkdown, renderBoardMarkdown } from "./canvas-board-markdown.js?v=2";
 import { bulbSourceUrl, bulbImageUrl, bulbStyle, applyBoardBulbStyles, clearBulbImageCache } from "./canvas-board-bulbs.js?v=3";
 import { mountBoardShortcuts } from "./canvas-board-shortcuts.js?v=1";
 import { mountRowLabelGestures, rowLabelMarkup } from "./canvas-board-label.js?v=2";
-import { canvasTableFits, copyCanvasTable, readCanvasTable, clearCanvasTable } from "./canvas-board-transfer.js?v=1";
-import { shiftSelection, toggleSelection } from "./canvas-board-groups.js?v=1";
+import { canvasTableFits, copyCanvasTable, readCanvasTable, clearCanvasTable } from "./canvas-board-transfer.js?v=2";
+import { shiftSelection, toggleSelection } from "./canvas-board-groups.js?v=2";
 
 const $ = selector => document.querySelector(selector);
 const escapeHtml = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
@@ -16,8 +17,10 @@ const state = { board: null, boards: [], selected: null, textTarget: null, dirty
   openRowLabel: null, openCaption: null, undo: [],
   catalog: { methods: [], benchmarks: [] }, assets: [], assetPage: 1, assetPages: 1, assetRequest: 0 };
 let saveTimer, searchTimer, saving = null, dragData = null, renderVersion = 0, editedField = null;
+let deletingBoard = false;
 const draftKey = id => `canvas-board-draft:${id}`;
-const layout = () => ({ title: state.board.title, cell_width: state.board.cell_width, rows: structuredClone(state.board.rows), text_styles: structuredClone(state.board.text_styles || TEXT_DEFAULTS) });
+const layout = () => ({ title: state.board.title, cell_width: state.board.cell_width, rows: structuredClone(state.board.rows),
+  text_styles: structuredClone(state.board.text_styles || TEXT_DEFAULTS), column_labels: state.board.column_labels.slice() });
 const displayImageUrl = bulbSourceUrl;
 
 function imageDetails(cell) {
@@ -31,8 +34,13 @@ function imageDetails(cell) {
 }
 
 async function api(path, body, method = "POST") {
-  const response = await fetch(path, body === undefined ? {} : {
+  const options = body === undefined ? {} : {
     method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  };
+  if (path.startsWith("/api/canvas/boards")) options.signal = AbortSignal.timeout(8000);
+  const response = await fetch(path, options).catch(error => {
+    if (error.name === "TimeoutError") throw new Error("画布请求超时，请重试");
+    throw error;
   });
   const data = await response.json();
   if (!response.ok) {
@@ -44,25 +52,35 @@ async function api(path, body, method = "POST") {
 
 function showError(error) { $("#boardError").textContent = error.message || String(error); $("#boardError").classList.remove("hidden"); }
 function clearError() { $("#boardError").classList.add("hidden"); }
+function showSaveStatus(saved, message) {
+  const status = $("#saveStatus");
+  status.dataset.saveState = saved ? "saved" : "pending";
+  status.title = message;
+  status.firstElementChild.textContent = message;
+}
 function stash() {
   try { localStorage.setItem(draftKey(state.board.id), JSON.stringify(state.board)); return true; }
-  catch { $("#saveStatus").textContent = "浏览器草稿存储不可用，请保存到服务器"; return false; }
+  catch { showSaveStatus(false, "浏览器草稿存储不可用，请保存到服务器"); return false; }
 }
 function checkpoint() { state.undo.push(layout()); if (state.undo.length > 40) state.undo.shift(); $("#undoBoardBtn").disabled = false; }
 function changed() {
-  state.sequence++; state.dirty = true; stash();
-  $("#saveStatus").textContent = "等待自动保存…";
+  state.sequence++; state.dirty = true;
+  if (stash()) showSaveStatus(false, "等待自动保存…");
   clearTimeout(saveTimer);
   saveTimer = setTimeout(saveBoard, 800);
 }
 function edit(action, render = true) {
-  if (!state.board) return false;
-  checkpoint(); action(); changed();
+  if (!state.board || deletingBoard) return false;
+  checkpoint();
+  action();
+  state.board.column_labels = state.board.column_labels.slice(0, columnCount());
+  changed();
   if (render) renderBoard();
   return true;
 }
 
 async function saveBoard() {
+  if (deletingBoard) return !state.dirty;
   clearTimeout(saveTimer);
   if (saving) { await saving; return state.dirty ? saveBoard() : true; }
   if (!state.dirty) return true;
@@ -70,7 +88,7 @@ async function saveBoard() {
   const recovering = state.conflict;
   const payload = { ...layout(), revision: state.board.revision };
   if (recovering) payload.title = `${title.slice(0, 110)} · 自动恢复`;
-  $("#saveStatus").textContent = "自动保存中…";
+  showSaveStatus(false, "自动保存中…");
   let ok = false;
   saving = (async () => {
     try {
@@ -92,16 +110,17 @@ async function saveBoard() {
       if (state.dirty) stash(); else localStorage.removeItem(draftKey(saved.id));
       if (!recovering) state.boards = state.boards.map(board => board.id === boardId ? saved : board);
       renderBoardList(); clearError();
-      $("#saveStatus").textContent = state.dirty ? "等待自动保存…" : recovering ? "已自动保存为恢复副本" : "已自动保存到服务器";
+      showSaveStatus(!state.dirty, state.dirty ? "等待自动保存…" : recovering ? "已自动保存为恢复副本" : "已自动保存到服务器");
       ok = true;
     } catch (error) {
       state.conflict = recovering || error.status === 409;
       stash();
-      $("#saveStatus").textContent = "自动保存失败 · 草稿已保留，正在重试…";
+      showSaveStatus(false, "自动保存失败 · 草稿已保留，正在重试…");
       showError(error);
     }
   })();
   await saving; saving = null;
+  if (deletingBoard) return ok;
   if (ok && state.dirty) return saveBoard();
   if (!ok && state.conflict && !recovering) return saveBoard();
   if (!ok && state.dirty) saveTimer = setTimeout(saveBoard, 2000);
@@ -110,15 +129,23 @@ async function saveBoard() {
 
 function renderBoardList() {
   $("#boardSelect").innerHTML = state.boards.map(board => `<option value="${board.id}">${escapeHtml(board.title)}</option>`).join("");
-  $("#boardSelect").value = state.board?.id || "";
+  $("#boardSelect").value = state.board?.id || state.boards[0]?.id || "";
 }
-async function openBoard(id) {
+function syncBoardControls() {
+  $(".board-toolbar").inert = deletingBoard;
+  $(".board-layout").inert = deletingBoard || !state.board;
+  for (const id of ["boardTitle", "saveBoardBtn", "copyBoardBtn", "exportBoardBtn", "deleteBoardBtn"]) {
+    $("#" + id).disabled = !state.board;
+  }
+}
+async function openBoard(id, receivedBoard = null) {
   clearTimeout(saveTimer);
   clearBulbImageCache();
-  const board = await api(`/api/canvas/boards/${id}`);
+  const board = receivedBoard ? structuredClone(receivedBoard) : await api(`/api/canvas/boards/${id}`);
   let draft;
   try { draft = JSON.parse(localStorage.getItem(draftKey(id)) || "null"); } catch { /* A damaged local draft must not hide the saved board. */ }
   state.board = draft?.id === id ? draft : board;
+  state.board.column_labels ??= [];
   state.conflict = Boolean(draft && draft.revision !== board.revision);
   state.dirty = Boolean(draft); state.undo = []; state.selected = null; state.activeRow = null; state.group = null;
   state.choosing = null; state.textTarget = null; state.bulbIds.clear(); state.sequence++;
@@ -127,9 +154,9 @@ async function openBoard(id) {
   localStorage.setItem("canvas-board-current", id);
   $("#boardTitle").value = state.board.title;
   $("#cellSize").value = state.board.cell_width;
-  $("#saveStatus").textContent = draft ? "已恢复本地草稿 · 正在自动保存…" : "自动保存已开启 · 已保存到服务器";
-  clearError(); renderBoardList(); renderBoard();
-  if (draft) await saveBoard();
+  showSaveStatus(!draft, draft ? "已恢复本地草稿 · 正在自动保存…" : "自动保存已开启 · 已保存到服务器");
+  clearError(); renderBoardList(); renderBoard(); syncBoardControls();
+  if (draft && !deletingBoard) await saveBoard();
 }
 async function createBoard(copy = false) {
   if (!copy && !(await saveBoard())) return;
@@ -140,7 +167,7 @@ async function createBoard(copy = false) {
   clearTimeout(saveTimer);
   const board = await api("/api/canvas/boards", payload);
   if (copy && state.sequence === sequence) localStorage.removeItem(draftKey(oldId));
-  state.boards.unshift(board); await openBoard(board.id);
+  state.boards.unshift(board); await openBoard(board.id, board);
 }
 
 function findCell(id) {
@@ -164,6 +191,9 @@ function activeRow() {
 function columnCount() {
   return state.board?.rows.reduce((count, row) => Math.max(count, row.cells.length), 0) || 0;
 }
+function columnLabels(count = columnCount()) {
+  return Array.from({ length: count }, (_, index) => state.board.column_labels[index] || "");
+}
 function setGroup(selection) {
   state.group = selection;
   state.selected = null;
@@ -181,6 +211,16 @@ const groupDirections = { up: ["row", -1], down: ["row", 1], left: ["column", -1
 
 function groupShift(axis, direction) {
   return shiftSelection(axis === "row" ? state.board.rows.length : columnCount(), groupIndices(axis), direction);
+}
+function selectedColumns() {
+  const cell = findCell(state.selected);
+  return cell ? [cell.index] : groupIndices("column");
+}
+function syncColumnLabelActions() {
+  const columns = selectedColumns();
+  const hasLabel = columns.some(index => state.board.column_labels[index]?.trim());
+  $("#addColumnLabelBtn").disabled = columns.length !== 1 || hasLabel;
+  $("#removeColumnLabelBtn").disabled = !hasLabel;
 }
 function syncSelection() {
   document.querySelectorAll(".board-cell").forEach(cell => {
@@ -205,9 +245,16 @@ function syncSelection() {
   document.querySelector('[data-command="row-remove"]').disabled = !activeRow();
   $("#addRowLabelBtn").disabled = !activeRow();
   $("#addCellCaptionBtn").disabled = !hasCell;
+  syncColumnLabelActions();
 }
 function focusCell(editor = "") {
-  if (state.selected) $(`[data-cell="${state.selected}"]${editor}`)?.focus({ preventScroll: true });
+  if (!state.selected) return;
+  const field = $(`[data-cell="${state.selected}"]${editor}`);
+  if (field?.hasAttribute("data-cell-text")) {
+    field.hidden = false;
+    field.nextElementSibling.hidden = true;
+  }
+  field?.focus({ preventScroll: true });
 }
 function focusSelection() {
   if (state.group) {
@@ -259,6 +306,7 @@ function applyTextStyle(patch) {
     else {
       state.board.text_styles = { ...structuredClone(TEXT_DEFAULTS), ...state.board.text_styles };
       state.board.text_styles[scope] = { ...boardTextStyle(state.board, null, scope), ...patch };
+      if (scope === "column_label") return;
       for (const row of state.board.rows) {
         if (scope === "row_label" && row.row_label_style) row.row_label_style = { ...row.row_label_style, ...patch };
         else if (scope !== "row_label") for (const cell of row.cells) {
@@ -332,12 +380,16 @@ function applyBoardCommand(command) {
     if (affected.some(item => item.cells.length >= 40)) { showError(new Error("一行最多容纳 40 个格子")); return false; }
     if (!canInsert(affected.length)) return false;
     return edit(() => {
+      const labels = columnLabels();
+      labels.splice(offset, 0, "");
+      state.board.column_labels = labels;
       for (const item of affected) item.cells.splice(offset, 0, emptyCell());
       selectCell(row.cells[offset].id);
     });
   }
   if (command === "column-remove" || command === "cell-remove") {
     return edit(() => {
+      if (command === "column-remove") state.board.column_labels.splice(index, 1);
       for (const item of command === "column-remove" ? rows : [row]) item.cells.splice(index, 1);
       selectCell(row.cells[Math.min(index, row.cells.length - 1)]?.id || null);
     });
@@ -374,7 +426,8 @@ function copyCell() {
     const rows = state.board.rows;
     const selection = axis === "row" ? indices.map(index => rows[index])
       : rows.map(row => ({ cells: indices.map(index => row.cells[index] || emptyCell()) }));
-    try { copyCanvasTable(axis, selection); }
+    const labels = axis === "row" ? columnLabels() : indices.map(index => state.board.column_labels[index] || "");
+    try { copyCanvasTable(axis, selection, labels); }
     catch (error) { showError(error); return false; }
     state.clipboard = null;
     return true;
@@ -394,19 +447,21 @@ function pasteCell() {
   return edit(() => Object.assign(found.cell, structuredClone(state.clipboard), { id: found.cell.id }));
 }
 
-function pasteCanvasTable({ axis, rows: source }) {
+function pasteCanvasTable({ axis, rows: source, column_labels: sourceLabels = [] }) {
   const rows = state.board.rows;
   const copy = cell => {
     const fresh = emptyCell();
     return { ...fresh, ...cell, id: fresh.id };
   };
-  let next, selection;
+  let next, selection, labels;
   if (axis === "row") {
     const inserted = source.map(row => ({ ...newRow(0), ...row, id: uid(), cells: row.cells.map(copy) }));
     const selected = groupIndices("row"), anchor = activeRow();
     const position = selected.length ? Math.max(...selected) + 1 : anchor ? rows.indexOf(anchor) + 1 : rows.length;
     next = [...rows.slice(0, position), ...inserted, ...rows.slice(position)];
     selection = { axis, values: new Set(inserted.map(row => row.id)) };
+    const width = Math.max(columnCount(), ...source.map(row => row.cells.length));
+    labels = columnLabels(width).map((label, index) => label || sourceLabels[index] || "");
   } else {
     const anchor = findCell(state.selected)?.index ?? (groupIndices("column").length ? Math.max(...groupIndices("column")) : null);
     const position = anchor === null ? columnCount() : anchor + 1;
@@ -426,9 +481,11 @@ function pasteCanvasTable({ axis, rows: source }) {
       return { ...row, cells };
     });
     selection = { axis, values: new Set(Array.from({ length: width }, (_, col) => position + col)) };
+    labels = columnLabels();
+    labels.splice(position, 0, ...Array.from({ length: width }, (_, col) => sourceLabels[col] || ""));
   }
   if (!canvasTableFits(next)) { showError(new Error("粘贴后会超过当前 Canvas 的容量")); return false; }
-  return edit(() => { state.board.rows = next; setGroup(selection); });
+  return edit(() => { state.board.rows = next; state.board.column_labels = labels; setGroup(selection); });
 }
 
 function moveGroup(axis, direction) {
@@ -442,7 +499,12 @@ function moveGroup(axis, direction) {
     return { ...row, cells: cells.map(cell => cell || emptyCell()) };
   });
   if (!canvasTableFits(next)) { showError(new Error("移动后会超过当前 Canvas 的容量")); return false; }
-  return edit(() => { state.board.rows = next; setGroup({ axis, values: new Set(shift.moved) }); });
+  const labels = shift.order.map(index => state.board.column_labels[index] || "");
+  return edit(() => {
+    state.board.rows = next;
+    state.board.column_labels = labels;
+    setGroup({ axis, values: new Set(shift.moved) });
+  });
 }
 
 function moveSelected(rowDelta, columnDelta) {
@@ -504,6 +566,19 @@ function rowImageRatio(row) {
   return Math.max(0.6, Math.min(2.5, ratio));
 }
 
+async function showCellMarkdown(field) {
+  const text = field.value;
+  if (!hasBoardMarkdown(text)) return;
+  try {
+    const fragment = await renderBoardMarkdown(text);
+    if (!field.isConnected || field.value !== text || document.activeElement === field) return;
+    const preview = field.nextElementSibling;
+    preview.replaceChildren(fragment.cloneNode(true));
+    preview.hidden = false;
+    field.hidden = true;
+  } catch { /* Keep the editable Markdown source available if preview fails. */ }
+}
+
 function renderBoard() {
   const version = ++renderVersion;
   const cells = state.board.rows.flatMap(row => row.cells);
@@ -511,18 +586,22 @@ function renderBoard() {
   syncTaskTools(cells);
   $("#boardRows").style.setProperty("--cell-width", `${state.board.cell_width}px`);
   $("#undoBoardBtn").disabled = !state.undo.length;
-  const ruler = `<div class="board-column-ruler">${Array.from({ length: columnCount() }, (_, index) =>
-    `<button class="board-axis-button" type="button" data-board-axis="column" data-axis-value="${index}" aria-label="选择第 ${index + 1} 列" title="选中整列，Ctrl 多选">${index + 1}</button>`).join("")}</div>`;
+  const ruler = `<div class="board-column-ruler">${columnLabels().map((label, index) =>
+    `<div class="board-column-heading">
+      <button class="board-axis-button" type="button" data-board-axis="column" data-axis-value="${index}" aria-label="选择第 ${index + 1} 列" title="选中整列，Ctrl 多选">${index + 1}</button>
+      <input data-column-label="${index}" style="${escapeHtml(boardTextCSS(state.board, null, "column_label"))}" aria-label="第 ${index + 1} 列列名" placeholder="列名" maxlength="120" value="${escapeHtml(label)}" ${label.trim() ? "" : "hidden"} />
+    </div>`).join("")}</div>`;
   const rows = state.board.rows.map((row, index) => `<section class="board-row" data-row="${row.id}" style="--row-image-ratio:${rowImageRatio(row)}">
     <button class="board-axis-button board-row-axis" type="button" data-board-axis="row" data-axis-value="${row.id}" aria-label="选择第 ${index + 1} 行" title="选中整行，Ctrl 多选">${index + 1}</button>
     ${rowLabelMarkup(row, index, { css: escapeHtml(boardTextCSS(state.board, row, "row_label")), text: escapeHtml(row.label) }, Boolean(row.label.trim() || state.openRowLabel === row.id))}
     <div class="row-cells">${row.cells.map((cell, column) => `<article class="board-cell ${state.selected === cell.id ? "selected" : ""}" data-cell="${cell.id}" data-cell-column="${column}" tabindex="0" aria-label="${escapeHtml(cell.caption || "空格子")}">
       <div class="cell-toolbar"><button type="button" class="cell-drag" draggable="true" title="拖动格子" aria-label="拖动格子">⠿</button></div>
-      <div class="cell-visual">${cell.kind === "image" ? `<img src="${escapeHtml(displayImageUrl(cell.url))}" ${cell.url.endsWith(".svg") ? 'data-bulb-source="true"' : ''} data-action="preview" alt="${escapeHtml(cell.caption || "画布图片")}" draggable="false" loading="lazy" />` : cell.kind === "text" ? `<textarea class="cell-text" style="${escapeHtml(boardTextCSS(state.board, cell, "text"))}" data-cell-text="${cell.id}" aria-label="文字内容" rows="1" maxlength="10000">${escapeHtml(cell.text)}</textarea>` : `<button type="button" class="cell-empty" data-action="choose" aria-label="添加格子内容" ${state.choosing === cell.id ? "hidden" : ""}>＋</button>
+      <div class="cell-visual">${cell.kind === "image" ? `<img src="${escapeHtml(displayImageUrl(cell.url))}" ${cell.url.endsWith(".svg") ? 'data-bulb-source="true"' : ''} data-action="preview" alt="${escapeHtml(cell.caption || "画布图片")}" draggable="false" loading="lazy" />` : cell.kind === "text" ? `<textarea class="cell-text" style="${escapeHtml(boardTextCSS(state.board, cell, "text"))}" data-cell-text="${cell.id}" aria-label="文字内容" rows="1" maxlength="10000">${escapeHtml(cell.text)}</textarea><div class="cell-markdown canvas-markdown" style="${escapeHtml(boardTextCSS(state.board, cell, "text"))}" data-action="edit-markdown" tabindex="0" title="点击编辑 Markdown" hidden></div>` : `<button type="button" class="cell-empty" data-action="choose" aria-label="添加格子内容" ${state.choosing === cell.id ? "hidden" : ""}>＋</button>
       <div class="cell-choice" ${state.choosing === cell.id ? "" : "hidden"}><button type="button" data-action="choose-image">选图</button><button type="button" data-action="choose-text">写文字</button></div>`}</div>
       <input class="cell-caption" style="${escapeHtml(boardTextCSS(state.board, cell, "caption"))}" data-cell-caption="${cell.id}" aria-label="格子标题" maxlength="500" value="${escapeHtml(cell.caption)}" ${cell.caption.trim() || state.openCaption === cell.id ? "" : "hidden"} />
     </article>`).join("")}<button type="button" class="row-add-cell" data-action="cell-add" title="给这一行增加格子" aria-label="给第 ${index + 1} 行增加格子">＋</button></div></section>`).join("");
   $("#boardRows").innerHTML = ruler + (rows || '<p class="board-hint">画布是空的，从「表格编辑」添加行。</p>');
+  for (const field of $("#boardRows").querySelectorAll("[data-cell-text]")) showCellMarkdown(field);
   applyBoardBulbStyles($("#boardRows"), cells, showError).then(ids => {
     if (version !== renderVersion) return;
     state.bulbIds = new Set(ids.filter(Boolean));
@@ -581,7 +660,7 @@ async function uploadFiles(files, target = state.selected, rowId = null) {
     const response = await fetch("/api/uploads", { method: "POST", body: form });
     const data = await response.json();
     if (!response.ok) throw new Error(data.detail || "上传失败");
-    if (state.board.id !== boardId) throw new Error("上传期间已切换画布，请在当前画布重新选择图片");
+    if (state.board?.id !== boardId) throw new Error("上传期间已切换画布，请在当前画布重新选择图片");
     placeAsset({ url: data.url, caption: file.name, provenance: { role: "upload", filename: file.name } }, index === 0 ? target : null, destinationRow);
   }
 }
@@ -596,12 +675,46 @@ $("#newBoardBtn").onclick = handle(() => createBoard());
 $("#copyBoardBtn").onclick = handle(() => createBoard(true));
 $("#saveBoardBtn").onclick = handle(saveBoard);
 $("#deleteBoardBtn").onclick = handle(async () => {
-  if (!confirm(`删除画布“${state.board.title}”？原始图片和生成结果会保留。`)) return;
-  if (!(await saveBoard())) return;
-  await api(`/api/canvas/boards/${state.board.id}?revision=${state.board.revision}`, {}, "DELETE");
-  localStorage.removeItem(draftKey(state.board.id));
-  state.boards = state.boards.filter(board => board.id !== state.board.id);
-  if (state.boards.length) await openBoard(state.boards[0].id); else await createBoard();
+  if (!state.board || deletingBoard) return;
+  const id = state.board.id;
+  if (!confirm(`删除画布“${state.board.title}”？这张画布的修改也会删除，原始图片和生成结果会保留。`)) return;
+  deletingBoard = true;
+  clearTimeout(saveTimer);
+  syncBoardControls();
+  showSaveStatus(false, "正在删除画布…");
+  try {
+    if (saving) await saving;
+    if (state.board.id !== id) throw new Error("原画布已在其他页面更新，请重新选择后删除。");
+    let updated;
+    try {
+      updated = await api(`/api/canvas/boards/${id}?revision=${state.board.revision}`, {}, "DELETE");
+    } catch (error) {
+      if (error.status !== 404) throw error;
+    }
+    state.board = null;
+    state.dirty = false;
+    $("#boardTitle").value = "";
+    $("#boardRows").replaceChildren();
+    state.boards = updated?.boards ?? state.boards.filter(board => board.id !== id);
+    showSaveStatus(false, "正在切换画布…");
+    renderBoardList();
+    try { localStorage.removeItem(draftKey(id)); } catch {}
+    if (!updated?.boards) {
+      try {
+        state.boards = (await api("/api/canvas/boards")).boards;
+        renderBoardList();
+      } catch { /* The locally updated list is still usable. */ }
+    }
+    if (state.boards.length) await openBoard(state.boards[0].id, updated?.next_board);
+    else await createBoard();
+  } finally {
+    deletingBoard = false;
+    syncBoardControls();
+    if (state.board) {
+      showSaveStatus(!state.dirty, state.dirty ? "等待自动保存…" : "已保存到服务器");
+      if (state.dirty) saveTimer = setTimeout(saveBoard, 800);
+    }
+  }
 });
 $("#boardTitle").oninput = () => { state.board.title = $("#boardTitle").value.trim() || "未命名 Canvas"; changed(); };
 $("#cellSize").oninput = () => { state.board.cell_width = Number($("#cellSize").value); $("#boardRows").style.setProperty("--cell-width", `${state.board.cell_width}px`); changed(); };
@@ -644,6 +757,20 @@ $(".board-ribbon").addEventListener("click", event => {
   const move = event.target.closest("[data-group-move]");
   if (move && moveGroup(...groupDirections[move.dataset.groupMove])) focusSelection();
 });
+$("#addColumnLabelBtn").onclick = () => {
+  const field = $(`[data-column-label="${selectedColumns()[0]}"]`);
+  if (!field) return;
+  field.hidden = false;
+  field.focus();
+};
+$("#removeColumnLabelBtn").onclick = () => {
+  const columns = selectedColumns();
+  if (edit(() => {
+    const labels = columnLabels();
+    for (const index of columns) labels[index] = "";
+    state.board.column_labels = labels;
+  })) focusSelection();
+};
 $("#addTextBtn").onclick = writeText;
 $("#addRowLabelBtn").onclick = () => {
   const row = activeRow();
@@ -678,7 +805,7 @@ const shortcutActions = {
   "row-remove": () => applyBoardCommand("row-remove"),
 };
 mountBoardShortcuts(Object.fromEntries(Object.entries(shortcutActions).map(([name, action]) => [name, () => {
-  if (!action()) return false;
+  if (!state.board || deletingBoard || !action()) return false;
   if (name !== "copy") focusSelection();
   return true;
 }])));
@@ -698,7 +825,9 @@ $("#boardRows").addEventListener("load", event => {
 $("#boardRows").addEventListener("focusin", event => {
   editedField = null;
   const cell = event.target.closest("[data-cell]"); if (cell) selectCell(cell.dataset.cell);
-  if (event.target.dataset.rowLabel) {
+  if (event.target.hasAttribute("data-column-label")) {
+    setGroup({ axis: "column", values: new Set([Number(event.target.dataset.columnLabel)]) });
+  } else if (event.target.dataset.rowLabel) {
     state.activeRow = event.target.dataset.rowLabel;
     selectCell(null);
     selectText("row_label", event.target.dataset.rowLabel);
@@ -707,15 +836,30 @@ $("#boardRows").addEventListener("focusin", event => {
   else if (event.target.dataset.cellText) selectText("text", event.target.dataset.cellText);
 });
 $("#boardRows").addEventListener("keydown", event => {
+  if (event.target.dataset.action === "edit-markdown" && (event.key === "Enter" || event.key === " ")) {
+    event.preventDefault();
+    focusCell(" textarea");
+    return;
+  }
+  if (event.key === "Enter" && !event.isComposing && event.target.hasAttribute("data-column-label")) {
+    event.preventDefault();
+    focusSelection();
+    return;
+  }
   if (event.key !== "Escape" || !event.target.matches("input,textarea")) return;
   event.preventDefault();
   if (state.selected) focusCell(); else event.target.blur();
 });
 $("#boardRows").addEventListener("input", event => {
   const target = event.target;
-  if (!target.matches("[data-row-label],[data-cell-caption],[data-cell-text]")) return;
+  if (!target.matches("[data-column-label],[data-row-label],[data-cell-caption],[data-cell-text]")) return;
   if (editedField !== target) { checkpoint(); editedField = target; }
-  if (target.dataset.rowLabel) state.board.rows.find(row => row.id === target.dataset.rowLabel).label = target.value;
+  if (target.hasAttribute("data-column-label")) {
+    state.board.column_labels = columnLabels();
+    state.board.column_labels[Number(target.dataset.columnLabel)] = target.value.trim();
+    syncColumnLabelActions();
+  }
+  else if (target.dataset.rowLabel) state.board.rows.find(row => row.id === target.dataset.rowLabel).label = target.value;
   else if (target.dataset.cellCaption) findCell(target.dataset.cellCaption).cell.caption = target.value;
   else if (target.dataset.cellText) findCell(target.dataset.cellText).cell.text = target.value;
   else return;
@@ -723,13 +867,17 @@ $("#boardRows").addEventListener("input", event => {
 });
 $("#boardRows").addEventListener("focusout", event => {
   const field = event.target;
-  if (field.dataset.rowLabel) {
+  if (field.hasAttribute("data-column-label")) {
+    field.value = field.value.trim();
+    field.hidden = !field.value;
+  }
+  else if (field.dataset.rowLabel) {
     state.openRowLabel = null;
     if (!field.value.trim()) field.closest(".row-heading").hidden = true;
   } else if (field.dataset.cellCaption) {
     state.openCaption = null;
     if (!field.value.trim()) field.hidden = true;
-  }
+  } else if (field.dataset.cellText) showCellMarkdown(field);
 });
 $("#boardRows").addEventListener("click", event => {
   const selector = event.target.closest("[data-board-axis]");
@@ -754,6 +902,10 @@ $("#boardRows").addEventListener("click", event => {
   }
   if (action === "choose-image") { closeCellChoices(); $("#assetQuery").focus(); return; }
   if (action === "choose-text") { closeCellChoices(); writeText(); return; }
+  if (action === "edit-markdown") {
+    if (!event.target.closest("a")) focusCell(" textarea");
+    return;
+  }
   if (action === "preview") {
     $("#boardLargeImage").src = displayImageUrl(found.cell.url);
     bulbImageUrl(found.cell.url, bulbStyle(found.cell)).then(url => { if ($("#boardImageDialog").open) $("#boardLargeImage").src = url; }).catch(showError);
@@ -815,10 +967,11 @@ mountBoardExport(layout, (id, text) => {
   });
 });
 
+syncBoardControls();
 try {
   state.boards = (await api("/api/canvas/boards")).boards;
   const wanted = location.hash.slice(1) || localStorage.getItem("canvas-board-current");
   if (state.boards.length) await openBoard(state.boards.some(board => board.id === wanted) ? wanted : state.boards[0].id);
   else await createBoard();
   await loadCatalog();
-} catch (error) { showError(error); $("#saveStatus").textContent = "加载失败"; }
+} catch (error) { showError(error); showSaveStatus(false, "加载失败"); }

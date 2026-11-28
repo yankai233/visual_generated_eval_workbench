@@ -91,6 +91,49 @@ def test_comparison_alignment_variants_filters_missing_and_pagination(tmp_path: 
     assert filtered["rows"][0]["cells"][0][0]["generation_duration_seconds"] == 2.5
 
 
+def test_editing_mode_filters_same_model_and_preserves_unclassified_results(tmp_path: Path) -> None:
+    root = tmp_path / "gen"
+    source = "benchmark:test"
+    sample = SampleModel(id="paired", prompt="edit")
+    add_result(root, "flash", "01", sample, source, config="commercial_v4")
+    add_result(root, "flash", "02", sample, source, config="commercial_v5_agent_once")
+    add_result(root, "flash", "03", sample, source, config="commercial_v6_agent_review")
+    planned = add_result(root, "flash", "04", sample, source, config="commercial_v7")
+    request_path = planned / "request.json"
+    request = json.loads(request_path.read_bytes())
+    request["comparison"]["editing_mode"] = "vlm_planned"
+    atomic_json(request_path, request)
+    add_result(root, "flash", "05", SampleModel(id="direct-only", prompt="edit"), source, config="commercial_v7_e2e")
+    add_result(root, "flash", "05", SampleModel(id="other", prompt="edit"), source)
+
+    app = FastAPI()
+    app.include_router(comparison_router(ResultCatalog(root, tmp_path / "benchmarks")))
+    client = TestClient(app)
+    catalog = client.get("/api/comparison/catalog").json()
+    runs = catalog["sources"][0]["methods"][0]["runs"]
+    assert {(r["id"], r["config_name"]): r["editing_mode"] for r in runs} == {
+        ("01", "commercial_v4"): "direct_prompt",
+        ("02", "commercial_v5_agent_once"): "vlm_planned",
+        ("03", "commercial_v6_agent_review"): "vlm_planned",
+        ("04", "commercial_v7"): "vlm_planned",
+        ("05", "commercial_v7_e2e"): "direct_prompt",
+        ("05", "default"): None,
+    }
+
+    route = "/api/comparison/view"
+    columns = [{"pipeline": "flash", "editing_mode": mode} for mode in ("direct_prompt", "vlm_planned")]
+    view = client.post(route, json={"source": source, "columns": columns, "only_common": True}).json()
+    assert view["total"] == 1
+    assert [[r["run_id"] for r in cell] for cell in view["rows"][0]["cells"]] == [["01"], ["04", "03", "02"]]
+    columns = [{"pipeline": "flash"}]
+    unfiltered = client.post(route, json={"source": source, "columns": columns}).json()
+    assert unfiltered["total"] == 3
+    other = next(row for row in unfiltered["rows"] if row["label"] == "other")
+    assert other["cells"][0][0]["editing_mode"] is None
+    columns[0]["editing_mode"] = "unsupported"
+    assert client.post(route, json={"source": source, "columns": columns}).status_code == 422
+
+
 def test_timing_summary_uses_latest_timed_result_per_sample(tmp_path: Path) -> None:
     root = tmp_path / "gen"
     first = SampleModel(id="1", prompt="first")
@@ -109,6 +152,26 @@ def test_timing_summary_uses_latest_timed_result_per_sample(tmp_path: Path) -> N
     }]
 
 
+def test_benchmark_default_columns_accept_a_wide_fixed_comparison(tmp_path: Path) -> None:
+    root = tmp_path / "gen"
+    benchmarks = tmp_path / "benchmarks"
+    source = "benchmark:wide"
+    columns = [{"pipeline": f"method_{i:02}", "config_name": "default"} for i in range(13)]
+    for column in columns:
+        add_result(root, column["pipeline"], "001", SampleModel(id="shared", prompt="edit"), source)
+    atomic_json(benchmarks / "wide/.comparison/default-columns.json", {
+        "columns": [*columns, {"pipeline": "missing", "config_name": "default"}],
+    })
+    app = FastAPI()
+    app.include_router(comparison_router(ResultCatalog(root, benchmarks)))
+    client = TestClient(app)
+    catalog = client.get("/api/comparison/catalog").json()
+    assert catalog["sources"][0]["default_columns"] == columns
+    result = client.post("/api/comparison/view", json={"source": source, "columns": columns, "only_common": True})
+    assert result.status_code == 200
+    assert [cell[0]["pipeline"] for cell in result.json()["rows"][0]["cells"]] == [column["pipeline"] for column in columns]
+
+
 def test_benchmark_ids_align_but_different_input_versions_are_flagged(tmp_path: Path) -> None:
     root = tmp_path / "gen"
     add_result(root, "a", "001", SampleModel(id="7", prompt="English"), "benchmark:test")
@@ -116,6 +179,39 @@ def test_benchmark_ids_align_but_different_input_versions_are_flagged(tmp_path: 
     view = ResultCatalog(root, tmp_path / "benchmarks").view({"source": "benchmark:test", "columns": [{"pipeline": "a"}, {"pipeline": "b"}]})
     assert view["total"] == 1
     assert view["rows"][0]["different_inputs"]
+
+
+def test_explicit_subset_shares_same_photo_results_and_model_configs(tmp_path: Path) -> None:
+    root = tmp_path / "output" / "gen"
+    benchmarks = tmp_path / "benchmarks"
+    parent, subset = benchmarks / "parent", benchmarks / "subset"
+    for dataset, name, color in ((parent, "shared", "red"), (parent, "outside", "green"),
+                                 (parent, "changed", "red"), (subset, "shared", "red"),
+                                 (subset, "changed", "blue")):
+        case = dataset / name
+        case.mkdir(parents=True)
+        Image.new("RGB", (8, 8), color).save(case / "source_image.png")
+        Image.new("RGB", (8, 8), color).save(case / "target_image.png")
+        atomic_json(case / "info.json", {"target_image": {"file": "target_image.png"}})
+        sample = SampleModel(id=name, task_type="TI2I", prompt=dataset.name, input_images=[str(case / "source_image.png")])
+        add_result(root, "flash", "first" if dataset == parent else "second", sample,
+                   f"benchmark:{dataset.name}", config="v2" if dataset == parent else "v5")
+    atomic_json(subset / ".comparison" / "subset.json", {"parent": "parent", "samples": ["shared", "changed"]})
+    catalog = ResultCatalog(root, benchmarks)
+    sources = {entry["id"]: entry for entry in catalog.catalog()["sources"]}
+    assert sources["benchmark:parent"]["sample_count"] == 3
+    assert sources["benchmark:subset"]["sample_count"] == 2
+    assert all(entry["methods"][0]["configs"] == ["v2", "v5"] for entry in sources.values())
+    assert len(catalog.records("benchmark:subset")) == 2
+    for dataset in ("parent", "subset"):
+        view = catalog.view({"source": f"benchmark:{dataset}", "only_common": True,
+                             "columns": [{"pipeline": "flash", "config_name": config} for config in ("v2", "v5")]})
+        assert view["total"] == 1
+        row = view["rows"][0]
+        assert row["case_id"] == f"benchmark:{dataset}:shared"
+        assert row["gt_url"] == f"/files/benchmarks/{dataset}/shared/target_image.png"
+        assert [items[0]["stored_source"] for items in row["cells"]] == ["benchmark:parent", "benchmark:subset"]
+        assert not row["different_inputs"]
 
 
 def test_legacy_inputs_missing_are_not_guessed_and_groups_do_not_rewrite_results(tmp_path: Path) -> None:

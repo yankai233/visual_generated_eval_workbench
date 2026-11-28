@@ -1,0 +1,78 @@
+{
+  "id": "ffhq_00732",
+  "benchmark_title": "单图自动重打光_v2",
+  "task": "single_image_auto_relighting",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight this photograph as a photographer would on location. Return one photograph. Study the subject, the existing key light, surface shapes and materials, and the character of the scene. Choose a coherent lighting setup that makes the subject read clearly, reveals its form and texture, and gives the scene a deliberate photographic mood. Make the lighting improvement visibly apparent where it helps the composition.\n\nShape the key light with a suitable direction, softness, strength, and color. Use subtle fill to open unhelpful shadows while retaining depth. Use restrained separation light or reduce distracting background illumination when appropriate. Retain intentional shadows and believable falloff. Keep highlights, shadows, and reflections consistent with the chosen light and with nearby surfaces. Keep natural light colors where they support the mood.\n\nLimit the edit to illumination and its visible effects. Preserve identity, facial expression, pose, proportions, surface colors and textures, background contents, framing, viewpoint, focus and depth of field. Preserve text and logos. Keep visible fixtures and objects in place. Retain authentic detail and use restrained adjustments when the existing light already suits the photograph.",
+  "num_inference_steps": 1,
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "has_gt": true,
+  "gt_type": "photographer_captured_reference",
+  "category": "portrait",
+  "source_issue": "flat_light",
+  "source_issue_zh": "主体光线平板",
+  "target_provenance": {
+    "dataset": "Flickr-Faces-HQ",
+    "dataset_url": "https://github.com/NVlabs/ffhq-dataset",
+    "split": "training",
+    "row_index": 732,
+    "revision": "ffhq-dataset-v2",
+    "image_id": "ffhq_00732",
+    "photo_title": "20180221-OSEC-LSC-0510",
+    "photographer": "U.S. Department of Agriculture",
+    "photo_url": "https://www.flickr.com/photos/usdagov/39518071595/",
+    "file_url": "https://huggingface.co/datasets/marcosv/ffhq-dataset/resolve/main/Part1/00732.png",
+    "camera": null,
+    "license": "PDM 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "asset_cache_key": 100732,
+    "original_asset_sha256": "9dafcc81525260d963ad3486e22555668eb38b11488f5f748868360863e93660",
+    "expected_md5": "36970c3182c01018a1002388b1b030cb",
+    "processing": "EXIF orientation, RGB decoding, and LANCZOS downsampling to at most 1200 pixels on the long edge."
+  },
+  "source_construction": {
+    "kind": "synthetic_light_only",
+    "lighting_revision": "strong_light_v2",
+    "description_zh": "增加宽而平的正面填充光，压低主体大尺度的明暗层次。",
+    "selection": {
+      "row": 100732,
+      "category": "portrait",
+      "setup": "flat_light",
+      "side": -1
+    },
+    "segments": []
+  },
+  "source_image": {
+    "file": "source_image.png",
+    "sha256": "e25ca7b383eb84c305912f7a1ca1cd237b5bd7a8344be68087156a981bfe382f",
+    "width": 1024,
+    "height": 1024
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "sha256": "2d016fa6c1889242dcc679e72f5605bdc5aaf27a84ee3fc25b9d7c1429776ac9",
+    "width": 1024,
+    "height": 1024
+  },
+  "extra": {
+    "title": "主体光线平板",
+    "source_issue": "flat_light",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_v2/ffhq_00732/target_image.png",
+    "display_note": "人像 · 20180221-OSEC-LSC-0510 · 增加宽而平的正面填充光，压低主体大尺度的明暗层次。",
+    "preview_images": [
+      {
+        "path": "ffhq_00732/source_image.png",
+        "label": "I_src · 布光退化"
+      },
+      {
+        "path": "ffhq_00732/target_image.png",
+        "label": "I_gt · 摄影实拍"
+      }
+    ]
+  }
+}

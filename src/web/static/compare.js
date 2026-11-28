@@ -1,13 +1,20 @@
 import { mountAuxiliaryWindow } from "./auxiliary-window.js?v=4";
-import { mountBoardExport } from "./canvas-board-export.js?v=11";
-import { copyCanvasTable } from "./canvas-board-transfer.js?v=1";
-import { toggleSelection } from "./canvas-board-groups.js?v=1";
+import { mountBoardExport } from "./canvas-board-export.js?v=21";
+import { copyCanvasTable } from "./canvas-board-transfer.js?v=2";
+import { toggleSelection } from "./canvas-board-groups.js?v=2";
 import { mountEvaluationDialog } from "./comparison-evaluation.js?v=3";
-import { mountComparisonSources } from "./comparison-sources.js?v=2";
+import { mountComparisonSources } from "./comparison-sources.js?v=6";
+import { comparisonSampleText, localizedLightingCaseIds } from "./comparison-lighting-text.js?v=1";
 
 const $ = (selector) => document.querySelector(selector);
 const matrix = $("#matrixViewport");
+const methodColumns = $("#methodColumns");
+const maximumColumns = 16;
 const escapeHtml = (value) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
+const editingModes = {
+  direct_prompt: { label: "直接提示编辑", promptFile: "gen_prompt.json" },
+  vlm_planned: { label: "VLM 规划式编辑", promptFile: "vlm_prompt.json" },
+};
 const state = { catalog: { sources: [], pipeline_labels: {} }, sourceId: "", columns: [], rows: [], page: 1, total: 0, selected: null, samples: [], sampleDraft: new Set(), groupRecords: [], groupDraft: new Set(), requestId: 0 };
 const presentationKey = "workbench.compare.presentation.v1";
 const presentation = { sampleLayout: "combined", showGt: true, onlyCommon: false, titles: {}, layouts: {}, source: "" };
@@ -72,44 +79,54 @@ function applyColumnOrder(table, order) {
   }
 }
 
-function moveColumn(table, sourceKey, targetKey) {
+function moveColumn(surface, sourceKey, targetKey) {
   const layout = columnLayout();
-  if (!layout || table.dataset.source !== currentSource().id || sourceKey === targetKey) return;
-  const order = currentColumnOrder(layout);
+  const table = matrix.querySelector("table");
+  const currentTable = table?.dataset.source === currentSource()?.id ? table : null;
+  const methodsOnly = surface === methodColumns;
+  if (!layout || (!methodsOnly && !currentTable) || sourceKey === targetKey) return false;
+  const current = currentColumnOrder(layout);
+  const isMethod = key => key.startsWith("model:");
+  const order = methodsOnly ? current.filter(isMethod) : current;
   const from = order.indexOf(sourceKey);
   const to = order.indexOf(targetKey);
-  if (from < 0 || to < 0) return;
+  if (from < 0 || to < 0) return false;
   order.splice(from, 1);
   order.splice(to, 0, sourceKey);
-  layout.order = order;
-  applyColumnOrder(table, order);
-  savePresentation();
+  let index = 0;
+  layout.order = methodsOnly ? current.map(key => isMethod(key) ? order[index++] : key) : order;
+  if (currentTable) applyColumnOrder(currentTable, layout.order);
+  renderColumns();
+  return true;
 }
 
 function updateColumnDragTarget() {
   const drag = columnDrag;
   const cell = document.elementFromPoint(drag.x, drag.y)?.closest("[data-order-key]");
-  const target = cell?.closest("table") === drag.table
-    ? Array.from(drag.header.parentElement.cells).find((header) => header.dataset.orderKey === cell.dataset.orderKey)
-    : null;
+  const target = drag.surface === matrix
+    ? (cell?.closest("table") === drag.header.closest("table")
+      ? Array.from(drag.header.parentElement.cells).find(header => header.dataset.orderKey === cell.dataset.orderKey) : null)
+    : (cell?.parentElement === methodColumns ? cell : null);
   drag.target?.classList.remove("column-drop-before", "column-drop-after");
   drag.target = target !== drag.header ? target : null;
   if (drag.target) {
-    drag.target.classList.add(drag.header.cellIndex < drag.target.cellIndex ? "column-drop-after" : "column-drop-before");
+    const following = drag.header.compareDocumentPosition(drag.target) & Node.DOCUMENT_POSITION_FOLLOWING;
+    drag.target.classList.add(following ? "column-drop-after" : "column-drop-before");
   }
 }
 
 function columnDragFrame() {
   const drag = columnDrag;
   drag.frame = null;
-  const { left, right, top, bottom } = matrix.getBoundingClientRect();
-  const previous = matrix.scrollLeft;
+  const { surface } = drag;
+  const { left, right, top, bottom } = surface.getBoundingClientRect();
+  const previous = surface.scrollLeft;
   if (drag.x >= left && drag.x <= right && drag.y >= top && drag.y <= bottom) {
-    if (drag.x < left + 42) matrix.scrollLeft -= 16;
-    else if (drag.x > right - 42) matrix.scrollLeft += 16;
+    if (drag.x < left + 42) surface.scrollLeft -= 16;
+    else if (drag.x > right - 42) surface.scrollLeft += 16;
   }
   updateColumnDragTarget();
-  if (matrix.scrollLeft !== previous) drag.frame = requestAnimationFrame(columnDragFrame);
+  if (surface.scrollLeft !== previous) drag.frame = requestAnimationFrame(columnDragFrame);
 }
 
 function finishColumnDrag() {
@@ -119,12 +136,33 @@ function finishColumnDrag() {
   if (drag.frame !== null) cancelAnimationFrame(drag.frame);
   drag.target?.classList.remove("column-drop-before", "column-drop-after");
   drag.header.classList.remove("column-dragging");
-  matrix.classList.remove("is-dragging-column");
+  drag.surface.classList.remove("is-dragging-column");
   if (drag.handle.hasPointerCapture(drag.pointerId)) drag.handle.releasePointerCapture(drag.pointerId);
 }
 
+matrix.addEventListener("wheel", event => {
+  if (!event.shiftKey || event.ctrlKey || event.deltaX || !event.deltaY || matrix.scrollWidth <= matrix.clientWidth) return;
+  event.preventDefault();
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? matrix.clientWidth : 1;
+  matrix.scrollLeft += event.deltaY * unit;
+}, { passive: false });
+
 function label(pipeline) {
   return state.catalog.pipeline_labels[pipeline] || pipeline;
+}
+
+function configLabel(config) {
+  const reviewConfig = /^commercial_v(\d+)_(?:agent|vlm)_(once|review)$/.exec(config);
+  if (reviewConfig) return `V${reviewConfig[1]} ${reviewConfig[2] === "once" ? "不检查" : "检查"}`;
+  const archivedLabel = /^(V\d+(?: VLM)?) (首图|复查)$/.exec(config);
+  if (archivedLabel) return `${archivedLabel[1]} ${archivedLabel[2] === "首图" ? "不检查" : "检查"}`;
+  return ({
+    commercial_v2: "V2",
+    commercial_v4: "V4",
+    commercial_v7: "V7",
+    commercial_v7_e2e: "V7",
+    commercial_v8_e2e: "V8",
+  })[config] || config;
 }
 
 function dateLabel(value) {
@@ -172,23 +210,38 @@ function subsetFilters() {
 }
 
 function renderColumns() {
-  $("#methodColumns").innerHTML = state.columns.map((column, index) => {
-    const method = methods().find((item) => item.pipeline === column.pipeline);
-    if (column.config_name && !method.configs.includes(column.config_name)) column.config_name = null;
-    const options = methods().map((item) => `<option value="${escapeHtml(item.pipeline)}" ${column.pipeline === item.pipeline ? "selected" : ""}>${escapeHtml(label(item.pipeline))}</option>`).join("");
-    const configs = (method?.configs || []).map((config) => `<option value="${escapeHtml(config)}" ${column.config_name === config ? "selected" : ""}>${escapeHtml(config)}</option>`).join("");
-    const runs = (method?.runs || []).filter((run) => !column.config_name || run.config_name === column.config_name);
-    if (column.run_id && !runs.some((run) => run.id === column.run_id)) column.run_id = null;
-    return `<div class="method-column" data-column="${index}"><header>方法 ${index + 1}<button data-remove-column aria-label="移除方法" ${state.columns.length === 1 ? "disabled" : ""}>×</button></header>
-      <select data-method-field="pipeline" aria-label="Pipeline">${options}</select>
-      <select data-method-field="config_name" aria-label="配置"><option value="">全部配置</option>${configs}</select>
-      <select data-method-field="run_id" aria-label="生成批次"><option value="">最新结果（按样本）</option>${runs.map((run) => `<option value="${escapeHtml(run.id)}" ${column.run_id === run.id ? "selected" : ""}>${escapeHtml(dateLabel(run.batch_started_at) + " · " + run.config_name + " · " + run.id)}</option>`).join("")}</select></div>`;
-  }).join("");
-  $("#addMethodBtn").disabled = !methods().length || state.columns.length >= 8;
+  if (columnDrag?.surface === methodColumns) finishColumnDrag();
   const layout = columnLayout();
+  const byKey = new Map(state.columns.map((column, index) => [`model:${column.id}`, index]));
+  const order = layout ? currentColumnOrder(layout) : [...byKey.keys()];
+  methodColumns.innerHTML = order.filter(key => byKey.has(key)).map((key, position) => {
+    const index = byKey.get(key);
+    const column = state.columns[index];
+    const method = methods().find((item) => item.pipeline === column.pipeline);
+    const allRuns = method?.runs || [];
+    const availableModes = Object.keys(editingModes).filter(mode => allRuns.some(run => run.editing_mode === mode));
+    if (column.editing_mode && !availableModes.includes(column.editing_mode)) column.editing_mode = null;
+    const modeRuns = allRuns.filter(run => !column.editing_mode || run.editing_mode === column.editing_mode);
+    const availableConfigs = (method?.configs || []).filter(config => !column.editing_mode || modeRuns.some(run => run.config_name === config));
+    if (column.config_name && !availableConfigs.includes(column.config_name)) column.config_name = null;
+    const options = methods().map((item) => `<option value="${escapeHtml(item.pipeline)}" ${column.pipeline === item.pipeline ? "selected" : ""}>${escapeHtml(label(item.pipeline))}</option>`).join("");
+    const configs = availableConfigs.map((config) => `<option value="${escapeHtml(config)}" ${column.config_name === config ? "selected" : ""}>${escapeHtml(configLabel(config))}</option>`).join("");
+    const modeOptions = availableModes.map(mode => `<option value="${mode}" ${column.editing_mode === mode ? "selected" : ""}>${editingModes[mode].label}</option>`).join("");
+    const runs = new Map();
+    for (const run of modeRuns) {
+      if ((!column.config_name || run.config_name === column.config_name) && !runs.has(run.id)) runs.set(run.id, run);
+    }
+    if (column.run_id && !runs.has(column.run_id)) column.run_id = null;
+    return `<div class="method-column" data-column="${index}" data-order-key="${escapeHtml(key)}"><header><span class="method-position"><button type="button" class="column-drag-handle" aria-label="移动方法 ${position + 1}" title="拖拽调整顺序，也可用左右方向键移动">⠿</button><span>方法 ${position + 1}</span></span><button data-remove-column aria-label="移除方法" ${state.columns.length === 1 ? "disabled" : ""}>×</button></header>
+      <select data-method-field="pipeline" aria-label="Pipeline">${options}</select>
+      ${modeOptions ? `<select data-method-field="editing_mode" aria-label="编辑方式"><option value="">全部编辑方式</option>${modeOptions}</select>` : ""}
+      <select data-method-field="config_name" aria-label="配置"><option value="">全部配置</option>${configs}</select>
+      <select data-method-field="run_id" aria-label="生成批次"><option value="">最新结果（按样本）</option>${[...runs.values()].map((run) => `<option value="${escapeHtml(run.id)}" ${column.run_id === run.id ? "selected" : ""}>${escapeHtml(dateLabel(run.batch_started_at) + " · " + configLabel(run.config_name) + " · " + run.id)}</option>`).join("")}</select></div>`;
+  }).join("");
+  $("#addMethodBtn").disabled = !methods().length || state.columns.length >= maximumColumns;
   if (layout) {
     layout.columns = state.columns;
-    layout.order = currentColumnOrder(layout);
+    layout.order = order;
     savePresentation();
   }
 }
@@ -220,7 +273,8 @@ function inputColumn(urls) {
 
 function copySelector(axis, value, label) {
   const sort = axis === "row" ? "行" : "列";
-  return `<button class="compare-copy-selector" type="button" data-copy-axis="${axis}" data-copy-value="${escapeHtml(value)}" aria-pressed="false" aria-label="选择${sort} ${escapeHtml(label)}" title="选择此${sort}，Ctrl 多选"></button>`;
+  const hint = axis === "column" ? "勾选或取消勾选此列" : "选择此行，Ctrl 多选";
+  return `<button class="compare-copy-selector" type="button" data-copy-axis="${axis}" data-copy-value="${escapeHtml(value)}" aria-pressed="false" aria-label="选择${sort} ${escapeHtml(label)}" title="${hint}"></button>`;
 }
 
 function syncCopySelection() {
@@ -292,46 +346,90 @@ function samplePrompt(prompt) {
   return `<details class="sample-prompt prompt-details"><summary><span class="prompt-excerpt">${escapeHtml(excerpt)}…</span><span class="prompt-more">展开提示词</span><span class="prompt-less">收起提示词</span></summary><p>${escapeHtml(prompt)}</p></details>`;
 }
 
-function renderCell(rowIndex, columnIndex, version = 0, imageIndex = 0) {
-  const records = state.rows[rowIndex].cells[columnIndex];
+function resultDetailsMarkup(record, includeMedia = true) {
+  const mode = editingModes[record.editing_mode];
+  const modeInfo = mode ? `${mode.label} · ${mode.promptFile}<br />` : "";
+  const review = record.agent_review;
+  const reviewInfo = review ? `<p><strong>VLM 检查 · ${review.selected === "retry" ? "采用重试" : "保留首图"}</strong><br />${escapeHtml(review.diagnosis)}<br />${escapeHtml(review.reason)}</p>` : "";
+  const media = includeMedia ? imageButtons(record.reference_urls) + (record.reference_video_urls || [])
+    .map(url => `<video class="comparison-video" controls playsinline preload="none" src="${escapeHtml(url)}"></video>`).join("") : "";
+  return `<p>${escapeHtml(dateLabel(record.batch_started_at))}<br />${modeInfo}${escapeHtml(configLabel(record.config_name))} · seed ${escapeHtml(record.seed ?? "随机")} · ${escapeHtml(record.width)}×${escapeHtml(record.height)} · ${escapeHtml(record.num_inference_steps)} steps<br />生成耗时 ${escapeHtml(durationLabel(record.generation_duration_seconds))}</p>${reviewInfo}<p>${escapeHtml(record.prompt)}</p>${record.negative_prompt ? `<p>Negative: ${escapeHtml(record.negative_prompt)}</p>` : ""}${media}`;
+}
+
+function renderResultCell(records, version = 0, imageIndex = 0, offline = false) {
   if (!records.length) return '<div class="cell-missing">—</div>';
   const record = records[version];
   const url = record.image_urls[imageIndex];
+  const alt = label(record.pipeline) + " · " + comparisonSampleText(record).label;
+  const mode = editingModes[record.editing_mode];
+  const badge = mode ? `<span class="editing-mode-tag" data-editing-mode="${escapeHtml(record.editing_mode)}">${mode.label}</span>` : "";
+  if (offline) {
+    const image = url ? `<div class="cell-image-button">${previewImage(url, alt, 384)}</div>` : '<div class="cell-missing">—</div>';
+    return `${image}${badge ? `<div class="cell-controls">${badge}</div>` : ""}<details class="cell-details"><summary>详情</summary>${resultDetailsMarkup(record, false)}</details>`;
+  }
   const media = record.video_urls?.length
     ? `<video class="comparison-video" controls playsinline preload="none" poster="${escapeHtml(thumbnailUrl(url))}" src="${escapeHtml(record.video_urls[0])}"></video><a href="${escapeHtml(record.video_urls[0])}" download>下载视频</a>`
-    : imageButton(url, label(record.pipeline) + " · " + record.label, 384, "cell-image-button");
+    : imageButton(url, alt, 384, "cell-image-button");
   return `${media}
     <div class="cell-controls">
-      ${records.length > 1 ? `<select data-cell-version aria-label="历史结果">${records.map((item, index) => `<option value="${index}" ${index === version ? "selected" : ""}>${escapeHtml(dateLabel(item.batch_started_at) + " · " + item.config_name + " · " + item.run_id)}</option>`).join("")}</select>` : ""}
+      ${badge}
+      ${records.length > 1 ? `<select data-cell-version aria-label="历史结果">${records.map((item, index) => `<option value="${index}" ${index === version ? "selected" : ""}>${escapeHtml(dateLabel(item.batch_started_at) + " · " + configLabel(item.config_name) + " · " + item.run_id)}</option>`).join("")}</select>` : ""}
       ${record.image_urls.length > 1 ? `<select data-cell-image data-version="${version}" aria-label="生成图像">${record.image_urls.map((_, index) => `<option value="${index}" ${index === imageIndex ? "selected" : ""}>图 ${index + 1} / ${record.image_urls.length}</option>`).join("")}</select>` : ""}
     </div>
     <details class="cell-details" data-detail-version="${version}"><summary>详情</summary></details>`;
 }
 
+function renderCell(rowIndex, columnIndex, version, imageIndex) {
+  return renderResultCell(state.rows[rowIndex].cells[columnIndex], version, imageIndex);
+}
+
+function comparisonTableMarkup(rows, { source, columns, split, showGt, headings, versions }) {
+  const offline = Boolean(headings);
+  const methodCount = columns.length + Number(split) + Number(showGt);
+  function header(key, title, orderKey) {
+    if (!offline) return columnHeading(key, title, orderKey);
+    const heading = headings.get(orderKey || key) || title;
+    return `<th scope="col"${orderKey ? ` data-order-key="${escapeHtml(orderKey)}"` : ""}><div class="column-heading"><span class="column-title">${escapeHtml(heading)}</span></div></th>`;
+  }
+  const occurrences = new Map();
+  const methodHeaders = columns.map(({ id, pipeline, editing_mode, config_name, run_id }) => {
+    const mode = editingModes[editing_mode];
+    const fields = [source?.id, pipeline, config_name, run_id];
+    if (mode) fields.push(editing_mode);
+    const selection = JSON.stringify(fields);
+    const occurrence = occurrences.get(selection) || 0;
+    occurrences.set(selection, occurrence + 1);
+    const title = [label(pipeline), config_name && configLabel(config_name), mode?.label].filter(Boolean).join(" · ");
+    return header(`method:${selection}:${occurrence}`, title, `model:${id}`);
+  }).join("");
+  return `<table class="comparison-table" data-source="${escapeHtml(source?.id)}" style="--method-count: ${methodCount}"><colgroup><col class="sample-table-col" />${'<col class="method-table-col" />'.repeat(methodCount)}</colgroup><thead><tr>
+    ${split ? header("text", "样本文本") + header("inputs", "输入 / 参考图", "inputs") : header("sample", "样本")}
+    ${showGt ? header("gt", "GT 参考图", "gt") : ""}${methodHeaders}</tr></thead><tbody>${rows.map((row, rowIndex) => {
+    const text = comparisonSampleText(row);
+    const taskLabel = text.taskLabel || ({ LightGuidedRelighting: "光源引导的重打光", LightGuidedVideoRelighting: "光源引导的视频重打光" })[row.task_type] || row.task_type;
+    return `<tr data-copy-row="${escapeHtml(row.case_id)}">
+    <td class="sample-column" data-copy-column="${split ? "text" : "sample"}"><div class="sample-label-line">${offline ? "" : copySelector("row", row.case_id, text.label)}<strong>${escapeHtml(text.label)}</strong></div><div class="row-tags"><span>${escapeHtml(taskLabel)}</span>${source?.subsets?.length ? `<span>${escapeHtml(row.source_label)}</span>` : ""}${row.match_kind === "unresolved" ? '<span class="warning-tag">待分组</span>' : ""}${row.match_kind === "manual" ? '<span>手动分组</span>' : ""}${row.different_inputs ? '<span class="warning-tag" title="这些结果的输入内容不同，可展开各单元格详情核对">输入不同</span>' : ""}</div>${samplePrompt(text.prompt)}${split ? "" : imageButtons(row.reference_urls)}</td>
+    ${split ? inputColumn(row.reference_urls) : ""}
+    ${showGt ? `<td class="gt-column" data-order-key="gt">${row.gt_url ? imageButton(row.gt_url, "GT 参考图", 384, "cell-image-button") : '<div class="cell-missing">—</div>'}</td>` : ""}
+    ${columns.map((column, columnIndex) => {
+      const [version, imageIndex] = versions?.get(`${row.case_id}/${columnIndex}`) || [0, 0];
+      const result = renderResultCell(row.cells[columnIndex], version, imageIndex, offline);
+      return `<td data-order-key="model:${column.id}" data-row="${rowIndex}" data-cell-column="${columnIndex}">${result}</td>`;
+    }).join("")}</tr>`;
+  }).join("")}</tbody></table>`;
+}
+
 function renderMatrix() {
-  finishColumnDrag();
+  if (columnDrag?.surface === matrix) finishColumnDrag();
   if (!state.rows.length) {
     matrix.innerHTML = '<div class="compare-empty">暂无匹配的生成结果</div>';
     syncCopySelection();
     return;
   }
-  const split = presentation.sampleLayout === "split";
-  const showGt = presentation.showGt && state.rows.some((row) => row.gt_url);
-  const methodCount = state.columns.length + Number(split) + Number(showGt);
-  const occurrences = new Map();
-  const methodHeaders = state.columns.map(({ id, pipeline, config_name, run_id }) => {
-    const selection = JSON.stringify([currentSource()?.id, pipeline, config_name, run_id]);
-    const occurrence = occurrences.get(selection) || 0;
-    occurrences.set(selection, occurrence + 1);
-    return columnHeading(`method:${selection}:${occurrence}`, label(pipeline), `model:${id}`);
-  }).join("");
-  matrix.innerHTML = `<table class="comparison-table" data-source="${escapeHtml(currentSource()?.id)}" style="--method-count: ${methodCount}"><colgroup><col class="sample-table-col" />${'<col class="method-table-col" />'.repeat(methodCount)}</colgroup><thead><tr>
-    ${split ? columnHeading("text", "样本文本") + columnHeading("inputs", "输入 / 参考图", "inputs") : columnHeading("sample", "样本")}
-    ${showGt ? columnHeading("gt", "GT 参考图", "gt") : ""}${methodHeaders}</tr></thead><tbody>${state.rows.map((row, rowIndex) => `<tr data-copy-row="${escapeHtml(row.case_id)}">
-    <td class="sample-column" data-copy-column="${split ? "text" : "sample"}"><div class="sample-label-line">${copySelector("row", row.case_id, row.label)}<strong>${escapeHtml(row.label)}</strong></div><div class="row-tags"><span>${escapeHtml(row.task_type === "LightGuidedRelighting" ? "光源引导的重打光" : row.task_type === "LightGuidedVideoRelighting" ? "光源引导的视频重打光" : row.task_type)}</span>${currentSource()?.subsets?.length ? `<span>${escapeHtml(row.source_label)}</span>` : ""}${row.match_kind === "unresolved" ? '<span class="warning-tag">待分组</span>' : ""}${row.match_kind === "manual" ? '<span>手动分组</span>' : ""}${row.different_inputs ? '<span class="warning-tag" title="这些结果的输入内容不同，可展开各单元格详情核对">输入不同</span>' : ""}</div>${samplePrompt(row.prompt)}${split ? "" : imageButtons(row.reference_urls)}</td>
-    ${split ? inputColumn(row.reference_urls) : ""}
-    ${showGt ? `<td class="gt-column" data-order-key="gt">${row.gt_url ? imageButton(row.gt_url, "GT 参考图", 384, "cell-image-button") : '<div class="cell-missing">—</div>'}</td>` : ""}
-    ${state.columns.map((column, columnIndex) => `<td data-order-key="model:${column.id}" data-row="${rowIndex}" data-cell-column="${columnIndex}">${renderCell(rowIndex, columnIndex)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  matrix.innerHTML = comparisonTableMarkup(state.rows, {
+    source: currentSource(), columns: state.columns, split: presentation.sampleLayout === "split",
+    showGt: presentation.showGt && state.rows.some(row => row.gt_url),
+  });
   const layout = columnLayout();
   if (layout) applyColumnOrder(matrix.querySelector("table"), currentColumnOrder(layout));
   syncCopySelection();
@@ -365,22 +463,29 @@ async function loadView() {
 }
 
 function comparisonQuery(page, pageSize) {
+  const source = currentSource().id;
+  const query = $("#queryInput").value;
+  const localizedIds = localizedLightingCaseIds(source, query).filter(id => state.selected === null || state.selected.has(id));
   return {
-    source: currentSource().id,
-    columns: state.columns.map(({ pipeline, config_name, run_id }) => ({ pipeline, config_name, run_id })),
-    ...subsetFilters(), sample_ids: state.selected === null ? [] : [...state.selected],
-    query: $("#queryInput").value, only_common: presentation.onlyCommon, page, page_size: pageSize,
+    source,
+    columns: state.columns.map(({ pipeline, editing_mode, config_name, run_id }) => ({ pipeline, editing_mode, config_name, run_id })),
+    ...subsetFilters(),
+    sample_ids: localizedIds.length ? localizedIds : [...(state.selected || [])],
+    query: localizedIds.length ? "" : query, only_common: presentation.onlyCommon, page, page_size: pageSize,
   };
 }
 
-async function comparisonCanvas(includeLabels, selection = null) {
+async function comparisonCanvas(includeLabels, selection = null, includeTable = false) {
   if (!state.rows.length) throw new Error("暂无可用的对比结果");
   const source = currentSource(), query = comparisonQuery(1, 50);
-  const modelKeys = new Map(state.columns.map(({ id }, index) => [`model:${id}`, index]));
+  const methods = state.columns.map(column => ({ ...column }));
+  const modelKeys = new Map(methods.map(({ id }, index) => [`model:${id}`, index]));
   const order = currentColumnOrder(columnLayout());
   const splitInputs = presentation.sampleLayout === "split", showGt = presentation.showGt;
-  const headings = new Map(Array.from(matrix.querySelectorAll("th[data-order-key]"), header =>
-    [header.dataset.orderKey, header.querySelector(".column-title")?.textContent || header.querySelector("input")?.value]));
+  const headings = new Map(Array.from(matrix.querySelectorAll("th[data-copy-column]"), header => {
+    const { headingKey, defaultTitle } = header.querySelector("[data-heading-key]").dataset;
+    return [header.dataset.copyColumn, presentation.titles[headingKey] || defaultTitle];
+  }));
   const versions = new Map();
   for (const cell of matrix.querySelectorAll("td[data-cell-column]")) {
     const row = state.rows[Number(cell.dataset.row)];
@@ -403,39 +508,61 @@ async function comparisonCanvas(includeLabels, selection = null) {
   }
   const inputCount = rows.reduce((count, row) => Math.max(count, row.reference_urls.length), 0);
   const gtAvailable = showGt && rows.some(row => row.gt_url);
-  let keys = splitInputs ? order : ["inputs", ...order.filter(key => key !== "inputs")];
-  if (selection?.axis === "column") {
-    keys = splitInputs ? ["text", ...keys] : ["sample", ...keys.filter(key => key !== "inputs")];
-    keys = keys.filter(key => selection.values.has(key));
+  const keys = splitInputs ? ["text", ...order] : ["sample", ...order.filter(key => key !== "inputs")];
+  function referenceColumns(count, title) {
+    return Array.from({ length: count }, (_, index) => ({
+      key: "inputs", referenceIndex: index, title: index ? `${title} ${index + 1}` : title,
+    }));
   }
-  function imageCell(url, caption, provenance = {}) {
-    return url ? { kind: "image", url, caption: includeLabels ? caption : "", provenance } : { kind: "empty" };
-  }
-  return {
+  const columns = keys
+    .filter(key => (key !== "gt" || gtAvailable) && (selection?.axis !== "column" || selection.values.has(key)))
+    .flatMap(key => {
+      const title = headings.get(key);
+      if (key === "sample") return [{ key: "text", title: title || "样本" }, ...referenceColumns(inputCount, "输入 / 参考图")];
+      if (key === "inputs") return referenceColumns(Math.max(1, inputCount), title || "输入 / 参考图");
+      if (key === "text") return [{ key, title: title || "样本文本" }];
+      if (key === "gt") return [{ key, title: title || "GT 参考图" }];
+      return [{ key, title: title || label(methods[modelKeys.get(key)].pipeline) }];
+    });
+  const imageCell = (url, provenance) => url ? { kind: "image", url, provenance } : { kind: "empty" };
+  const layout = {
     title: `${source.label} · 结果对比`.slice(0, 120),
-    rows: rows.map(row => ({
-      label: includeLabels ? row.label.slice(0, 200) : "",
-      cells: keys.flatMap(key => {
-        if (key === "text") return [{ kind: "text", text: String(row.prompt || row.label).slice(0, 10000) }];
-        if (key === "inputs" || key === "sample") {
-          const inputs = Array.from({ length: inputCount }, (_, index) => imageCell(
-            row.reference_urls[index], headings.get(key) || "原图 / 参考图", { role: "input", source: row.source, sample_id: row.label },
-          ));
-          return key === "sample" ? [{ kind: "text", text: String(row.prompt || row.label).slice(0, 10000) }, ...inputs] : inputs;
-        }
-        if (key === "gt") {
-          return gtAvailable ? [imageCell(row.gt_url, headings.get(key) || "GT", { role: "gt", source: row.source, sample_id: row.label })] : [];
-        }
-        const index = modelKeys.get(key);
-        const [version, imageIndex] = versions.get(`${row.case_id}/${index}`) || [0, 0];
-        const record = row.cells[index]?.[version];
-        return [record ? imageCell(record.image_urls[imageIndex], headings.get(key) || label(record.pipeline), {
-          role: "output", pipeline: record.pipeline, config_name: record.config_name,
-          run_id: record.run_id, sample_id: record.sample_id, source: record.source, prompt: record.prompt,
-        }) : { kind: "empty" }];
-      }),
-    })),
+    column_labels: columns.map(column => column.title.slice(0, 120)),
+    rows: rows.map(row => {
+      const text = comparisonSampleText(row);
+      return {
+        label: includeLabels ? text.label.slice(0, 200) : "",
+        cells: columns.map(({ key, referenceIndex }) => {
+          if (key === "text") return { kind: "text", text: [text.label, text.prompt].filter(Boolean).join("\n").slice(0, 10000) };
+          if (key === "inputs") {
+            return imageCell(row.reference_urls[referenceIndex], { role: "input", source: row.source, sample_id: row.label });
+          }
+          if (key === "gt") return imageCell(row.gt_url, { role: "gt", source: row.source, sample_id: row.label });
+          const index = modelKeys.get(key);
+          const [version, imageIndex] = versions.get(`${row.case_id}/${index}`) || [0, 0];
+          const record = row.cells[index]?.[version];
+          return record ? imageCell(record.image_urls[imageIndex], {
+            role: "output", pipeline: record.pipeline, config_name: record.config_name,
+            run_id: record.run_id, sample_id: record.sample_id, source: record.source, prompt: record.prompt,
+          }) : { kind: "empty" };
+        }),
+      };
+    }),
   };
+  if (includeTable) {
+    const template = document.createElement("template");
+    template.innerHTML = comparisonTableMarkup(rows, {
+      source, columns: methods, split: splitInputs, showGt: gtAvailable, headings, versions,
+    });
+    applyColumnOrder(template.content.querySelector("table"), order);
+    layout.comparisonTable = {
+      markup: template.innerHTML,
+      styles: [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => new URL(link.href))
+        .filter(url => url.origin === location.origin && ["/static/styles.css", "/static/compare.css"].includes(url.pathname))
+        .map(url => url.href),
+    };
+  }
+  return layout;
 }
 
 async function copySelectionToCanvas() {
@@ -448,7 +575,7 @@ async function copySelectionToCanvas() {
   try {
     const layout = await comparisonCanvas(false, selection);
     if (!layout.rows.length || !layout.rows.some(row => row.cells.length)) throw new Error("所选行列没有可复制的内容");
-    copyCanvasTable(selection.axis, layout.rows);
+    copyCanvasTable(selection.axis, layout.rows, layout.column_labels);
     status.textContent = `已复制 ${selection.values.size} ${selection.axis === "row" ? "行" : "列"}，在 Canvas 按 Ctrl+V`;
   } catch (error) {
     status.textContent = "";
@@ -479,16 +606,22 @@ $("#importCanvasBtn").onclick = async () => {
   }
 };
 
-function selectSource() {
+function selectSource(requestedColumns = null) {
   state.selected = null; state.page = 1;
   presentation.source = currentSource()?.id || "";
+  $("#lightingProbeReport").classList.toggle("hidden", state.sourceId !== "benchmark:auto_relight_test_v1");
   renderSubsetFilters();
   const methodNames = new Set(methods().map((method) => method.pipeline));
   const saved = columnLayout()?.columns || [];
-  state.columns = saved.filter((column) => methodNames.has(column.pipeline)).slice(0, 8);
+  state.columns = requestedColumns || saved.filter((column) => methodNames.has(column.pipeline)).slice(0, maximumColumns);
   columnSequence = Math.max(columnSequence, ...state.columns.map((column) => column.id));
   if (!state.columns.length) {
-    state.columns = methods().slice(0, currentSource()?.subsets?.length ? 8 : 2).map((method) => ({ id: ++columnSequence, pipeline: method.pipeline, config_name: null, run_id: null }));
+    const preset = currentSource()?.default_columns;
+    if (preset?.length) state.columns = preset.map(column => ({ ...column, id: ++columnSequence, run_id: null }));
+    else {
+      const showAllMethods = currentSource()?.subsets?.length || state.sourceId === "benchmark:auto_relight_test_v1";
+      state.columns = methods().slice(0, showAllMethods ? 8 : 2).map((method) => ({ id: ++columnSequence, pipeline: method.pipeline, config_name: null, run_id: null }));
+    }
   }
   $("#groupsBtn").disabled = state.sourceId !== "users";
   $("#samplesBtn").disabled = !currentSource();
@@ -497,7 +630,9 @@ function selectSource() {
 }
 
 async function refresh(keep = true) {
-  const previous = state.sourceId || presentation.source;
+  const url = new URLSearchParams(location.search);
+  const requested = !keep && url.get("source");
+  const previous = requested || state.sourceId || presentation.source;
   state.catalog = await api("/api/comparison/catalog");
   const restored = state.catalog.sources.some((source) => source.id === previous);
   state.sourceId = restored ? previous : state.catalog.sources[0]?.id || "";
@@ -509,12 +644,25 @@ async function refresh(keep = true) {
       if (state.columns.length) { renderSubsetFilters(true); renderColumns(); await loadView(); return; }
     }
   }
-  await selectSource();
+  const method = !keep && methods().find(item => item.pipeline === url.get("pipeline"));
+  const configs = !keep ? url.getAll("config") : [];
+  const requestedColumns = method && configs.length && configs.length <= maximumColumns && configs.every(config => method.configs.includes(config))
+    ? configs.map(config => ({ id: ++columnSequence, pipeline: method.pipeline, config_name: config, run_id: null }))
+    : null;
+  if (!keep && url.get("preset") === "all" && currentSource()?.default_columns?.length) {
+    await selectSource(currentSource().default_columns.map(column => ({ ...column, id: ++columnSequence, run_id: null })));
+    return;
+  }
+  await selectSource(requestedColumns);
 }
 
 function renderSampleChoices() {
   const query = $("#sampleFilter").value.toLowerCase();
-  $("#sampleChoices").innerHTML = state.samples.filter((sample) => `${sample.label} ${sample.prompt}`.toLowerCase().includes(query)).map((sample) => `<label class="compare-choice"><input type="checkbox" data-sample-key="${escapeHtml(sample.case_id)}" ${state.sampleDraft.has(sample.case_id) ? "checked" : ""} /><span><strong>${escapeHtml(sample.label)}</strong>${currentSource()?.subsets?.length ? `<p>${escapeHtml(sample.source_label)}</p>` : ""}<p>${escapeHtml(sample.prompt)}</p></span></label>`).join("");
+  $("#sampleChoices").innerHTML = state.samples.map(sample => {
+    const text = comparisonSampleText(sample);
+    if (!`${sample.label} ${sample.prompt} ${text.label} ${text.prompt}`.toLowerCase().includes(query)) return "";
+    return `<label class="compare-choice"><input type="checkbox" data-sample-key="${escapeHtml(sample.case_id)}" ${state.sampleDraft.has(sample.case_id) ? "checked" : ""} /><span><strong>${escapeHtml(text.label)}</strong>${currentSource()?.subsets?.length ? `<p>${escapeHtml(sample.source_label)}</p>` : ""}<p>${escapeHtml(text.prompt)}</p></span></label>`;
+  }).join("");
   $("#sampleSelectionCount").textContent = `${state.sampleDraft.size} / ${state.samples.length}`;
 }
 
@@ -529,7 +677,7 @@ async function openSamples() {
 
 function renderGroupChoices() {
   const query = $("#groupFilter").value.toLowerCase();
-  $("#groupChoices").innerHTML = state.groupRecords.filter((record) => `${record.pipeline} ${record.prompt} ${record.label}`.toLowerCase().includes(query)).map((record) => `<label class="compare-choice"><input type="checkbox" data-result-key="${escapeHtml(record.result_id)}" ${state.groupDraft.has(record.result_id) ? "checked" : ""} />${previewImage(record.image_urls[0], "结果缩略图", 55)}<span><strong>${escapeHtml(label(record.pipeline))} · ${escapeHtml(record.label)}</strong><p>${escapeHtml(record.prompt)}</p><p>${escapeHtml(dateLabel(record.batch_started_at))} · ${escapeHtml(record.config_name)}</p></span></label>`).join("");
+  $("#groupChoices").innerHTML = state.groupRecords.filter((record) => `${record.pipeline} ${record.prompt} ${record.label}`.toLowerCase().includes(query)).map((record) => `<label class="compare-choice"><input type="checkbox" data-result-key="${escapeHtml(record.result_id)}" ${state.groupDraft.has(record.result_id) ? "checked" : ""} />${previewImage(record.image_urls[0], "结果缩略图", 55)}<span><strong>${escapeHtml(label(record.pipeline))} · ${escapeHtml(record.label)}</strong><p>${escapeHtml(record.prompt)}</p><p>${escapeHtml(dateLabel(record.batch_started_at))} · ${escapeHtml(configLabel(record.config_name))}</p></span></label>`).join("");
 }
 
 async function saveGroup(reset) {
@@ -552,7 +700,7 @@ $("#subsetGroupSelect").addEventListener("change", () => {
 });
 $("#subsetSelect").addEventListener("change", () => { state.selected = null; state.page = 1; loadView(); });
 $("#addMethodBtn").addEventListener("click", () => {
-  if (state.columns.length >= 8 || !methods().length) return;
+  if (state.columns.length >= maximumColumns || !methods().length) return;
   const unused = methods().find((method) => !state.columns.some((column) => column.pipeline === method.pipeline)) || methods()[0];
   state.columns.push({ id: ++columnSequence, pipeline: unused.pipeline, config_name: null, run_id: null });
   renderColumns(); loadView();
@@ -562,8 +710,8 @@ $("#methodColumns").addEventListener("change", (event) => {
   if (!name) return;
   const column = state.columns[Number(event.target.closest("[data-column]").dataset.column)];
   column[name] = event.target.value || null;
-  if (name === "pipeline") { column.config_name = null; column.run_id = null; }
-  if (name === "config_name") column.run_id = null;
+  if (name === "pipeline") { column.editing_mode = null; column.config_name = null; }
+  if (name !== "run_id") column.run_id = null;
   state.page = 1; renderColumns(); loadView();
 });
 $("#methodColumns").addEventListener("click", (event) => {
@@ -582,7 +730,7 @@ $("#matrixViewport").addEventListener("click", (event) => {
   const selector = event.target.closest("[data-copy-axis]");
   if (selector) {
     copySelection = toggleSelection(copySelection, selector.dataset.copyAxis, selector.dataset.copyValue,
-      event.ctrlKey || event.metaKey);
+      selector.dataset.copyAxis === "column" || event.ctrlKey || event.metaKey);
     syncCopySelection();
     return;
   }
@@ -596,63 +744,66 @@ document.addEventListener("keydown", event => {
   event.preventDefault();
   copySelectionToCanvas();
 });
-matrix.addEventListener("pointerdown", (event) => {
-  const handle = event.target.closest(".column-drag-handle");
-  if (!handle || event.button !== 0 || columnDrag) return;
-  event.preventDefault();
-  const header = handle.closest("th");
-  handle.focus({ preventScroll: true });
-  handle.setPointerCapture(event.pointerId);
-  columnDrag = {
-    table: header.closest("table"), header, handle, pointerId: event.pointerId,
-    x: event.clientX, y: event.clientY, target: null, frame: null,
-  };
-  header.classList.add("column-dragging");
-  matrix.classList.add("is-dragging-column");
-});
-matrix.addEventListener("pointermove", (event) => {
-  if (columnDrag?.pointerId !== event.pointerId) return;
-  columnDrag.x = event.clientX;
-  columnDrag.y = event.clientY;
-  if (columnDrag.frame === null) columnDrag.frame = requestAnimationFrame(columnDragFrame);
-});
-matrix.addEventListener("pointerup", (event) => {
-  const drag = columnDrag;
-  if (drag?.pointerId !== event.pointerId) return;
-  drag.x = event.clientX;
-  drag.y = event.clientY;
-  updateColumnDragTarget();
-  const target = drag.target;
-  finishColumnDrag();
-  if (target) {
-    moveColumn(drag.table, drag.header.dataset.orderKey, target.dataset.orderKey);
-    drag.handle.focus({ preventScroll: true });
+for (const surface of [matrix, methodColumns]) {
+  function moveAndFocus(header, target, scroll) {
+    const key = header.dataset.orderKey;
+    if (!moveColumn(surface, key, target.dataset.orderKey)) return;
+    const moved = surface === methodColumns ? surface.querySelector(`[data-order-key="${CSS.escape(key)}"]`) : header;
+    moved?.querySelector(".column-drag-handle").focus({ preventScroll: true });
+    if (scroll) moved?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
-});
-for (const type of ["pointercancel", "lostpointercapture"]) {
-  matrix.addEventListener(type, (event) => {
-    if (columnDrag?.pointerId === event.pointerId) finishColumnDrag();
+  surface.addEventListener("pointerdown", event => {
+    const handle = event.target.closest(".column-drag-handle");
+    if (!handle || event.button !== 0 || columnDrag) return;
+    const header = handle.closest("[data-order-key]");
+    event.preventDefault();
+    handle.focus({ preventScroll: true });
+    handle.setPointerCapture(event.pointerId);
+    columnDrag = {
+      surface, header, handle, pointerId: event.pointerId,
+      x: event.clientX, y: event.clientY, target: null, frame: null,
+    };
+    header.classList.add("column-dragging");
+    surface.classList.add("is-dragging-column");
+  });
+  surface.addEventListener("pointermove", event => {
+    if (columnDrag?.pointerId !== event.pointerId) return;
+    columnDrag.x = event.clientX;
+    columnDrag.y = event.clientY;
+    if (columnDrag.frame === null) columnDrag.frame = requestAnimationFrame(columnDragFrame);
+  });
+  surface.addEventListener("pointerup", event => {
+    const drag = columnDrag;
+    if (drag?.pointerId !== event.pointerId) return;
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    updateColumnDragTarget();
+    const target = drag.target;
+    finishColumnDrag();
+    if (target) moveAndFocus(drag.header, target, false);
+  });
+  for (const type of ["pointercancel", "lostpointercapture"]) {
+    surface.addEventListener(type, event => {
+      if (columnDrag?.pointerId === event.pointerId) finishColumnDrag();
+    });
+  }
+  surface.addEventListener("keydown", event => {
+    if (event.key === "Escape" && columnDrag) finishColumnDrag();
+    const handle = event.target.closest(".column-drag-handle");
+    if (!handle || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    const header = handle.closest("[data-order-key]");
+    const target = event.key === "ArrowLeft" ? header.previousElementSibling : header.nextElementSibling;
+    if (target?.dataset.orderKey) moveAndFocus(header, target, true);
   });
 }
-matrix.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && columnDrag) finishColumnDrag();
-  const handle = event.target.closest(".column-drag-handle");
-  if (!handle || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-  event.preventDefault();
-  const header = handle.closest("th");
-  const target = event.key === "ArrowLeft" ? header.previousElementSibling : header.nextElementSibling;
-  if (!target?.dataset.orderKey) return;
-  moveColumn(header.closest("table"), header.dataset.orderKey, target.dataset.orderKey);
-  handle.focus({ preventScroll: true });
-  header.scrollIntoView({ block: "nearest", inline: "nearest" });
-});
 $("#matrixViewport").addEventListener("toggle", (event) => {
   const details = event.target;
   if (!details.matches(".cell-details[open]") || details.childElementCount > 1) return;
   const cell = details.closest("[data-row]");
   if (!cell) return;
   const record = state.rows[Number(cell.dataset.row)].cells[Number(cell.dataset.cellColumn)][Number(details.dataset.detailVersion)];
-  details.insertAdjacentHTML("beforeend", `<p>${escapeHtml(dateLabel(record.batch_started_at))}<br />${escapeHtml(record.config_name)} · seed ${escapeHtml(record.seed ?? "随机")} · ${escapeHtml(record.width)}×${escapeHtml(record.height)} · ${escapeHtml(record.num_inference_steps)} steps<br />生成耗时 ${escapeHtml(durationLabel(record.generation_duration_seconds))}</p><p>${escapeHtml(record.prompt)}</p>${record.negative_prompt ? `<p>Negative: ${escapeHtml(record.negative_prompt)}</p>` : ""}${imageButtons(record.reference_urls)}${(record.reference_video_urls || []).map(url => `<video class="comparison-video" controls playsinline preload="none" src="${escapeHtml(url)}"></video>`).join("")}`);
+  details.insertAdjacentHTML("beforeend", resultDetailsMarkup(record));
 }, true);
 document.addEventListener("click", (event) => {
   const target = event.target.closest("[data-full-image]");
@@ -720,8 +871,8 @@ mountAuxiliaryWindow();
 mountEvaluationDialog({
   context: () => ({ source: currentSource(), subset: subsetFilters().subset }),
   api,
-  label,
+  label: name => configLabel(label(name)),
   escapeHtml,
 });
-mountBoardExport(() => comparisonCanvas(true));
+mountBoardExport(() => comparisonCanvas(true, null, true));
 try { await refresh(false); } catch (error) { showError(error); $("#matrixViewport").innerHTML = '<div class="compare-empty">加载失败，请刷新</div>'; }

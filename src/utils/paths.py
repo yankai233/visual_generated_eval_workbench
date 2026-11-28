@@ -16,10 +16,10 @@ WEB_ROOT = SRC_ROOT / "web"
 TEMPLATE_ROOT = WEB_ROOT / "templates"
 STATIC_ROOT = WEB_ROOT / "static"
 OUTPAINTING_ROOT = Path(os.environ.get(
-    "OUTPAINTING_ROOT", PROJECT_ROOT.parent / "szu" / "Outpainting"
+    "OUTPAINTING_ROOT", Path.home() / "Code/yankai/projects/pythonlearn/Image-Generate-Filed/Outpainting"
 )).expanduser().resolve()
 OUTPAINTING_MODEL_ROOT = Path(os.environ.get(
-    "OUTPAINTING_MODEL_ROOT", Path.home() / "work/data/models/Outpainting"
+    "OUTPAINTING_MODEL_ROOT", Path.home() / "Code/yankai/projects/Data/Model/Outpainting"
 )).expanduser().resolve()
 OUTPAINTING_PYTHON = Path(os.environ.get(
     "OUTPAINTING_PYTHON", Path.home() / "miniconda3/envs/yankai_outpainting/bin/python"

@@ -1,0 +1,78 @@
+{
+  "id": "ffhq_00400",
+  "benchmark_title": "单图自动重打光_v2",
+  "task": "single_image_auto_relighting",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight this photograph as a photographer would on location. Return one photograph. Study the subject, the existing key light, surface shapes and materials, and the character of the scene. Choose a coherent lighting setup that makes the subject read clearly, reveals its form and texture, and gives the scene a deliberate photographic mood. Make the lighting improvement visibly apparent where it helps the composition.\n\nShape the key light with a suitable direction, softness, strength, and color. Use subtle fill to open unhelpful shadows while retaining depth. Use restrained separation light or reduce distracting background illumination when appropriate. Retain intentional shadows and believable falloff. Keep highlights, shadows, and reflections consistent with the chosen light and with nearby surfaces. Keep natural light colors where they support the mood.\n\nLimit the edit to illumination and its visible effects. Preserve identity, facial expression, pose, proportions, surface colors and textures, background contents, framing, viewpoint, focus and depth of field. Preserve text and logos. Keep visible fixtures and objects in place. Retain authentic detail and use restrained adjustments when the existing light already suits the photograph.",
+  "num_inference_steps": 1,
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "has_gt": true,
+  "gt_type": "photographer_captured_reference",
+  "category": "portrait",
+  "source_issue": "hard_shadow",
+  "source_issue_zh": "主体被硬阴影切割",
+  "target_provenance": {
+    "dataset": "Flickr-Faces-HQ",
+    "dataset_url": "https://github.com/NVlabs/ffhq-dataset",
+    "split": "training",
+    "row_index": 400,
+    "revision": "ffhq-dataset-v2",
+    "image_id": "ffhq_00400",
+    "photo_title": "0L9A2672",
+    "photographer": "Coach Bolton and his LAHS photography students",
+    "photo_url": "https://www.flickr.com/photos/coachboltonlahs/30104007603/",
+    "file_url": "https://huggingface.co/datasets/marcosv/ffhq-dataset/resolve/main/Part1/00400.png",
+    "camera": null,
+    "license": "PDM 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "asset_cache_key": 100400,
+    "original_asset_sha256": "80d0b8e635cfbef49a8886bc00a00b9e65b3d80912fbaa95271dfb3c7d5c81bc",
+    "expected_md5": "90009045a776a2d907ecbbc265fbbb13",
+    "processing": "EXIF orientation, RGB decoding, and LANCZOS downsampling to at most 1200 pixels on the long edge."
+  },
+  "source_construction": {
+    "kind": "synthetic_light_only",
+    "lighting_revision": "strong_light_v2",
+    "description_zh": "用有半影的投影覆盖主体的局部区域，形成不利于构图的光影分割。",
+    "selection": {
+      "row": 100400,
+      "category": "portrait",
+      "setup": "hard_shadow",
+      "side": -1
+    },
+    "segments": []
+  },
+  "source_image": {
+    "file": "source_image.png",
+    "sha256": "4b04ed98cc259c7b8c266765ff961af17fadb467daa07ff66fdc57294b02f480",
+    "width": 1024,
+    "height": 1024
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "sha256": "45146b34591fbb1791038b10e88e90e84d62087287addf3261e5689810a376c1",
+    "width": 1024,
+    "height": 1024
+  },
+  "extra": {
+    "title": "主体被硬阴影切割",
+    "source_issue": "hard_shadow",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_v2/ffhq_00400/target_image.png",
+    "display_note": "人像 · 0L9A2672 · 用有半影的投影覆盖主体的局部区域，形成不利于构图的光影分割。",
+    "preview_images": [
+      {
+        "path": "ffhq_00400/source_image.png",
+        "label": "I_src · 布光退化"
+      },
+      {
+        "path": "ffhq_00400/target_image.png",
+        "label": "I_gt · 摄影实拍"
+      }
+    ]
+  }
+}

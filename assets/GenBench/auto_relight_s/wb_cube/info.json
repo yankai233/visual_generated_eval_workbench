@@ -1,0 +1,77 @@
+{
+  "id": "wb_cube",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "camera_calibrated_render",
+  "target_role": "one_image_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "outdoor",
+  "dataset": "Rendered White Balance",
+  "dataset_url": "https://yorkucvil.github.io/projects/public_html/sRGB_WB_correction/dataset.html",
+  "capture_group": "wb_cube",
+  "license": "Academic fair use per the dataset page.",
+  "source_issue": "white_balance_error",
+  "source_issue_zh": "整体白平衡偏色",
+  "source_issue_note_zh": "室外场景偏蓝，暖色木屋和服装颜色失真。",
+  "source_capture": {
+    "url": "https://raw.githubusercontent.com/mahmoudnafifi/WB_sRGB/master/examples_from_datasets/Rendered_Cube+/input/19_F.JPG",
+    "sha256": "364cf51761f69b1aa11a0b32cebbcdbe398a280d9628bf7a5f3f3bd11d8f5ea5",
+    "size": [
+      1037,
+      692
+    ]
+  },
+  "target_capture": {
+    "url": "https://raw.githubusercontent.com/mahmoudnafifi/WB_sRGB/master/examples_from_datasets/Rendered_Cube+/groundtruth/19.JPG",
+    "sha256": "3d9c28df4c6d287b7aa1c166c09cc720de2965f199be18d6fa7c59a58e0d0ef4",
+    "size": [
+      1037,
+      692
+    ]
+  },
+  "preprocessing": "Cropped both frames above the original calibration-chart mask, then encoded as RGB PNG.",
+  "crop_xyxy": [
+    0,
+    0,
+    1037,
+    410
+  ],
+  "review_note": "Authors’ original same-photo white-balance reference.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 1037,
+    "height": 410,
+    "sha256": "b71f0eb0944a79a13096f7b907a2ee7c8b14c94a19dd75ca0b708beb2448eea9"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 1037,
+    "height": 410,
+    "sha256": "6bd1e12e73c4f560a77ae95f1c5306905c48bf678aacf8014c47fd3196645fce"
+  },
+  "attribution": "Mahmoud Afifi and collaborators",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "extra": {
+    "title": "整体白平衡偏色",
+    "source_issue": "white_balance_error",
+    "display_note": "室外场景偏蓝，暖色木屋和服装颜色失真。 · Rendered White Balance",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/wb_cube/target_image.png",
+    "preview_images": [
+      {
+        "path": "wb_cube/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "wb_cube/target_image.png",
+        "label": "相机标定参考"
+      }
+    ]
+  }
+}

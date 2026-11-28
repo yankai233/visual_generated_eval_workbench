@@ -71,7 +71,21 @@ def canvas_font(size: int, cjk: bool = False, family: str = "default") -> ImageF
     if family != "default":
         filename = FONT_FILES["sans" if family == "mono" and cjk else family]
         path = FONT_ROOT / filename
-        return ImageFont.truetype(str(path), size)
+        if path.is_file():
+            return ImageFont.truetype(str(path), size)
+        fallback = {
+            "sans": (
+                "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf" if cjk
+                else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+            ),
+            "serif": "/usr/share/fonts/opentype/noto/NotoSerifCJK-Regular.ttc",
+            "handwriting": (
+                "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf" if cjk
+                else "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf"
+            ),
+        }.get(family)
+        if fallback and Path(fallback).is_file():
+            return ImageFont.truetype(fallback, size, index=2 if fallback.endswith(".ttc") else 0)
     paths = [
         "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
         "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",

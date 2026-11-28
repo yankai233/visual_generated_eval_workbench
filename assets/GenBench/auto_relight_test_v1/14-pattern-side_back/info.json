@@ -1,0 +1,28 @@
+{
+  "id": "14-pattern-side_back",
+  "task_type": "TI2I",
+  "input_images": [
+    "source_image.png"
+  ],
+  "model_input": "source_image.png",
+  "prompt": "Relight with side backlighting from behind the person on camera-left. Preserve the original subject, pose, camera angle, framing, and scene content. Return one edited photograph.",
+  "width": 194,
+  "height": 194,
+  "has_gt": false,
+  "source_issue": "side_back",
+  "source_issue_zh": "侧逆光",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 194,
+    "height": 194,
+    "sha256": "b487acdbad7461dcdde8515bbd1c56ccc3018a218a12d5fb016cb8850980623a"
+  },
+  "extra": {
+    "title": "侧逆光 · Side backlighting",
+    "probe_family": "光位与光型",
+    "probe_name": "Side backlighting",
+    "source_case": "deepflash_validation_r1c3",
+    "visual_checks_zh": "画面左侧的发丝和肩轮廓沿边受光；正脸比边缘明显暗。",
+    "display_note": "光位与光型 · 画面左侧的发丝和肩轮廓沿边受光；正脸比边缘明显暗。"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "mit_everett_kitchen6",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "real_paired_capture",
+  "target_role": "one_captured_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "indoor",
+  "dataset": "MIT Multi-Illumination",
+  "dataset_split": "official JPEG test set",
+  "dataset_url": "https://projects.csail.mit.edu/illumination/",
+  "paper_url": "https://openaccess.thecvf.com/content_ICCV_2019/html/Murmann_A_Dataset_of_Multi-Illumination_Images_in_the_Wild_ICCV_2019_paper.html",
+  "attribution": "Lukas Murmann, Michael Gharbi, Miika Aittala, Fredo Durand",
+  "license": "CC BY (version unspecified on project page)",
+  "capture_group": "everett_kitchen6",
+  "lighting_change": "Reduce the hard hotspot on the utensils and counter while retaining reflections.",
+  "source_capture": {
+    "url": "https://data.csail.mit.edu/multilum/multi_illumination_test_mip2_jpg.zip",
+    "member": "everett_kitchen6/dir_22_mip2.jpg",
+    "light_index": 22,
+    "sha256": "b94631222b4695d192448529ac3152c9a5b5bb61f77aaa879269f2416b242b04"
+  },
+  "target_capture": {
+    "url": "https://data.csail.mit.edu/multilum/multi_illumination_test_mip2_jpg.zip",
+    "member": "everett_kitchen6/dir_9_mip2.jpg",
+    "light_index": 9,
+    "sha256": "ec0c5966ea2e2f039347a7040d04598ee7828678f70ef2460a7a53a61fc405cd"
+  },
+  "preprocessing": "Decoded the original test JPEG members to RGB PNG at their native resolution.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 1500,
+    "height": 1000,
+    "sha256": "6beb6d0e627422ab0c81d7fa85d8ba1aa43e3719ced1f3e4e56e563aa85acd27"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 1500,
+    "height": 1000,
+    "sha256": "c7b4598699e24eeeab3d012159244298b55ff5492a666506ea15b041de75c929"
+  },
+  "source_issue": "local_hotspot",
+  "source_issue_zh": "局部光斑过曝",
+  "source_issue_note_zh": "光线扎堆在台面和器皿的一小块区域。",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "extra": {
+    "title": "局部光斑过曝",
+    "source_issue": "local_hotspot",
+    "display_note": "光线扎堆在台面和器皿的一小块区域。 · MIT Multi-Illumination",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/mit_everett_kitchen6/target_image.png",
+    "preview_images": [
+      {
+        "path": "mit_everett_kitchen6/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "mit_everett_kitchen6/target_image.png",
+        "label": "实拍参考"
+      }
+    ]
+  }
+}

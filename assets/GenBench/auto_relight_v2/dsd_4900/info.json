@@ -1,0 +1,84 @@
+{
+  "id": "dsd_4900",
+  "benchmark_title": "单图自动重打光_v2",
+  "task": "single_image_auto_relighting",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight this photograph as a photographer would on location. Return one photograph. Study the subject, the existing key light, surface shapes and materials, and the character of the scene. Choose a coherent lighting setup that makes the subject read clearly, reveals its form and texture, and gives the scene a deliberate photographic mood. Make the lighting improvement visibly apparent where it helps the composition.\n\nShape the key light with a suitable direction, softness, strength, and color. Use subtle fill to open unhelpful shadows while retaining depth. Use restrained separation light or reduce distracting background illumination when appropriate. Retain intentional shadows and believable falloff. Keep highlights, shadows, and reflections consistent with the chosen light and with nearby surfaces. Keep natural light colors where they support the mood.\n\nLimit the edit to illumination and its visible effects. Preserve identity, facial expression, pose, proportions, surface colors and textures, background contents, framing, viewpoint, focus and depth of field. Preserve text and logos. Keep visible fixtures and objects in place. Retain authentic detail and use restrained adjustments when the existing light already suits the photograph.",
+  "num_inference_steps": 1,
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "has_gt": true,
+  "gt_type": "photographer_captured_reference",
+  "category": "portrait",
+  "source_issue": "mixed_spill",
+  "source_issue_zh": "主光与局部杂光冲突",
+  "target_provenance": {
+    "dataset": "Dataseeds/DataSeeds.AI-Sample-Dataset-DSD",
+    "dataset_url": "https://huggingface.co/datasets/Dataseeds/DataSeeds.AI-Sample-Dataset-DSD",
+    "split": "train",
+    "row_index": 4900,
+    "revision": "ec9d657bedb70db5f70c9d49a634ad119153b993",
+    "image_id": "0a177639-c06e-4234-a5e7-30e69c08ca3e",
+    "photo_title": "Capturing the green hills",
+    "photographer": null,
+    "photo_url": null,
+    "file_url": null,
+    "camera": "NIKON D300",
+    "license": "Apache-2.0",
+    "license_url": null,
+    "asset_cache_key": 4900,
+    "original_asset_sha256": "c56eada842ec852a04c479a95428abac885747d4b6472b305666723d0ab09ec7",
+    "expected_md5": null,
+    "processing": "EXIF orientation, RGB decoding, and LANCZOS downsampling to at most 1200 pixels on the long edge."
+  },
+  "source_construction": {
+    "kind": "synthetic_light_only",
+    "lighting_revision": "strong_light_v2",
+    "description_zh": "在主体一侧加入有色杂光，并改变该侧的照度。",
+    "selection": {
+      "row": 4900,
+      "category": "portrait",
+      "setup": "mixed_spill",
+      "side": -1,
+      "region": [
+        0.45,
+        0.54,
+        0.28,
+        0.46
+      ]
+    },
+    "segments": []
+  },
+  "source_image": {
+    "file": "source_image.png",
+    "sha256": "dfb2fcf73f3a5ad09452c47534c03fbdbccfb0054e12f89362de74810f6d7447",
+    "width": 1200,
+    "height": 797
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "sha256": "94e0037399aae887d44e22b27922ae8f7547f01819d774de740e47d6c216f425",
+    "width": 1200,
+    "height": 797
+  },
+  "extra": {
+    "title": "主光与局部杂光冲突",
+    "source_issue": "mixed_spill",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_v2/dsd_4900/target_image.png",
+    "display_note": "人像 · Capturing the green hills · 在主体一侧加入有色杂光，并改变该侧的照度。",
+    "preview_images": [
+      {
+        "path": "dsd_4900/source_image.png",
+        "label": "I_src · 布光退化"
+      },
+      {
+        "path": "dsd_4900/target_image.png",
+        "label": "I_gt · 摄影实拍"
+      }
+    ]
+  }
+}

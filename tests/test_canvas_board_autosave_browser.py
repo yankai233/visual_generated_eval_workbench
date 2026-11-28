@@ -37,10 +37,15 @@ def test_automatic_save_retries_and_survives_reload_without_manual_save():
         page = browser.new_page()
         page.route("**/api/canvas/**", route_api)
         page.goto(os.environ["WORKBENCH_BROWSER_URL"] + "/canvas#" + board_id, wait_until="networkidle")
+        status = page.locator("#saveStatus")
+        expect(status).to_have_attribute("data-save-state", "saved")
+        expect(status).to_have_css("background-color", "rgb(37, 132, 88)")
         page.get_by_role("textbox", name="第 1 行说明").fill("不点击保存也写入服务器")
-        expect(page.locator("#saveStatus")).to_have_text("自动保存失败 · 草稿已保留，正在重试…")
+        expect(status).to_have_attribute("data-save-state", "pending")
+        expect(status).to_have_css("background-color", "rgb(212, 161, 30)")
+        expect(status).to_have_text("自动保存失败 · 草稿已保留，正在重试…")
         assert json.loads(page.evaluate("key => localStorage.getItem(key)", "canvas-board-draft:" + board_id))["rows"][0]["label"] == "不点击保存也写入服务器"
-        expect(page.locator("#saveStatus")).to_have_text("已自动保存到服务器", timeout=8000)
+        expect(status).to_have_attribute("data-save-state", "saved", timeout=8000)
         assert len(requests) == 2 and board["rows"][0]["label"] == "不点击保存也写入服务器"
         page.reload(wait_until="networkidle")
         expect(page.get_by_role("textbox", name="第 1 行说明")).to_have_value("不点击保存也写入服务器")

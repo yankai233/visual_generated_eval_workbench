@@ -17,6 +17,7 @@ from src.web.canvas_board import canvas_board_router
 def test_text_styles_roundtrip_old_layouts_and_validation(tmp_path):
     old = CanvasLayout.model_validate({"title": "old", "rows": [{"label": "old", "cells": [{"caption": "old"}]}]})
     assert old.text_styles.caption.font_size == 12
+    assert old.text_styles.column_label.font_size == 12
     layout = CanvasLayout.model_validate({"title": "styled", "text_styles": {"caption": {"align": "center", "font_size": 22, "font_family": "serif"}},
         "rows": [{"label": "标题", "row_label_style": {"align": "center", "font_size": 28, "font_family": "sans"},
                   "cells": [{"kind": "text", "text": "说明", "text_style": {"align": "right", "font_size": 32, "font_family": "handwriting"}}]}]})
@@ -35,7 +36,7 @@ def test_text_styles_roundtrip_old_layouts_and_validation(tmp_path):
 def test_typography_editor_saved_layout_and_export_positions(tmp_path):
     from playwright.sync_api import sync_playwright, expect
     store = CanvasStore(tmp_path / "boards")
-    board = store.create(CanvasLayout.model_validate({"title": "Typography test", "rows": [
+    board = store.create(CanvasLayout.model_validate({"title": "Typography test", "column_labels": ["MODEL"], "rows": [
         {"label": "ROW", "cells": [{"kind": "image", "url": "/files/output/test-white.png", "caption": "CAPTION"}, {"kind": "text", "text": "BODY"}]},
         {"label": "SHORT", "cells": [{"caption": "SECOND"}]}]}))
     app = FastAPI()
@@ -53,6 +54,9 @@ def test_typography_editor_saved_layout_and_export_positions(tmp_path):
         page.route("**/files/output/test-white.png", lambda route: route.fulfill(body=buffer.getvalue(), content_type="image/png"))
         page.goto(os.environ["WORKBENCH_BROWSER_URL"] + "/canvas#" + board["id"], wait_until="networkidle")
         page.get_by_role("tab", name="单元格编辑").click()
+        page.locator("#boardTextScope").select_option("column_label")
+        page.locator("#boardTextSize").fill("16"); page.locator("#boardTextSize").press("Tab")
+        expect(page.locator("[data-column-label]").first).to_have_css("font-size", "16px")
         page.locator("#boardTextScope").select_option("caption")
         page.locator('[data-text-align="center"]').click()
         page.locator("#boardTextFont").select_option("serif")
@@ -75,22 +79,26 @@ def test_typography_editor_saved_layout_and_export_positions(tmp_path):
         page.locator("#boardTextSize").fill("24"); page.locator("#boardTextSize").press("Tab")
         expect(page.locator("#saveStatus")).to_have_text("已自动保存到服务器")
         page.reload(wait_until="networkidle")
+        expect(page.locator("[data-column-label]").first).to_have_css("font-size", "16px")
         expect(page.locator(".cell-text")).to_have_css("font-size", "24px")
         expect(page.locator(".cell-text")).to_have_css("text-align", "center")
         assert "Canvas Handwriting" in page.locator(".cell-text").evaluate("e => getComputedStyle(e).fontFamily")
         saved = store.read(board["id"])
         calls = page.evaluate("""async board => {
           const {composeBoardImage} = await import('/static/canvas-board-export.js?v=typography-contract');
-          const original = CanvasRenderingContext2D.prototype.fillText, calls = [];
-          CanvasRenderingContext2D.prototype.fillText = function(text,x,y,...args) {
+          const context = (globalThis.OffscreenCanvasRenderingContext2D || CanvasRenderingContext2D).prototype;
+          const original = context.fillText, calls = [];
+          context.fillText = function(text,x,y,...args) {
             calls.push({text,x,y,font:this.font,align:this.textAlign});
             return original.call(this,text,x,y,...args);
           };
           try { await composeBoardImage(board,{includeText:true,imageHeight:200,aspectRatio:1,gap:6}); }
-          finally { CanvasRenderingContext2D.prototype.fillText = original; }
+          finally { context.fillText = original; }
           return calls;
         }""", saved)
         by_text = {call["text"]: call for call in calls}
+        assert by_text["MODEL"]["x"] == pytest.approx(106)
+        assert "13px" in by_text["MODEL"]["font"]
         assert by_text["ROW"]["align"] == by_text["CAPTION"]["align"] == by_text["BODY"]["align"] == "center"
         assert by_text["ROW"]["x"] == pytest.approx(209)
         assert by_text["SHORT"]["x"] == pytest.approx(106)

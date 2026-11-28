@@ -10,7 +10,9 @@ from PIL import Image, ImageOps
 from src.pipelines.base import BaseGenerationPipeline, GenerationResult
 
 
-CLIENT_PATH = Path("/home/yankai/work/projects/api/image2/image2.py")
+CLIENT_PATH = Path(os.environ.get(
+    "AZURE_IMAGE2_CLIENT_PATH", Path.home() / ".local/share/visual_generated_eval_workbench/image2.py"
+)).expanduser()
 KEY_FILE = Path.home() / ".config/visual-generated-eval-workbench/azure-image2-api-key"
 QUALITIES = ("low", "medium", "high", "auto")
 

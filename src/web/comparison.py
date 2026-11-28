@@ -4,6 +4,7 @@ import hashlib
 import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from typing import Literal
 from urllib.parse import unquote
 
 from fastapi import APIRouter, HTTPException, Query, Request
@@ -23,6 +24,7 @@ IMAGE_SUFFIXES = {".png", ".jpeg", ".jpg", ".webp", ".bmp", ".gif", ".tiff", ".t
 
 class ComparisonColumn(BaseModel):
     pipeline: str = Field(min_length=1, max_length=128)
+    editing_mode: Literal["direct_prompt", "vlm_planned"] | None = None
     config_name: str | None = None
     run_id: str | None = None
 
@@ -31,7 +33,7 @@ class ComparisonView(BaseModel):
     source: str
     subset_group: str = Field(default="", max_length=256)
     subset: str = Field(default="", max_length=256)
-    columns: list[ComparisonColumn] = Field(min_length=1, max_length=8)
+    columns: list[ComparisonColumn] = Field(min_length=1, max_length=16)
     sample_ids: list[str] = Field(default_factory=list, max_length=10000)
     query: str = Field(default="", max_length=1000)
     only_common: bool = False

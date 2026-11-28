@@ -82,7 +82,11 @@ def test_canvas_api_asset_variants_and_input_output_selection(tmp_path: Path):
         assert client.put(path, json={**board, "title": "edited"}).status_code == 200
         assert client.put(path, json=board).status_code == 409
         assert client.get(path).json()["title"] == "edited"
-        assert client.delete(path, params={"revision": 2}).status_code == 200
+        next_board = client.post("/api/canvas/boards", json={"title": "next", "rows": []}).json()
+        deleted = client.delete(path, params={"revision": 2})
+        assert deleted.status_code == 200
+        assert deleted.json()["boards"][0]["id"] == next_board["id"]
+        assert deleted.json()["next_board"] == next_board
         assert image.is_file()
         assert len(list(root.glob("*/*/*/result.json"))) == 3
 

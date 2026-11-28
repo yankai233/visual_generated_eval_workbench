@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>结果对比</title>
     <link rel="stylesheet" href="/static/styles.css?v=20261019-6" />
-    <link rel="stylesheet" href="/static/canvas-board.css?v=10" />
+    <link rel="stylesheet" href="/static/canvas-board.css?v=16" />
     <link rel="stylesheet" href="/static/canvas-fonts.css?v=1" />
-    <link rel="stylesheet" href="/static/benchmark-folders.css?v=1" />
-    <link rel="stylesheet" href="/static/compare.css?v=15" />
+    <link rel="stylesheet" href="/static/benchmark-folders.css?v=2" />
+    <link rel="stylesheet" href="/static/compare.css?v=19" />
     <link rel="stylesheet" href="/static/auxiliary-window.css?v=3" />
   </head>
   <body>
@@ -16,6 +16,7 @@
       <h1>结果对比</h1>
       <nav class="compare-toolbar">
         <button id="evaluationBtn" type="button" class="secondary-button" aria-haspopup="dialog">评估指标</button>
+        <a id="lightingProbeReport" class="secondary-button hidden" href="/files/output/matrix/auto_relight_test_v1/20261126-auto-relight-test-v1/index.html">逐项布光诊断</a>
         <button class="secondary-button" type="button" data-auxiliary-trigger>辅助工具</button>
         <a class="secondary-button" href="/canvas">Canvas</a>
         <a class="secondary-button" href="/outpainting-compare">扩图对比</a>
@@ -61,7 +62,7 @@
         </div>
       </section>
       <p id="compareError" class="inline-error hidden" role="alert"></p>
-      <section id="matrixViewport" class="matrix-viewport panel" aria-label="结果对比表"><div class="compare-empty">加载中…</div></section>
+      <section id="matrixViewport" class="matrix-viewport panel" aria-label="结果对比表" tabindex="0"><div class="compare-empty">加载中…</div></section>
       <nav class="compare-pagination"><button id="prevPageBtn" class="secondary-button">上一页</button><span id="pageLabel">1 / 1</span><button id="nextPageBtn" class="secondary-button">下一页</button></nav>
     </main>
     <dialog id="samplesDialog" class="yaml-dialog">
@@ -100,6 +101,6 @@
       </form>
     </dialog>
     <dialog id="imageDialog" class="image-dialog"><button id="closeImageBtn" class="image-close" aria-label="关闭">×</button><img id="largeImage" alt="图像预览" /></dialog>
-    <script type="module" src="/static/compare.js?v=22"></script>
+    <script type="module" src="/static/compare.js?v=47"></script>
   </body>
 </html>

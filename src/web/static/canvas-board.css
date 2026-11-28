@@ -9,7 +9,8 @@
 .board-toolbar { margin: 0 26px 18px; background: white; border: 1px solid var(--line); padding: 12px; border-radius: 12px; }
 .board-toolbar select { width: 190px; }
 .board-toolbar input { flex: 1; min-width: 150px; max-width: 360px; }
-#saveStatus { font-size: 12px; color: var(--muted); margin-left: auto; }
+#saveStatus { width: 10px; height: 10px; flex: 0 0 10px; margin-left: auto; border-radius: 50%; background: #d4a11e; }
+#saveStatus[data-save-state="saved"] { background: #258458; }
 #boardError { margin: 0 26px 14px; white-space: pre-wrap; }
 .board-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 18px; padding: 0 26px 26px; max-width: none; margin: 0; }
 .asset-library { padding: 14px; align-self: start; position: sticky; top: 12px; max-height: calc(100vh - 30px); overflow: auto; }
@@ -44,7 +45,9 @@
 #boardRows { padding: 8px 12px 12px 42px; min-width: 100%; width: max-content; --cell-width: 240px; --board-cell-gap: 4px; }
 .board-column-ruler { display: flex; gap: var(--board-cell-gap); margin-bottom: 4px; }
 .board-axis-button { height: 23px; padding: 0; border: 1px solid #d4e1d8; border-radius: 5px; font-size: 11px; color: var(--muted); background: #f7faf8; cursor: pointer; }
-.board-column-ruler button { width: var(--cell-width); }
+.board-column-heading { display: flex; align-items: center; gap: 4px; flex: 0 0 var(--cell-width); }
+.board-column-heading .board-axis-button { flex: 0 0 24px; }
+.board-column-heading input { min-width: 0; flex: 1; height: max(25px, 1.55em); padding: 2px 6px; font-weight: 600; }
 .board-axis-button:hover, .board-axis-button[aria-pressed=true] { color: #28533d; background: #dceee2; border-color: #93b9a2; }
 .board-row { position: relative; margin-bottom: 8px; }
 .board-row-axis { position: absolute; top: 2px; left: -29px; width: 23px; }
@@ -79,6 +82,8 @@
 .cell-caption { width: 100%; border: 0; border-top: 1px solid #eef1ef; padding: 9px; font-size: 12px; border-radius: 0; background: white; }
 .cell-visual:has(.cell-text) { background: #fffcf0; }
 .cell-text { width: 100%; max-height: 100%; field-sizing: content; border: 0; background: transparent; border-radius: 0; resize: none; padding: 16px; font-size: 16px; line-height: 1.7; }
+.cell-markdown { width: 100%; max-height: 100%; padding: 16px; overflow: auto; cursor: text; }
+.cell-markdown[hidden], .cell-text[hidden] { display: none; }
 .cell-source { color: var(--muted); font-size: 10px; padding: 0 9px 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .row-add-cell { width: 48px; min-width: 48px; align-self: stretch; border: 1px dashed #b8c8be; border-radius: 10px; background: #ffffff66; color: #688675; font-size: 24px; }
 .row-add-cell:hover { background: white; }
@@ -96,10 +101,16 @@
 #boardExportSize { color: #28533d; white-space: nowrap; font-size: 13px; }
 .export-options { margin: 16px 0; }
 .export-options label { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.export-options label[hidden] { display: none; }
 .export-options select { width: auto; padding: 8px; }
 .export-options input[type=checkbox] { width: auto; }
 .export-preview { min-height: 120px; max-height: 58vh; overflow: auto; background: #f0f3f1; border-radius: 8px; padding: 12px; margin-bottom: 16px; text-align: center; }
-.export-preview img { max-width: 100%; display: block; margin: auto; height: auto; }
+.export-preview canvas { max-width: 100%; display: block; margin: auto; height: auto; }
+.export-preview canvas[hidden] { display: none; }
+.export-table-preview { text-align: left; }
+.export-table-preview .comparison-table th { font-size: calc(16px * var(--table-text-scale, 1)); }
+.export-table-preview .sample-prompt, .export-table-preview .cell-details { font-size: calc(12px * var(--table-text-scale, 1)); }
+.export-table-preview .cell-details { margin-block-start: 8px; }
 .export-preview-sheet { position: relative; width: fit-content; max-width: 100%; margin: auto; }
 #boardExportTextEditors { position: absolute; inset: 0; pointer-events: none; }
 .export-text-slot { position: absolute; display: flex; align-items: center; padding: 0 0.4%; pointer-events: auto; }

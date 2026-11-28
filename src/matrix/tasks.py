@@ -8,6 +8,7 @@ class EvaluationTask:
     label: str
     benchmarks: dict[str, str]  # Dataset directory -> display label, first is the default
     metrics: tuple[str, ...]
+    recorded_metrics: tuple[str, ...] = ()
 
 
 # Each column describes the raw score. Hist-M is stored as a fraction.
@@ -29,16 +30,21 @@ METRICS = {
     "td": ("TD ↓", 3),
     "gmsd": ("GMSD ↓", 3),
     "gmsd_target": ("GMSD 对目标图 ↓", 3),
+    "api_wait_seconds": ("单张生成等待（秒） ↓", 2),
 }
 
 TASKS = {
     "benchmark:auto_relight_s": EvaluationTask(
         label="单图自动重打光",
-        benchmarks={"auto_relight_s": "auto_relight_s"},
+        benchmarks={
+            "auto_relight_s": "auto_relight_s",
+            "auto_relight_test_prompt": "auto_relight_test_prompt",
+        },
         metrics=(
             "musiq", "liqe", "nima", "laion", "q_align",
             "l1", "psnr", "ssim", "lpips", "dists", "dino", "clip", "hist_m", "fid",
             "td", "gmsd",
         ),
+        recorded_metrics=("api_wait_seconds",),
     ),
 }

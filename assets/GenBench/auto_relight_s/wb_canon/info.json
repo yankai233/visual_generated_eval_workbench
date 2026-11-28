@@ -1,0 +1,77 @@
+{
+  "id": "wb_canon",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "camera_calibrated_render",
+  "target_role": "one_image_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "outdoor",
+  "dataset": "Rendered White Balance",
+  "dataset_url": "https://yorkucvil.github.io/projects/public_html/sRGB_WB_correction/dataset.html",
+  "capture_group": "wb_canon",
+  "license": "Academic fair use per the dataset page.",
+  "source_issue": "white_balance_error",
+  "source_issue_zh": "整体白平衡偏色",
+  "source_issue_note_zh": "庭院照片有明显蓝青色偏移。",
+  "source_capture": {
+    "url": "https://raw.githubusercontent.com/mahmoudnafifi/WB_sRGB/master/examples_from_datasets/RenderedWB_Set1/input/Canon1DsMkIII_0087_F_P.png",
+    "sha256": "85c577018c43a06f40a8d2b034d703a1d130488bdb50d879c64f0c9fb3d9e8f3",
+    "size": [
+      749,
+      1124
+    ]
+  },
+  "target_capture": {
+    "url": "https://raw.githubusercontent.com/mahmoudnafifi/WB_sRGB/master/examples_from_datasets/RenderedWB_Set1/groundtruth/Canon1DsMkIII_0087_G_AS.png",
+    "sha256": "af5cd34c3e9d8ccf64ac4679d71d90cf39f32a277f4980680587373d61cca512",
+    "size": [
+      749,
+      1124
+    ]
+  },
+  "preprocessing": "Decoded to RGB PNG. Images with a longest edge above 1536 px were resized with Lanczos.",
+  "crop_xyxy": [
+    0,
+    0,
+    749,
+    821
+  ],
+  "review_note": "Authors’ original same-photo white-balance reference.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 749,
+    "height": 821,
+    "sha256": "efa24533440f31973306ff8cb9b4e4e502fa2452a13a4b211427912080d9d50c"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 749,
+    "height": 821,
+    "sha256": "cc16a3e2249e139c21c5fa0c83b797d0054150fea3acf3cc81165955e809ae6d"
+  },
+  "attribution": "Mahmoud Afifi and collaborators",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "extra": {
+    "title": "整体白平衡偏色",
+    "source_issue": "white_balance_error",
+    "display_note": "庭院照片有明显蓝青色偏移。 · Rendered White Balance",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/wb_canon/target_image.png",
+    "preview_images": [
+      {
+        "path": "wb_canon/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "wb_canon/target_image.png",
+        "label": "相机标定参考"
+      }
+    ]
+  }
+}

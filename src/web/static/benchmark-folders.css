@@ -6,6 +6,7 @@
   cursor: pointer; list-style: none; font-size: 12px;
 }
 .benchmark-folder > summary::-webkit-details-marker { display: none; }
+.benchmark-folder > summary:focus-visible { outline: 2px solid #397c58; outline-offset: 2px; }
 .benchmark-folder > summary::before {
   content: ""; width: 5px; height: 5px; border-right: 1.5px solid #527260;
   border-bottom: 1.5px solid #527260; transform: rotate(-45deg);

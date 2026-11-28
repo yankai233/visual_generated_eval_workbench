@@ -1,4 +1,4 @@
-model_path: /home/yankai/work/data/models/basemodel/Gen/flux-3-image-klein-base
+model_path: /home/xianxiaole/Code/yankai/projects/Data/Model/FLUX/FLUX.3-image-klein-base
 torch_dtype: bfloat16
 component_dtypes:
   vae: float32

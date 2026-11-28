@@ -21,7 +21,7 @@ class _VeraRetouchBridge(ExternalOutpaintingPipeline):
     default_num_inference_steps = 1
     required_directories = ("checkpoint",)
     bridge_script = Path(
-        "/home/yankai/work/projects/relighting/src/VeraRetouch/scripts/workbench_worker.py"
+        "/home/xianxiaole/Code/yankai/projects/pythonlearn/Image-Generate-Filed/relighting/src/VeraRetouch/scripts/workbench_worker.py"
     )
     bridge_stderr = None
 

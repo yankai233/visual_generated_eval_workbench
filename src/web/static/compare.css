@@ -37,6 +37,7 @@
 .method-columns { display: flex; gap: 10px; overflow-x: auto; padding: 15px 0; }
 .method-column { min-width: 240px; max-width: 310px; flex: 1; border: 1px solid var(--line); border-radius: 12px; padding: 11px; display: grid; gap: 7px; background: #fbfdfc; }
 .method-column header { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.method-position { display: flex; align-items: center; gap: 4px; }
 .method-column header button { border: 0; background: transparent; color: var(--muted); font-size: 20px; padding: 0 5px; }
 .method-column select { font-size: 12px; padding: 8px; }
 .view-toolbar { --control-height: 36px; gap: 8px 12px; padding: 8px 10px; border: 1px solid #e5eee8; border-radius: 13px; background: #f5f9f6; font-size: 13px; }
@@ -52,7 +53,7 @@
 .view-toggle:has(input:checked) { border-color: #b9d6c4; background: #e9f4ed; color: #29543c; }
 .view-toggle input { width: 14px; height: 14px; margin: 0; accent-color: #337c54; }
 .view-toolbar #rowCount { color: var(--muted); margin-inline-start: auto; padding-inline: 3px; white-space: nowrap; }
-.matrix-viewport { width: fit-content; max-width: 100%; overflow: auto; max-height: 75vh; border-radius: 16px; }
+.matrix-viewport { width: fit-content; max-width: 100%; overflow: auto; overscroll-behavior-inline: contain; max-height: 75vh; border-radius: 16px; }
 .comparison-table { --sample-width: 220px; --method-width: 280px; table-layout: fixed; border-collapse: separate; border-spacing: 0; width: calc(var(--sample-width) + var(--method-width) * var(--method-count, 1)); }
 .comparison-table .sample-table-col { width: var(--sample-width); }
 .comparison-table .method-table-col { width: var(--method-width); }
@@ -67,9 +68,9 @@
 .compare-copy-selector[aria-pressed=true]::after { content: "✓"; display: block; font-size: 11px; line-height: 12px; }
 .sample-label-line { display: flex; align-items: center; gap: 6px; }
 .comparison-table tr.copy-row-selected td, .comparison-table td.copy-column-selected, .comparison-table th.copy-column-selected { background: #edf7f0; }
-.column-heading .column-drag-handle { cursor: grab; touch-action: none; font-size: 17px; line-height: 1; color: var(--muted); }
+.column-heading .column-drag-handle, .method-position .column-drag-handle { cursor: grab; touch-action: none; font-size: 17px; line-height: 1; color: var(--muted); }
 .is-dragging-column, .is-dragging-column .column-drag-handle { cursor: grabbing; user-select: none; }
-.comparison-table .column-dragging { background: #dcebe1; }
+.comparison-table .column-dragging, .method-columns .column-dragging { background: #dcebe1; }
 .column-drop-before { box-shadow: inset 3px 0 #468766; }
 .column-drop-after { box-shadow: inset -3px 0 #468766; }
 .column-title-form { width: 100%; }
@@ -97,6 +98,8 @@
 .cell-image-button img { width: 100%; height: auto; display: block; aspect-ratio: 1; object-fit: contain; }
 .cell-controls { display: flex; gap: 5px; margin: 8px 0; }
 .cell-controls select { font-size: 11px; padding: 6px; min-width: 0; flex: 1; }
+.editing-mode-tag { align-self: center; padding: 3px 6px; border-radius: 5px; background: #e9f3ec; color: #315c45; font-size: 11px; white-space: nowrap; }
+.editing-mode-tag[data-editing-mode="vlm_planned"] { background: #eeeaf8; color: #5b427e; }
 .cell-details { font-size: 12px; color: var(--muted); max-width: 330px; }
 .cell-details summary { cursor: pointer; }
 .cell-details p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }

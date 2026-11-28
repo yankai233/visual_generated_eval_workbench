@@ -4,7 +4,8 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Canvas · 自由对比画布</title>
   <link rel="stylesheet" href="/static/styles.css?v=20261112-samples-page-1" />
-  <link rel="stylesheet" href="/static/canvas-board.css?v=10" />
+  <link rel="stylesheet" href="/static/canvas-board.css?v=16" />
+  <link rel="stylesheet" href="/static/canvas-board-markdown.css?v=1" />
   <link rel="stylesheet" href="/static/canvas-fonts.css?v=1" />
 </head>
 <body class="canvas-board-page">
@@ -17,7 +18,7 @@
     <button id="copyBoardBtn" class="secondary-button">另存为副本</button>
     <button id="exportBoardBtn" class="primary-button compact">导出画布</button>
     <button id="deleteBoardBtn" class="text-button">删除画布</button>
-    <span id="saveStatus" role="status">加载中…</span>
+    <span id="saveStatus" role="status" data-save-state="pending" title="加载中…"><span class="visually-hidden">加载中…</span></span>
   </section>
   <p id="boardError" class="inline-error hidden" role="alert"></p>
   <main class="board-layout">
@@ -49,6 +50,8 @@
             <button type="button" data-command="column-insert-before">左边添加列</button>
             <button type="button" data-command="column-insert-after">右边添加列</button>
             <button type="button" data-command="column-remove">删除列</button>
+            <button id="addColumnLabelBtn" type="button" disabled>添加列名</button>
+            <button id="removeColumnLabelBtn" type="button" disabled>删除列名</button>
           </div>
           <div class="board-tool-group" aria-label="整行整列移动">
             <button type="button" data-group-move="up" disabled>整行上移</button>
@@ -69,7 +72,7 @@
             <button id="pasteCanvasBtn" type="button" title="粘贴从结果对比复制的行列">粘贴行列</button>
           </div>
           <div class="board-text-toolbar" role="group" aria-label="文字样式">
-            <select id="boardTextScope" aria-label="文字样式范围"><option value="caption">全部图片说明</option><option value="row_label">全部行标题</option><option value="text">全部文字格子</option><option value="selected">当前文字</option></select>
+            <select id="boardTextScope" aria-label="文字样式范围"><option value="caption">全部图片说明</option><option value="row_label">全部行标题</option><option value="column_label">全部列名</option><option value="text">全部文字格子</option><option value="selected">当前文字</option></select>
             <select id="boardTextFont" aria-label="文字字体"></select>
             <label>字号 <input id="boardTextSize" type="number" min="8" max="72" step="1" value="12" aria-label="文字字号" /></label>
             <div class="board-text-align" role="group" aria-label="文字对齐"><button type="button" data-text-align="left" aria-label="文字左对齐" aria-pressed="false">左对齐</button><button type="button" data-text-align="center" aria-label="文字居中" aria-pressed="true">居中</button><button type="button" data-text-align="right" aria-label="文字右对齐" aria-pressed="false">右对齐</button></div>
@@ -98,6 +101,6 @@
       <div class="dialog-actions"><button id="resetBoardShortcutsBtn" type="button" class="secondary-button">恢复默认</button><button class="primary-button">完成</button></div>
     </form>
   </dialog>
-  <script type="module" src="/static/canvas-board.js?v=18"></script>
+  <script type="module" src="/static/canvas-board.js?v=30"></script>
 </body>
 </html>

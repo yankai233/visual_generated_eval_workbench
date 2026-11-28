@@ -1,5 +1,6 @@
 export function toggleSelection(selection, axis, value, multiple) {
-  const values = new Set(multiple && selection?.axis === axis ? selection.values : []);
+  const sameAxis = selection?.axis === axis;
+  const values = new Set(sameAxis && (multiple || selection.values.has(value)) ? selection.values : []);
   if (values.has(value)) values.delete(value);
   else values.add(value);
   return values.size ? { axis, values } : null;

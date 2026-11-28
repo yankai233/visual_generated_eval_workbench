@@ -1,0 +1,28 @@
+{
+  "id": "21-property-coverage",
+  "task_type": "TI2I",
+  "input_images": [
+    "source_image.png"
+  ],
+  "model_input": "source_image.png",
+  "prompt": "Add light with tight coverage on the face only, holding the hair, shoulders, and background unchanged. Preserve the original subject, pose, camera angle, framing, and scene content. Return one edited photograph.",
+  "width": 256,
+  "height": 256,
+  "has_gt": false,
+  "source_issue": "coverage",
+  "source_issue_zh": "作用范围",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 256,
+    "height": 256,
+    "sha256": "c67463337930ce4c7daee3202f41579bc70448e97273e440e95e26ea35418080"
+  },
+  "extra": {
+    "title": "作用范围 · Light coverage",
+    "probe_family": "光照属性",
+    "probe_name": "Light coverage",
+    "source_case": "portrait_9156-004",
+    "visual_checks_zh": "脸部清楚提亮，发丝、肩部和背景基本维持，没有明显溢光。",
+    "display_note": "光照属性 · 脸部清楚提亮，发丝、肩部和背景基本维持，没有明显溢光。"
+  }
+}

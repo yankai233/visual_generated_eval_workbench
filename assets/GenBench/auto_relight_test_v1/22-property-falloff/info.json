@@ -1,0 +1,28 @@
+{
+  "id": "22-property-falloff",
+  "task_type": "TI2I",
+  "input_images": [
+    "source_image.png"
+  ],
+  "model_input": "source_image.png",
+  "prompt": "Create faster light falloff from the near front of the cup toward its farther left side. Preserve the original subject, pose, camera angle, framing, and scene content. Return one edited photograph.",
+  "width": 984,
+  "height": 1024,
+  "has_gt": false,
+  "source_issue": "falloff",
+  "source_issue_zh": "光线衰减",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 984,
+    "height": 1024,
+    "sha256": "e0f08b5bef5c79b4c80e3e34eafaf4f314a5518daf64bec63ecad6550bed4d1c"
+  },
+  "extra": {
+    "title": "光线衰减 · Light falloff",
+    "probe_family": "光照属性",
+    "probe_name": "Light falloff",
+    "source_case": "open_obj_13_ceramic_cup",
+    "visual_checks_zh": "靠近镜头的右侧白色正面保持亮度；向左侧较远面有较快且连续的变暗。",
+    "display_note": "光照属性 · 靠近镜头的右侧白色正面保持亮度；向左侧较远面有较快且连续的变暗。"
+  }
+}

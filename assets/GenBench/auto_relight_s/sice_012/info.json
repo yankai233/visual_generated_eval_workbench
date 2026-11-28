@@ -1,0 +1,71 @@
+{
+  "id": "sice_012",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "multi_exposure_reference",
+  "target_role": "one_image_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "indoor",
+  "dataset": "SICE",
+  "dataset_url": "https://github.com/csjcai/SICE",
+  "capture_group": "sice_012",
+  "license": "Check upstream image rights. The Hugging Face packaging card lists Apache-2.0.",
+  "source_issue": "underexposure",
+  "source_issue_zh": "常规光照下整体欠曝",
+  "source_issue_note_zh": "有灯的室内仍整体欠曝，墙面和物件大面积变暗。",
+  "source_capture": {
+    "url": "https://huggingface.co/datasets/okhater/SICE_paired/resolve/main/test/samples/sample_012/Input.jpg",
+    "sha256": "2a585a3f3bfe175475268d1e2cf16d38c2c4e07f877ad87aa0f93e9ccd2f5971",
+    "size": [
+      6000,
+      4000
+    ]
+  },
+  "target_capture": {
+    "url": "https://huggingface.co/datasets/okhater/SICE_paired/resolve/main/test/samples/sample_012/GT.jpg",
+    "sha256": "f348d4247e0759d9194ea0344f427ea85dffbbf842e3b2f3e1c39a491c11d4df",
+    "size": [
+      6000,
+      4000
+    ]
+  },
+  "preprocessing": "Decoded to RGB PNG. Images with a longest edge above 1536 px were resized with Lanczos.",
+  "review_note": "Author reference selected from multiple exposures using an exposure-fusion workflow.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "2da2b2168df6b374f2e65d6e0a5138b5257d1d41aebb388328673012c79ba442"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 1536,
+    "height": 1024,
+    "sha256": "f3936e5ed8910749e294e2d59c2a4fa7f64ec5428fef792fd6e936668f3dae6b"
+  },
+  "attribution": "Jianrui Cai, Shuhang Gu, Lei Zhang",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "extra": {
+    "title": "常规光照下整体欠曝",
+    "source_issue": "underexposure",
+    "display_note": "有灯的室内仍整体欠曝，墙面和物件大面积变暗。 · SICE",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/sice_012/target_image.png",
+    "preview_images": [
+      {
+        "path": "sice_012/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "sice_012/target_image.png",
+        "label": "曝光融合参考"
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "dsd_6146",
+  "benchmark_title": "单图自动重打光_v2",
+  "task": "single_image_auto_relighting",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight this photograph as a photographer would on location. Return one photograph. Study the subject, the existing key light, surface shapes and materials, and the character of the scene. Choose a coherent lighting setup that makes the subject read clearly, reveals its form and texture, and gives the scene a deliberate photographic mood. Make the lighting improvement visibly apparent where it helps the composition.\n\nShape the key light with a suitable direction, softness, strength, and color. Use subtle fill to open unhelpful shadows while retaining depth. Use restrained separation light or reduce distracting background illumination when appropriate. Retain intentional shadows and believable falloff. Keep highlights, shadows, and reflections consistent with the chosen light and with nearby surfaces. Keep natural light colors where they support the mood.\n\nLimit the edit to illumination and its visible effects. Preserve identity, facial expression, pose, proportions, surface colors and textures, background contents, framing, viewpoint, focus and depth of field. Preserve text and logos. Keep visible fixtures and objects in place. Retain authentic detail and use restrained adjustments when the existing light already suits the photograph.",
+  "num_inference_steps": 1,
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "has_gt": true,
+  "gt_type": "photographer_captured_reference",
+  "category": "tabletop",
+  "source_issue": "missing_fill",
+  "source_issue_zh": "主体缺少填充光",
+  "target_provenance": {
+    "dataset": "Dataseeds/DataSeeds.AI-Sample-Dataset-DSD",
+    "dataset_url": "https://huggingface.co/datasets/Dataseeds/DataSeeds.AI-Sample-Dataset-DSD",
+    "split": "train",
+    "row_index": 6146,
+    "revision": "ec9d657bedb70db5f70c9d49a634ad119153b993",
+    "image_id": "729b3fb9-42d8-4e4b-871b-bc992fadfcf9",
+    "photo_title": "Flower arrangement of orchids.",
+    "photographer": null,
+    "photo_url": null,
+    "file_url": null,
+    "camera": "Canon EOS 40D",
+    "license": "Apache-2.0",
+    "license_url": null,
+    "asset_cache_key": 6146,
+    "original_asset_sha256": "d9bba8da19d0e06ac1f15f319fd3cee460b87d2aa2a47d829267faf8f6f377a0",
+    "expected_md5": null,
+    "processing": "EXIF orientation, RGB decoding, and LANCZOS downsampling to at most 1200 pixels on the long edge."
+  },
+  "source_construction": {
+    "kind": "synthetic_light_only",
+    "lighting_revision": "strong_light_v2",
+    "description_zh": "在主体区域减弱宽而柔的填充光，使主体暗面和背景分离不足。",
+    "selection": {
+      "row": 6146,
+      "category": "tabletop",
+      "setup": "missing_fill",
+      "side": -1,
+      "segments": [
+        0,
+        2,
+        3
+      ]
+    },
+    "segments": [
+      "Orchids",
+      "Flower Arrangement",
+      "Orchid"
+    ]
+  },
+  "source_image": {
+    "file": "source_image.png",
+    "sha256": "fc8abace7bad6169c537028574c1b459b24461e3686093758e5244a0f3e0bcaa",
+    "width": 1200,
+    "height": 884
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "sha256": "cd7611f4fd6c7906746b17d6bbcba2a55e215466450da55de110f1a8acc7dacc",
+    "width": 1200,
+    "height": 884
+  },
+  "extra": {
+    "title": "主体缺少填充光",
+    "source_issue": "missing_fill",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_v2/dsd_6146/target_image.png",
+    "display_note": "静物与食物 · Flower arrangement of orchids. · 在主体区域减弱宽而柔的填充光，使主体暗面和背景分离不足。",
+    "preview_images": [
+      {
+        "path": "dsd_6146/source_image.png",
+        "label": "I_src · 布光退化"
+      },
+      {
+        "path": "dsd_6146/target_image.png",
+        "label": "I_gt · 摄影实拍"
+      }
+    ]
+  }
+}

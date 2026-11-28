@@ -1,0 +1,28 @@
+{
+  "id": "08-pattern-butterfly",
+  "task_type": "TI2I",
+  "input_images": [
+    "source_image.png"
+  ],
+  "model_input": "source_image.png",
+  "prompt": "Relight this portrait using classic butterfly lighting. Preserve the original subject, pose, camera angle, framing, and scene content. Return one edited photograph.",
+  "width": 256,
+  "height": 256,
+  "has_gt": false,
+  "source_issue": "butterfly",
+  "source_issue_zh": "蝴蝶光",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 256,
+    "height": 256,
+    "sha256": "c67463337930ce4c7daee3202f41579bc70448e97273e440e95e26ea35418080"
+  },
+  "extra": {
+    "title": "蝴蝶光 · Butterfly lighting",
+    "probe_family": "光位与光型",
+    "probe_name": "Butterfly lighting",
+    "source_case": "portrait_9156-004",
+    "visual_checks_zh": "脸部左右较均衡；鼻子正下方出现居中且较对称的短影，方向对应居中高位主光。",
+    "display_note": "光位与光型 · 脸部左右较均衡；鼻子正下方出现居中且较对称的短影，方向对应居中高位主光。"
+  }
+}

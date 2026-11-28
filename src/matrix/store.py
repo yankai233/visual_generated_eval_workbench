@@ -91,11 +91,17 @@ def evaluation_results(root: Path, task_id: str, benchmark: str) -> dict:
             continue
         run, fingerprint, counts = snapshot
         scores = {name: read_scores(directory / f"{name}.json", name, fingerprint, counts) for name in task.metrics}
+        recorded = []
+        for name in task.recorded_metrics:
+            values = read_scores(directory / f"{name}.json", name, fingerprint, counts)
+            if values.keys() == counts.keys():
+                scores[name] = values
+                recorded.append({"id": name, "label": METRICS[name][0], "digits": METRICS[name][1]})
         rows = []
         for model in sorted(counts):
             values = {name: values[model] for name, values in scores.items() if model in values}
             if values:
                 rows.append({"pipeline": model, "sample_count": counts[model], "scores": values})
         if rows:
-            return {**response, "run": run, "rows": rows}
+            return {"metrics": [*metrics, *recorded], "run": run, "rows": rows}
     return response

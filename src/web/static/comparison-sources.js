@@ -1,4 +1,4 @@
-import { buildBenchmarkFolders } from "./benchmark-folders.js?v=2";
+import { buildBenchmarkFolders } from "./benchmark-folders.js?v=6";
 
 export function mountComparisonSources(root, selectSource, escapeHtml) {
   const trigger = root.querySelector("#sourcePickerButton");

@@ -7,7 +7,7 @@ import re
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 from urllib.parse import unquote, urlsplit
 from uuid import uuid4
 
@@ -28,6 +28,7 @@ class CanvasTextStyle(BaseModel):
 
 class CanvasTextStyles(BaseModel):
     row_label: CanvasTextStyle = Field(default_factory=lambda: CanvasTextStyle(align="center"))
+    column_label: CanvasTextStyle = Field(default_factory=lambda: CanvasTextStyle(align="center"))
     caption: CanvasTextStyle = Field(default_factory=lambda: CanvasTextStyle(align="center"))
     text: CanvasTextStyle = Field(default_factory=lambda: CanvasTextStyle(align="center", font_size=16))
 
@@ -81,6 +82,7 @@ class CanvasLayout(BaseModel):
     title: str = Field(default="未命名 Canvas", min_length=1, max_length=120)
     cell_width: int = Field(default=240, ge=160, le=480)
     text_styles: CanvasTextStyles = Field(default_factory=CanvasTextStyles)
+    column_labels: list[Annotated[str, Field(max_length=120)]] = Field(default_factory=list, max_length=40)
     rows: list[CanvasRow] = Field(default_factory=list, max_length=60)
 
     @model_validator(mode="after")
@@ -124,7 +126,10 @@ class CanvasStore:
         for path in self.root.glob("*.json"):
             if not re.fullmatch(r"[a-f0-9]{32}", path.stem) or path.is_symlink():
                 continue
-            board = self.read(path.stem)
+            try:
+                board = self.read(path.stem)
+            except FileNotFoundError:
+                continue
             boards.append({key: board[key] for key in ("id", "title", "updated_at", "revision")})
         return sorted(boards, key=lambda board: board["updated_at"], reverse=True)
 
@@ -145,8 +150,11 @@ class CanvasStore:
             atomic_json(self._path(board_id), board)
             return board
 
-    def delete(self, board_id: str, revision: int):
+    def delete(self, board_id: str, revision: int) -> dict:
         with self._locked():
             if self.read(board_id)["revision"] != revision:
                 raise CanvasConflict("该 Canvas 已更新，请重新打开后再删除")
             self._path(board_id).unlink()
+            boards = self.list_boards()
+            next_board = self.read(boards[0]["id"]) if boards else None
+            return {"ok": True, "boards": boards, "next_board": next_board}

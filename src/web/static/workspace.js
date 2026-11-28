@@ -1,4 +1,4 @@
-import { mountBenchmarkPicker } from "./benchmark-picker.js?v=14";
+import { mountBenchmarkPicker } from "./benchmark-picker.js?v=16";
 import { mountResultViewer } from "./result-viewer.js?v=1";
 import { mountBenchmarkImageViewer } from "./benchmark-image-viewer.js?v=3";
 import { mountCanvasEditor } from "./canvas-editor.js?v=3";

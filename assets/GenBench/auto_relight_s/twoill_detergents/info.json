@@ -1,0 +1,71 @@
+{
+  "id": "twoill_detergents",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "measured_illuminant_correction",
+  "target_role": "one_image_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "indoor",
+  "dataset": "Two-Illuminant Dataset with Computed Ground Truth",
+  "dataset_split": "realworld",
+  "dataset_url": "https://www5.informatik.uni-erlangen.de/research/data/two-illuminant-dataset-with-computed-ground-truth/index.html",
+  "paper_url": "https://doi.org/10.1109/TIP.2013.2286327",
+  "license": "Dataset page requires citation. Separate redistribution terms are unstated.",
+  "attribution": "Shida Beigpour, Christian Riess, Joost van de Weijer, Elli Angelopoulou",
+  "capture_group": "detergents",
+  "source_issue": "mixed_color_temperature",
+  "source_issue_zh": "不同区域的光源颜色冲突",
+  "source_issue_note_zh": "左侧瓶子被局部绿光染色，右侧照明色调不同，整体白平衡难以同时校正。",
+  "lighting_change": "Correct local color casts using the published spatial illuminant ground truth.",
+  "preprocessing": "Decode the real-world linear RGB image. Invert the author-provided per-pixel RGB illuminant gains and preserve each pixel’s luminance. Apply the same exposure scale and sRGB conversion to both images.",
+  "source_capture": {
+    "url": "https://www5.informatik.uni-erlangen.de/fileadmin/research/datasets/color_and_reflectance/benchmark_mirf.tar.gz",
+    "member": "benchmark_mirf/realworld/img/detergents.png",
+    "sha256": "0272ef750f74333ff07183442a0584d1ae5a0671ad0f3d15e4e5fddc71ca9b55"
+  },
+  "target_capture": {
+    "url": "https://www5.informatik.uni-erlangen.de/fileadmin/research/datasets/color_and_reflectance/benchmark_mirf.tar.gz",
+    "member": "benchmark_mirf/realworld/groundtruth/detergents.png",
+    "sha256": "4f88a0c06916be91f907c3e88d5356a9b0a04de1ec1ea2833df505d5a439e870",
+    "asset_role": "per_pixel_RGB_illuminant_ground_truth"
+  },
+  "shared_exposure_scale": 0.008583920343063418,
+  "illuminant_map_coverage": 0.9850920119556936,
+  "review_note": "Target image rendered from captured source and the authors’ estimated illumination map. Real-world map accuracy is approximate according to the dataset page.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 452,
+    "height": 302,
+    "sha256": "86fe24ca5dae1b327c4549b8f648d6c5fba16da204fdfab98cf303a6b22fc0a1"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 452,
+    "height": 302,
+    "sha256": "75aae5ace9c113fcb57ba462802d259a02f74b49c7eb44589e6c3b17fca11418"
+  },
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "extra": {
+    "title": "不同区域的光源颜色冲突",
+    "source_issue": "mixed_color_temperature",
+    "display_note": "左侧瓶子被局部绿光染色，右侧照明色调不同，整体白平衡难以同时校正。 · Two-Illuminant Dataset with Computed Ground Truth",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/twoill_detergents/target_image.png",
+    "preview_images": [
+      {
+        "path": "twoill_detergents/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "twoill_detergents/target_image.png",
+        "label": "光照标定参考"
+      }
+    ]
+  }
+}

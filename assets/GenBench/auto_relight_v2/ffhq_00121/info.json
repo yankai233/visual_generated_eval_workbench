@@ -1,0 +1,78 @@
+{
+  "id": "ffhq_00121",
+  "benchmark_title": "单图自动重打光_v2",
+  "task": "single_image_auto_relighting",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight this photograph as a photographer would on location. Return one photograph. Study the subject, the existing key light, surface shapes and materials, and the character of the scene. Choose a coherent lighting setup that makes the subject read clearly, reveals its form and texture, and gives the scene a deliberate photographic mood. Make the lighting improvement visibly apparent where it helps the composition.\n\nShape the key light with a suitable direction, softness, strength, and color. Use subtle fill to open unhelpful shadows while retaining depth. Use restrained separation light or reduce distracting background illumination when appropriate. Retain intentional shadows and believable falloff. Keep highlights, shadows, and reflections consistent with the chosen light and with nearby surfaces. Keep natural light colors where they support the mood.\n\nLimit the edit to illumination and its visible effects. Preserve identity, facial expression, pose, proportions, surface colors and textures, background contents, framing, viewpoint, focus and depth of field. Preserve text and logos. Keep visible fixtures and objects in place. Retain authentic detail and use restrained adjustments when the existing light already suits the photograph.",
+  "num_inference_steps": 1,
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "has_gt": true,
+  "gt_type": "photographer_captured_reference",
+  "category": "portrait",
+  "source_issue": "mixed_spill",
+  "source_issue_zh": "主光与局部杂光冲突",
+  "target_provenance": {
+    "dataset": "Flickr-Faces-HQ",
+    "dataset_url": "https://github.com/NVlabs/ffhq-dataset",
+    "split": "training",
+    "row_index": 121,
+    "revision": "ffhq-dataset-v2",
+    "image_id": "ffhq_00121",
+    "photo_title": "Lanzamiento de la Política de la Persona Adulta Mayor",
+    "photographer": "Presidencia El Salvador",
+    "photo_url": "https://www.flickr.com/photos/fotospresidencia_sv/37727092382/",
+    "file_url": "https://huggingface.co/datasets/marcosv/ffhq-dataset/resolve/main/Part1/00121.png",
+    "camera": null,
+    "license": "CC0 1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "asset_cache_key": 100121,
+    "original_asset_sha256": "fad81faf0fe9f5da6c2e6af5e479512be54174fb08985b2190f50244737eca0d",
+    "expected_md5": "a53488365d1e5423889e4f518169fa3a",
+    "processing": "EXIF orientation, RGB decoding, and LANCZOS downsampling to at most 1200 pixels on the long edge."
+  },
+  "source_construction": {
+    "kind": "synthetic_light_only",
+    "lighting_revision": "strong_light_v2",
+    "description_zh": "在主体一侧加入有色杂光，并改变该侧的照度。",
+    "selection": {
+      "row": 100121,
+      "category": "portrait",
+      "setup": "mixed_spill",
+      "side": 1
+    },
+    "segments": []
+  },
+  "source_image": {
+    "file": "source_image.png",
+    "sha256": "9918ca825ba352c4811323a7ac48377cb339e136dd2566d80457dc7814f657f1",
+    "width": 1024,
+    "height": 1024
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "sha256": "0a347f1abe787a7497ec4d135e6ad06f32eff2f995e6c1aae1845452a5a7aea2",
+    "width": 1024,
+    "height": 1024
+  },
+  "extra": {
+    "title": "主光与局部杂光冲突",
+    "source_issue": "mixed_spill",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_v2/ffhq_00121/target_image.png",
+    "display_note": "人像 · Lanzamiento de la Política de la Persona Adulta Mayor · 在主体一侧加入有色杂光，并改变该侧的照度。",
+    "preview_images": [
+      {
+        "path": "ffhq_00121/source_image.png",
+        "label": "I_src · 布光退化"
+      },
+      {
+        "path": "ffhq_00121/target_image.png",
+        "label": "I_gt · 摄影实拍"
+      }
+    ]
+  }
+}

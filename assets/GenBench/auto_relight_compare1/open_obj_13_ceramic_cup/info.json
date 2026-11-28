@@ -1,0 +1,88 @@
+{
+  "id": "open_obj_13_ceramic_cup",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "real_paired_capture",
+  "target_role": "one_captured_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "studio_object",
+  "dataset": "OpenIllumination",
+  "dataset_split": "lighting_patterns",
+  "dataset_url": "https://huggingface.co/datasets/OpenIllumination/OpenIllumination",
+  "paper_url": "https://papers.neurips.cc/paper_files/paper/2023/hash/74a67268c5cc5910f64938cac4526a90-Abstract-Datasets_and_Benchmarks.html",
+  "capture_group": "obj_13_ceramic_cup",
+  "camera": "CB4",
+  "attribution": "Isabella Liu, Linghao Chen, Ziyang Fu, Liwen Wu, Haian Jin, Zhong Li, Chin Ming Ryan Wong, Yi Xu, Ravi Ramamoorthi, Zexiang Xu, Hao Su",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_issue": "poor_key_direction",
+  "source_issue_zh": "主光方向不利于材质和形状呈现",
+  "source_issue_note_zh": "主光方向使杯体明暗偏向一侧，陶瓷釉面和细节不充分。",
+  "lighting_change": "Change the active light group in the light stage while retaining object and camera pose.",
+  "source_capture": {
+    "url": "https://huggingface.co/datasets/OpenIllumination/OpenIllumination/resolve/006beced878d3fb7187ded8e20ee63d9c5020fcb/lighting_patterns/obj_13_ceramic_cup/Lights/005/raw_undistorted/CB4.JPG",
+    "light_pattern": "005",
+    "sha256": "9c545fc95a98de5fcbecac592052073b642a74794856af2afd6f707b6d46eb9c",
+    "crop_xyxy": [
+      677,
+      1428,
+      1946,
+      2749
+    ]
+  },
+  "target_capture": {
+    "url": "https://huggingface.co/datasets/OpenIllumination/OpenIllumination/resolve/006beced878d3fb7187ded8e20ee63d9c5020fcb/lighting_patterns/obj_13_ceramic_cup/Lights/011/raw_undistorted/CB4.JPG",
+    "light_pattern": "011",
+    "sha256": "fa4cee4837c68b81dd8f7983958f3aced0bdee12a9c44f314ec3d4c0673a84b0",
+    "crop_xyxy": [
+      677,
+      1428,
+      1946,
+      2749
+    ]
+  },
+  "mask_capture": {
+    "url": "https://huggingface.co/datasets/OpenIllumination/OpenIllumination/resolve/006beced878d3fb7187ded8e20ee63d9c5020fcb/lighting_patterns/obj_13_ceramic_cup/Lights/011/obj_masked_thumbnail/CB4.png",
+    "sha256": "00a177cbd2a9cd0b3ba8ef3fda0a4ad29f18db138465c512721867d53d7f18a4"
+  },
+  "preprocessing": "Applied the same official alpha mask and crop to both undistorted captures. Composited on black and limited the longest edge to 1024 px.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 984,
+    "height": 1024,
+    "sha256": "e0f08b5bef5c79b4c80e3e34eafaf4f314a5518daf64bec63ecad6550bed4d1c"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 984,
+    "height": 1024,
+    "sha256": "99cec54b4f81e4b6dd2c66b88d928427f3527278b81dad887b4621daeed69135"
+  },
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph as an on-location photographer would. Return one edited photograph. First study the existing light, the subject's shape and materials, and the relationship between the subject and background. Use visible cues such as the brighter side, the direction and edges of shadows, and the location of reflections. For a portrait, also inspect the cheeks, eye sockets, nose shadow, and hair or shoulder edges. Identify the lighting change, if any, that would most improve this particular photograph. Make the improvement clearly visible where it is needed, with its strength matched to the problem. Keep good lighting as it is or refine it subtly.\n\nUse the existing ambient and key light as a starting point. Choose only the adjustments that help this image. When shadows hide important detail, lift the affected area while keeping the subject's depth. When a harsh shadow distracts, soften its edge while keeping natural form shadows. When glare, flare, or an unintended color cast draws attention away from the subject, reduce it locally while retaining believable highlights and the scene's natural light colors. If the light is flat, a clearer direction or less fill may reveal form. A subtle edge highlight or a quieter background may help when the subject blends into its surroundings. Adjust direction, intensity, softness, contrast, warmth, coverage, and falloff as needed. Use lighting patterns only when their visible effect fits the scene. Keep highlights, shadows, and reflections consistent across nearby surfaces.\n\nLimit the edit to illumination and its visible effects. Preserve the subject's identity, expression, pose, proportions, colors and textures, the scene's contents and atmosphere, the framing and viewpoint, and the focus and depth of field. Keep existing objects, light fixtures, text, and logos in place. Retain authentic visible detail.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "extra": {
+    "title": "主光方向不利于材质和形状呈现",
+    "source_issue": "poor_key_direction",
+    "display_note": "主光方向使杯体明暗偏向一侧，陶瓷釉面和细节不充分。 · OpenIllumination",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_test_prompt/open_obj_13_ceramic_cup/target_image.png",
+    "preview_images": [
+      {
+        "path": "open_obj_13_ceramic_cup/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "open_obj_13_ceramic_cup/target_image.png",
+        "label": "实拍参考"
+      }
+    ],
+    "source_benchmark": "auto_relight_s",
+    "source_case": "open_obj_13_ceramic_cup",
+    "prompt_version": "v4"
+  }
+}

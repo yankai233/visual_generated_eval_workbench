@@ -1,0 +1,77 @@
+{
+  "id": "wb_dslr",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "camera_calibrated_render",
+  "target_role": "one_image_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "indoor",
+  "dataset": "Rendered White Balance",
+  "dataset_url": "https://github.com/mahmoudnafifi/Deep_White_Balance",
+  "capture_group": "wb_dslr",
+  "license": "Academic fair use per the dataset page.",
+  "source_issue": "white_balance_error",
+  "source_issue_zh": "整体白平衡偏色",
+  "source_issue_note_zh": "室内的墙面、桌面和物件带蓝紫色偏。",
+  "source_capture": {
+    "url": "https://raw.githubusercontent.com/mahmoudnafifi/Deep_White_Balance/master/dataset/8D5U5524_T_AS.png",
+    "sha256": "76374cda5fbc258ec7150a61fcfc2b1f544f9b8e28366b09d491ef09b08be3e0",
+    "size": [
+      813,
+      541
+    ]
+  },
+  "target_capture": {
+    "url": "https://raw.githubusercontent.com/mahmoudnafifi/Deep_White_Balance/master/dataset/8D5U5524_G_AS.png",
+    "sha256": "7982ad55e4dbfe89bc4845f71350fa6016fa4a7dbb0a738b321e29c56619bc33",
+    "size": [
+      813,
+      541
+    ]
+  },
+  "preprocessing": "Cropped both published images to remove the blacked-out calibration area, then encoded as RGB PNG.",
+  "review_note": "Authors’ original same-photo white-balance reference.",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 494,
+    "height": 541,
+    "sha256": "0e96811c65ff4e5b75a54902c7239f7dea19f4b6421fc82bd84bb59de0f6712c"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 494,
+    "height": 541,
+    "sha256": "afdfbf6ed3de733c18664e6535b38b7e4a537a62c8818483418c31629e2e5c26"
+  },
+  "attribution": "Mahmoud Afifi and collaborators",
+  "crop_xyxy": [
+    0,
+    0,
+    494,
+    541
+  ],
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1024,
+  "height": 1024,
+  "extra": {
+    "title": "整体白平衡偏色",
+    "source_issue": "white_balance_error",
+    "display_note": "室内的墙面、桌面和物件带蓝紫色偏。 · Rendered White Balance",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/wb_dslr/target_image.png",
+    "preview_images": [
+      {
+        "path": "wb_dslr/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "wb_dslr/target_image.png",
+        "label": "相机标定参考"
+      }
+    ]
+  }
+}

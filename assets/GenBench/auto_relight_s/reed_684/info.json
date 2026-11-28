@@ -1,0 +1,75 @@
+{
+  "id": "reed_684",
+  "task": "single_image_auto_relighting",
+  "has_gt": true,
+  "gt_type": "real_paired_capture",
+  "target_role": "one_captured_reference_for_review",
+  "model_input": "source_image.png",
+  "category": "outdoor",
+  "dataset": "REED",
+  "dataset_url": "https://github.com/juvenoia/REED",
+  "capture_group": "reed_684",
+  "license": "No separate dataset license stated in the public repository.",
+  "source_issue": "overexposure",
+  "source_issue_zh": "整体过曝和高光截断",
+  "source_issue_note_zh": "过曝使招牌文字和立面浅色纹理变淡。",
+  "source_capture": {
+    "url": "https://drive.google.com/file/d/1vLDF-kjxJTimpBlLYMf9d-39FMpX_a5R/view",
+    "member": "REED_Publish/testing/cnt_684_P2.5.JPG",
+    "relative_ev": 2.5,
+    "sha256": "a72c79d05ed391ac6024064a91dca852225823aa861ddd8c02e2e59f5adae024",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  "target_capture": {
+    "url": "https://drive.google.com/file/d/1vLDF-kjxJTimpBlLYMf9d-39FMpX_a5R/view",
+    "member": "REED_Publish/testing/cnt_684_P0.JPG",
+    "relative_ev": 0,
+    "sha256": "7d47db8ae5b62f587e3dd0893e8bc88e2f02cf19c37edd7832e637c404981bf7",
+    "size": [
+      1920,
+      1080
+    ]
+  },
+  "preprocessing": "Decoded to RGB PNG. Images with a longest edge above 1536 px were resized with Lanczos.",
+  "review_note": "Two aligned exposures from the official test burst, +2.5 EV and P0 (0 EV).",
+  "source_image": {
+    "file": "source_image.png",
+    "width": 1536,
+    "height": 864,
+    "sha256": "e96e2a5368773badf4a903824827c03ae3cacda6016b3ac3863f7c767867cdc0"
+  },
+  "target_image": {
+    "file": "target_image.png",
+    "width": 1536,
+    "height": 864,
+    "sha256": "7403b02203df8f687c5b83647c6630a590b6cecac3001b56de5444a69c115842"
+  },
+  "attribution": "Bo Wang, Huiyuan Fu, Zhiye Huang, Siru Zhang, Xin Wang, Huadong Ma",
+  "task_type": "TI2I",
+  "prompt": "Automatically relight the input photograph and output one relit photograph. Based on the subject, materials, surroundings, and existing lighting in the original image, choose the direction, softness, intensity, and color temperature of the key light, and add fill light as needed. Use lighting to emphasize the subject and its form while preserving detail in the shadows and highlights. Make the illumination, cast shadows, and reflections across the subject and its surroundings consistent with the chosen light sources and the scene. Preserve people's identities and expressions, object shapes and materials, text and logos, background content, composition, and the original atmosphere of the scene. Change only the lighting and the visual effects it produces. If the original lighting already works well, make only subtle adjustments.",
+  "input_images": [
+    "source_image.png"
+  ],
+  "width": 1536,
+  "height": 1024,
+  "extra": {
+    "title": "整体过曝和高光截断",
+    "source_issue": "overexposure",
+    "display_note": "过曝使招牌文字和立面浅色纹理变淡。 · REED",
+    "has_ground_truth": true,
+    "target_image_path": "/home/yankai/work/projects/visual_generated_eval_workbench/assets/GenBench/auto_relight_s/reed_684/target_image.png",
+    "preview_images": [
+      {
+        "path": "reed_684/source_image.png",
+        "label": "输入原图"
+      },
+      {
+        "path": "reed_684/target_image.png",
+        "label": "实拍参考"
+      }
+    ]
+  }
+}
