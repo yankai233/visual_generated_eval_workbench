@@ -25,8 +25,9 @@ def test_benchmark_image_zoom_navigation_keeps_selection():
         workspace.locator('[data-benchmark-filter="0"]').click()
         picker=page.locator('benchmark-samples-page')
         playwright.expect(picker.locator('.sample-item')).to_have_count(5)
-        playwright.expect(picker.locator('.sample-copy > p')).to_have_count(5)
-        playwright.expect(picker.locator('.sample-copy > p').first).to_have_text('遵从第二幅图的画布指令进行编辑')
+        playwright.expect(picker.locator('.sample-copy .display-prompt-text').filter(
+            has_text=re.compile('^遵从第二幅图的画布指令进行编辑$')
+        )).to_have_count(5)
         picker.locator('#sampleSearch').fill('猫狗')
         playwright.expect(picker.locator('.sample-item')).to_have_count(1)
         picker.locator('#sampleSearch').fill('')
@@ -118,4 +119,63 @@ def test_multi_reference_preview_can_reach_images_beyond_thumbnails():
         viewer.locator('#closeBenchmarkImageBtn').click()
         playwright.expect(page.locator('benchmark-samples-page [data-sample-id="four-references"]')).to_be_checked()
         assert not errors
+        browser.close()
+
+def test_benchmark_preview_uses_thumbnail_while_original_loads():
+    playwright = pytest.importorskip("playwright.sync_api")
+    url = os.environ["WORKBENCH_BROWSER_URL"]
+    benchmark = "gallery"
+    sample_id = "relighting-example"
+    bootstrap = httpx.get(url + "/api/bootstrap", timeout=60).json()
+    bootstrap.update(
+        pipelines=[next(p for p in bootstrap["pipelines"] if p["name"] == "demo")],
+        gpus=[], jobs=[], benchmarks=[{"name": benchmark, "sample_count": 1}],
+    )
+    base = "/files/benchmarks/canvas_multi_object_v1/01-cat-dog-swap"
+    source = {"url": f"{base}/source.png", "thumbnail_url": f"{base}/source-preview.webp", "label": "I_src"}
+    target = {"url": f"{base}/annotated.png", "thumbnail_url": f"{base}/annotated-preview.webp", "label": "I_gt"}
+    sample = {"id": sample_id, "task_type": "T2I", "prompt": "Relight the subject", "preview_images": [source, target]}
+    with playwright.sync_playwright() as runtime:
+        browser = runtime.chromium.launch(headless=True, args=["--no-sandbox"])
+        page = browser.new_page()
+        original_requests = []
+        page.route("**/api/bootstrap", lambda route: route.fulfill(json=bootstrap))
+        page.route(f"**/api/benchmarks/{benchmark}/samples?*",
+                   lambda route: route.fulfill(json={"samples": [sample]}))
+        page.route("**" + target["url"], lambda route: original_requests.append(route))
+        page.route("**" + source["url"], lambda route: route.abort())
+        page.goto(url, wait_until="networkidle")
+        workspace = page.locator("pipeline-workspace").first
+        workspace.locator('[data-mode="benchmark"]').click()
+        workspace.locator('[data-benchmark-filter="0"]').click()
+        picker = page.locator("benchmark-samples-page")
+        button = picker.locator(f'[data-sample-preview="{sample_id}"][data-image-index="1"]')
+        playwright.expect(button.locator("img")).to_have_js_property("complete", True)
+        assert not original_requests
+        button.click()
+
+        viewer = picker.locator("#benchmarkImageDialog")
+        placeholder = viewer.locator(".benchmark-image-placeholder")
+        original = viewer.locator("#benchmarkPreviewImage")
+        zoom = viewer.locator("#benchmarkImageZoom")
+        playwright.expect(placeholder).to_be_visible()
+        playwright.expect(placeholder).to_have_attribute("src", target["thumbnail_url"])
+        playwright.expect(original).to_be_hidden()
+        playwright.expect(zoom).to_be_disabled()
+        assert len(original_requests) == 1
+
+        original_requests[0].continue_()
+        playwright.expect(original).to_be_visible()
+        playwright.expect(original).to_have_attribute("src", target["url"])
+        playwright.expect(placeholder).to_be_hidden()
+        playwright.expect(zoom).to_be_enabled()
+        playwright.expect(viewer.locator("#benchmarkImageDetails")).to_contain_text("×")
+
+        viewer.locator("#benchmarkPrevImage").click()
+        playwright.expect(viewer.locator("#benchmarkImageError")).to_contain_text("原图载入失败")
+        playwright.expect(placeholder).to_be_visible()
+        playwright.expect(placeholder).to_have_attribute("src", source["thumbnail_url"])
+        playwright.expect(original).to_be_hidden()
+        viewer.locator("#closeBenchmarkImageBtn").click()
+        playwright.expect(viewer).to_be_hidden()
         browser.close()

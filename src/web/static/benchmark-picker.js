@@ -1,5 +1,6 @@
-import { mountBenchmarkSamplesPage } from "./benchmark-samples-page.js?v=7";
-import { buildBenchmarkFolders } from "./benchmark-folders.js?v=4";
+import { mountBenchmarkSamplesPage } from "./benchmark-samples-page.js?v=15";
+import { buildBenchmarkFolders } from "./benchmark-folders.js?v=13";
+import { folderDirectory, mountFolderContext, renderFolderTree } from "./folder-organizer.js?v=6";
 
 const backgroundBenchmarks = new Set(["ic_light_official_fbc", "ic_light_real_backgrounds", "ic_light_real_portraits_fbc"]);
 
@@ -56,10 +57,15 @@ export function mountBenchmarkPicker(root, bootstrap, initial, changed) {
   let disposed = false;
   let pageView = null, pageEntry = null;
   const routePrefix = "#benchmark-samples?";
-  const folders = buildBenchmarkFolders(entries);
+  const directory = folderDirectory("benchmark");
+  let folders = buildBenchmarkFolders(entries, directory.state);
+  const list = $("#benchmarkList");
   const folderStates = new Map();
+  const unsubscribe = directory.subscribe(() => { render(); notify(); });
+  const organizer = mountFolderContext(list, { directory, getTree: () => folders, render });
 
   function notify() { if (!disposed) changed(); }
+  const enabledEntries = () => entries.filter(entry => entry.checked && !folders.items.get(entry.name)?.hidden);
   function selectedCount(entry) {
     if (entry.pendingMembers) return entry.pendingMembers.reduce((sum, member) => sum + selectedCount(member), 0);
     return entry.ids === null ? entry.sample_count : entry.ids.size;
@@ -75,32 +81,29 @@ export function mountBenchmarkPicker(root, bootstrap, initial, changed) {
 
   function renderEntry(index) {
     const entry = entries[index];
-    return `<div class="benchmark-item ${entry.checked ? "selected" : ""}" data-benchmark-name="${escapeHtml(entry.name)}">
-      <label class="benchmark-check"><input type="checkbox" data-benchmark-check="${index}" ${entry.checked ? "checked" : ""} ${disabled ? "disabled" : ""} aria-label="选择 Benchmark ${escapeHtml(entry.label || entry.name)}" /><strong>${escapeHtml(entry.label || entry.name)}</strong></label>
+    const label = folders.items.get(entry.name).label;
+    return `<div class="benchmark-item ${entry.checked ? "selected" : ""}" draggable="true" data-benchmark-name="${escapeHtml(entry.name)}" data-organizer-entry="${escapeHtml(entry.name)}">
+      <label class="benchmark-check"><input type="checkbox" data-benchmark-check="${index}" ${entry.checked ? "checked" : ""} ${disabled ? "disabled" : ""} aria-label="选择 Benchmark ${escapeHtml(label)}" /><strong>${escapeHtml(label)}</strong></label>
       <div class="benchmark-actions"><span>${entry.loading ? "…" : `${selectedCount(entry)}/${entry.samples?.length ?? entry.sample_count}`}</span><button type="button" class="text-button" data-benchmark-filter="${index}" ${disabled ? "disabled" : ""}>${entry.deletable ? "浏览样本" : "筛选样本"}</button></div>
       <select class="benchmark-language" data-benchmark-language="${index}" aria-label="${escapeHtml(entry.name)} Prompt 语言" ${disabled ? "disabled" : ""}><option value="zh" ${entry.language === "zh" ? "selected" : ""}>中文</option><option value="en" ${entry.language === "en" ? "selected" : ""}>English</option></select>
       ${entry.error ? `<p class="benchmark-error" role="alert">${escapeHtml(entry.error)}</p>` : ""}
     </div>`;
   }
 
-  function renderFolders(siblings) {
-    return [...siblings.values()].map(folder => {
-      const selected = folder.descendants.filter(entry => entry.checked).length;
-      const open = folderStates.get(folder.key) ?? (selected > 0);
-      const count = selected ? `已选 ${selected} / ${folder.descendants.length}` : `${folder.descendants.length} 个 Benchmark`;
-      return `<details class="benchmark-folder" data-benchmark-folder="${escapeHtml(folder.key)}" ${open ? "open" : ""}>
-        <summary><span class="benchmark-folder-icon" aria-hidden="true"></span><strong>${escapeHtml(folder.label)}</strong><span class="benchmark-folder-count">${count}</span></summary>
-        <div class="benchmark-folder-content">${renderFolders(folder.children)}${folder.leaves.map(renderEntry).join("")}</div>
-      </details>`;
-    }).join("");
-  }
-
   function render() {
-    const list = $("#benchmarkList");
-    for (const folder of list.querySelectorAll("[data-benchmark-folder]")) {
-      folderStates.set(folder.dataset.benchmarkFolder, folder.open);
+    for (const folder of list.querySelectorAll("[data-organizer-folder]")) {
+      folderStates.set(folder.dataset.organizerFolder, folder.open);
     }
-    list.innerHTML = entries.length ? renderFolders(folders) : '<div class="empty-state">暂无可用 Benchmark</div>';
+    folders = buildBenchmarkFolders(entries, directory.state);
+    list.innerHTML = renderFolderTree(folders, {
+      renderEntry,
+      openFolder: folder => folderStates.get(folder.key) ?? folder.descendants.some(entry => entry.checked),
+      count(folder) {
+        const selected = folder.descendants.filter(entry => entry.checked).length;
+        return selected ? `已选 ${selected} / ${folder.descendants.length}` : `${folder.descendants.length} 个 Benchmark`;
+      },
+    }) || '<div class="empty-state">暂无可用 Benchmark</div>';
+    organizer.decorate();
   }
 
   async function load(entry) {
@@ -174,10 +177,10 @@ export function mountBenchmarkPicker(root, bootstrap, initial, changed) {
       ? (draftGroup === "relighting_background_v1" || backgroundBenchmarks.has(history.state?.benchmarkSamplesDraft?.subset) ? "ic_light_background" : "ic_bench_single")
       : params.get("benchmark");
     const entry = entries.find(item => item.name === routeName);
-    if (disabled || !entry) { closePage(); returnToWorkbench(); return; }
+    if (disabled || !entry || folders.items.get(entry.name)?.hidden) { closePage(); returnToWorkbench(); return; }
     if (pageEntry === entry) return;
     closePage(); pageEntry = entry;
-    const view = mountBenchmarkSamplesPage(entry.label || entry.name,
+    const view = mountBenchmarkSamplesPage(folders.items.get(entry.name).label,
       { ...(oldIcLightRoute ? { group: "ic_light" } : {}), ...history.state?.benchmarkSamplesDraft }, {
       cancel: returnToWorkbench,
       save(draft) { history.replaceState({ ...history.state, benchmarkSamplesDraft: draft }, ""); },
@@ -229,12 +232,12 @@ export function mountBenchmarkPicker(root, bootstrap, initial, changed) {
   const ready = Promise.resolve().then(() => Promise.all(entries.filter((entry) => entry.checked).map(load))).then(syncPage);
   return {
     ready,
-    selectedSamples() { return entries.filter((entry) => entry.checked).flatMap((entry) => (entry.samples || []).filter((sample) => entry.ids?.has(sample.id))); },
-    count() { return entries.filter((entry) => entry.checked).reduce((sum, entry) => sum + selectedCount(entry), 0); },
-    blockers() { return entries.filter((entry) => entry.checked).flatMap((entry) => entry.loading ? [`正在加载 ${entry.name}…`] : entry.error ? [`${entry.name}: ${entry.error}`] : []); },
-    selections() { return entries.filter(entry => entry.checked).flatMap(selectionRows).filter(row => row.enabled && (row.sample_ids === null || row.sample_ids.length)).map(({ enabled, ...row }) => row); },
+    selectedSamples() { return enabledEntries().flatMap((entry) => (entry.samples || []).filter((sample) => entry.ids?.has(sample.id))); },
+    count() { return enabledEntries().reduce((sum, entry) => sum + selectedCount(entry), 0); },
+    blockers() { return enabledEntries().flatMap((entry) => entry.loading ? [`正在加载 ${entry.name}…`] : entry.error ? [`${entry.name}: ${entry.error}`] : []); },
+    selections() { return enabledEntries().flatMap(selectionRows).filter(row => row.enabled && (row.sample_ids === null || row.sample_ids.length)).map(({ enabled, ...row }) => row); },
     snapshot() { return entries.flatMap(selectionRows); },
     setDisabled(value) { if (disabled !== value) { disabled = value; if (disabled && pageView) { closePage(); returnToWorkbench(); } render(); } },
-    dispose() { disposed = true; window.removeEventListener("hashchange", syncPage); window.removeEventListener("benchmark-sample-removed", sampleRemoved); closePage(); entries.forEach((entry) => { entry.request += 1; }); },
+    dispose() { disposed = true; unsubscribe(); organizer.dispose(); window.removeEventListener("hashchange", syncPage); window.removeEventListener("benchmark-sample-removed", sampleRemoved); closePage(); entries.forEach((entry) => { entry.request += 1; }); },
   };
 }

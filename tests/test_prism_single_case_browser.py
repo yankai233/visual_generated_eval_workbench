@@ -9,7 +9,7 @@ pytestmark=pytest.mark.skipif(not os.environ.get('WORKBENCH_BROWSER_URL'),reason
 def test_single_case_collection_binding_and_rejection():
     from playwright.sync_api import sync_playwright,expect
 
-    base='http://127.0.0.1:8777/api/datasets/'
+    base=os.environ['WORKBENCH_BROWSER_URL'].rstrip('/')+'/api/datasets/'
     original=httpx.get(base+'catalog',timeout=60).json()
     case=httpx.get(base+'catalog',params={'collection':'000000009'},timeout=60).json()
     assert len(original['records'])==126
@@ -25,7 +25,7 @@ def test_single_case_collection_binding_and_rejection():
         browser=runtime.chromium.launch(headless=True,args=['--no-sandbox'])
         page=browser.new_page(viewport={'width':1600,'height':1100});page.set_default_timeout(60000)
         errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-        page.goto(os.environ['WORKBENCH_BROWSER_URL']+'/static/dataset-demo.html?collection=000000009&uid='+move['uid'])
+        page.goto(os.environ['WORKBENCH_BROWSER_URL']+'/datasets?collection=000000009&uid='+move['uid'])
         expect(page.locator('#recordCount')).to_have_text('7 条')
         expect(page.locator('#collectionSelect')).to_have_value('000000009')
         expect(page.locator('#recordDetail')).to_contain_text('move_01_00')

@@ -25,6 +25,54 @@ def choose_source(page, source_id: str) -> None:
     choice.click()
 
 
+def test_auto_relighting_has_one_entry_with_benchmark_version_and_mode_filters(tmp_path):
+    playwright = pytest.importorskip("playwright.sync_api")
+    root = tmp_path / "gen"
+    general = "benchmark:auto_relight_compare1"
+    portrait = "benchmark:auto_relight_compare1_portraits"
+    full = "benchmark:auto_relight_s"
+    sample = SampleModel(id="one", prompt="优化光照")
+    for index, (source, config) in enumerate([
+        (general, "commercial_v4"), (portrait, "commercial_v4"), (portrait, "commercial_v4_vlm_once"),
+        (full, "commercial_v2"), (full, "commercial_v9_vlm_once"),
+    ]):
+        add_result(root, "a", f"{index:02}", sample, source, config=config)
+    catalog = ResultCatalog(root, tmp_path / "benchmarks")
+
+    with playwright.sync_playwright() as runtime:
+        browser = runtime.chromium.launch(headless=True, args=["--no-sandbox"])
+        page = browser.new_page()
+        page.route("**/api/folder-organizer/results", lambda route: route.fulfill(json={"entries": {}, "folders": {}}))
+        page.route("**/api/comparison/catalog", lambda route: route.fulfill(json={**catalog.catalog(), "pipeline_labels": {}}))
+        page.route("**/api/comparison/view", lambda route: route.fulfill(json=catalog.view(route.request.post_data_json)))
+        page.route("**/api/comparison/thumbnail?*", lambda route: route.abort())
+        page.goto(os.environ["WORKBENCH_BROWSER_URL"] + "/compare?source=" + general)
+        page.locator("#sourcePickerButton").click()
+        menu = page.locator("#sourcePickerMenu")
+        playwright.expect(menu.locator("[data-source-id]")).to_have_count(1)
+        playwright.expect(menu.get_by_role("button", name="单图自动重打光对比", exact=False)).to_be_visible()
+        page.locator("#sourcePickerButton").click()
+        benchmark = page.get_by_label("选择重打光 Benchmark")
+        version = page.get_by_label("选择提示词版本")
+        mode = page.get_by_label("选择重打光编辑方式")
+        playwright.expect(benchmark.locator("option")).to_have_text(["通用对比 · 1", "人像对比 · 1", "完整 Benchmark · 1"])
+        benchmark.select_option(portrait)
+        version.select_option(label="V4")
+        mode.select_option("vlm_planned")
+        playwright.expect(page.locator(".comparison-table")).to_have_attribute("data-source", portrait)
+        playwright.expect(page.locator(".editing-mode-tag")).to_have_text("VLM 规划式编辑")
+        benchmark.select_option(full)
+        playwright.expect(version.locator("option")).to_have_text(["全部版本", "V9", "V2"])
+        version.select_option(label="V2")
+        playwright.expect(mode.locator("option")).to_have_text(["全部编辑方式", "直接提示编辑"])
+        playwright.expect(page.locator(".comparison-table")).to_have_attribute("data-source", full)
+        playwright.expect(page.locator(".editing-mode-tag")).to_have_text("直接提示编辑")
+        benchmark.select_option(portrait)
+        playwright.expect(version).to_have_value("4")
+        playwright.expect(mode).to_have_value("vlm_planned")
+        browser.close()
+
+
 def test_relight_task_subsets_and_cross_method_alignment(tmp_path):
     playwright = pytest.importorskip("playwright.sync_api")
     root = tmp_path / "gen"
@@ -59,6 +107,7 @@ def test_relight_task_subsets_and_cross_method_alignment(tmp_path):
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.route("**/api/comparison/**", handle_api)
+        page.route("**/api/folder-organizer/results", lambda route: route.fulfill(json={"folders": {}, "entries": {}}))
         page.route("**/files/output/**", lambda route: route.fulfill(body=image.read_bytes(), content_type="image/png"))
         page.goto(os.environ["WORKBENCH_BROWSER_URL"] + "/compare", wait_until="networkidle")
         playwright.expect(page.locator("#sourcePickerMenu [data-source-id]")).to_have_count(2)
@@ -143,6 +192,9 @@ def test_comparison_matrix_filters_versions_and_manual_groups(tmp_path) -> None:
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.route("**/api/comparison/**", handle_api)
         page.route("**/files/output/**", lambda route: route.fulfill(body=buffer.getvalue(), content_type="image/png"))
+        page.route("**/api/display-translations", lambda route: route.fulfill(
+            json={"translations": [None] * len(route.request.post_data_json["texts"])}
+        ))
         page.goto(os.environ["WORKBENCH_BROWSER_URL"].rstrip("/") + "/compare", wait_until="networkidle")
         playwright.expect(page.locator(".comparison-table thead th")).to_have_count(3)
         playwright.expect(page.locator(".comparison-table tbody tr")).to_have_count(2)
@@ -242,13 +294,23 @@ def test_comparison_matrix_filters_versions_and_manual_groups(tmp_path) -> None:
         assert preview.bounding_box()["width"] <= 220
         matrix = page.locator("#matrixViewport")
         assert matrix.evaluate("element => element.scrollWidth > element.clientWidth")
-        playwright.expect(page.locator("#matrixScrollControls")).to_have_count(0)
+        scrollbar = page.get_by_role("slider", name="横向滚动结果对比表")
+        playwright.expect(scrollbar).to_be_visible()
+        assert scrollbar.bounding_box()["y"] < matrix.bounding_box()["y"]
+        scrollbar.press("End")
+        page.wait_for_function("""() => {
+            const matrix = document.querySelector("#matrixViewport");
+            return matrix.scrollLeft === matrix.scrollWidth - matrix.clientWidth;
+        }""")
+        scrollbar.press("Home")
+        page.wait_for_function('document.querySelector("#matrixViewport").scrollLeft === 0')
         matrix.hover(position={"x": 50, "y": 60})
         page.mouse.wheel(2000, 0)
         page.wait_for_function("""() => {
             const matrix = document.querySelector("#matrixViewport");
             return matrix.scrollLeft >= matrix.scrollWidth - matrix.clientWidth - 1;
         }""")
+        playwright.expect(scrollbar).to_have_value(scrollbar.get_attribute("max"))
         rightmost_header = page.locator(".comparison-table thead th").last.bounding_box()
         viewport = matrix.bounding_box()
         assert rightmost_header["x"] + rightmost_header["width"] <= viewport["x"] + viewport["width"] + 1
@@ -256,7 +318,9 @@ def test_comparison_matrix_filters_versions_and_manual_groups(tmp_path) -> None:
         page.mouse.wheel(0, -2000)
         page.keyboard.up("Shift")
         page.wait_for_function('document.querySelector("#matrixViewport").scrollLeft === 0')
+        playwright.expect(scrollbar).to_have_value("0")
         page.set_viewport_size({"width": 1550, "height": 1000})
+        playwright.expect(scrollbar).to_be_hidden()
         choose_source(page, "benchmark:test")
         playwright.expect(page.locator(".column-title")).to_have_text(["样本", "Method B", "Method A"])
         page.locator("#sampleLayoutSelect").select_option("split")

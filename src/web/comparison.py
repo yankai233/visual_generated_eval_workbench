@@ -20,11 +20,12 @@ from src.utils.paths import TEMPLATE_ROOT
 
 THUMBNAIL_SIZE = (384, 384)
 IMAGE_SUFFIXES = {".png", ".jpeg", ".jpg", ".webp", ".bmp", ".gif", ".tiff", ".tif"}
+EditingMode = Literal["direct_prompt", "vlm_planned"]
 
 
 class ComparisonColumn(BaseModel):
     pipeline: str = Field(min_length=1, max_length=128)
-    editing_mode: Literal["direct_prompt", "vlm_planned"] | None = None
+    editing_mode: EditingMode | None = None
     config_name: str | None = None
     run_id: str | None = None
 
@@ -33,6 +34,8 @@ class ComparisonView(BaseModel):
     source: str
     subset_group: str = Field(default="", max_length=256)
     subset: str = Field(default="", max_length=256)
+    prompt_version: int | None = Field(default=None, ge=1, le=9999)
+    editing_mode: EditingMode | None = None
     columns: list[ComparisonColumn] = Field(min_length=1, max_length=16)
     sample_ids: list[str] = Field(default_factory=list, max_length=10000)
     query: str = Field(default="", max_length=1000)
@@ -62,8 +65,10 @@ def comparison_router(catalog: ResultCatalog) -> APIRouter:
         return payload
 
     @router.get("/api/comparison/samples")
-    def samples(source: str, subset_group: str = "", subset: str = "") -> dict:
-        return {"samples": catalog.samples(source, subset_group, subset)}
+    def samples(source: str, subset_group: str = "", subset: str = "",
+                prompt_version: int | None = Query(default=None, ge=1, le=9999),
+                editing_mode: EditingMode | None = None) -> dict:
+        return {"samples": catalog.samples(source, subset_group, subset, version=prompt_version, mode=editing_mode)}
 
     @router.get("/api/comparison/records")
     def records(source: str = "users") -> dict:

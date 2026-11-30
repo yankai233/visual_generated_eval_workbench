@@ -1,15 +1,16 @@
 """Free comparison boards: any image or text in any cell, independent row lengths."""
 from pathlib import Path
 from typing import Literal
-from urllib.parse import quote
+from urllib.parse import quote, unquote, urlsplit
 
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import FileResponse
 from pydantic import Field
 
 from src.data.benchmark_loader import BenchmarkError, list_benchmarks, load_benchmark
-from src.data.result_catalog import ResultCatalog
+from src.data.result_catalog import ResultCatalog, editing_mode, read_object
 from src.tools.canvas_store import CanvasConflict, CanvasLayout, CanvasStore
+from src.tools.display_translation import benchmark_prompt_text, result_prompt_text
 from src.utils.paths import TEMPLATE_ROOT, OUTPAINTING_BENCHMARK_ROOT
 
 
@@ -45,6 +46,27 @@ def canvas_board_router(store: CanvasStore, catalog: ResultCatalog) -> APIRouter
     @router.get("/api/canvas/boards/{board_id}")
     def read(board_id: str):
         return operation(lambda: store.read(board_id))
+
+    @router.get("/api/canvas/image-prompt")
+    def image_prompt(url: str = Query(max_length=4096)):
+        path = unquote(urlsplit(url).path)
+        prefix = "/files/output/"
+        if not path.startswith(prefix):
+            return {}
+        image = (catalog.output_root / path.removeprefix(prefix)).resolve()
+        if not image.is_relative_to(catalog.root) or len(image.relative_to(catalog.root).parts) != 4 or not image.is_file():
+            return {}
+        result_path, request_path = image.with_name("result.json"), image.with_name("request.json")
+        if result_path.is_symlink() or request_path.is_symlink():
+            return {}
+        result = read_object(result_path)
+        request = read_object(request_path)
+        comparison = request.get("comparison") or result.get("comparison")
+        mode = editing_mode(str(result.get("config_name", "")), comparison if isinstance(comparison, dict) else {})
+        return {
+            **result_prompt_text(request, result),
+            "editing_mode": mode or "", "negative_prompt": request.get("negative_prompt") or "",
+        }
 
     @router.put("/api/canvas/boards/{board_id}")
     def save(board_id: str, payload: SaveBoard):
@@ -103,7 +125,7 @@ def canvas_board_router(store: CanvasStore, catalog: ResultCatalog) -> APIRouter
                         url = "/files/outpainting-benchmark/" + quote(path.relative_to(OUTPAINTING_BENCHMARK_ROOT).as_posix())
                     if url:
                         items.append({"url": url, "caption": f"{sample.id} · 输入 {index + 1}",
-                                      "provenance": {"benchmark": benchmark, "sample_id": sample.id, "role": "input", "prompt": sample.prompt}})
+                                      "provenance": {"benchmark": benchmark, "sample_id": sample.id, "role": "input", "prompt": sample.prompt, **benchmark_prompt_text(sample)}})
         else:
             for record in catalog.records(derive_benchmark_identity=False):
                 if (pipeline and record["pipeline"] != pipeline) or (config and record["config_name"] != config) or (run and record["run_id"] != run):
@@ -114,7 +136,10 @@ def canvas_board_router(store: CanvasStore, catalog: ResultCatalog) -> APIRouter
                 for index, url in enumerate(urls):
                     role = "输出" if kind == "output" else "输入"
                     items.append({"url": url, "caption": f"{record['pipeline']} / {record['config_name']} · {record['sample_id']} · {role} {index + 1}",
-                                  "provenance": {**{key: str(record[key]) for key in ("pipeline", "config_name", "run_id", "sample_id", "result_id", "prompt", "source")}, "role": kind}})
+                                  "provenance": {**{key: str(record[key] or "") for key in (
+                                      "pipeline", "config_name", "run_id", "sample_id", "result_id", "prompt", "source",
+                                      "generation_prompt", "negative_prompt", "editing_mode", "prompt_zh",
+                                  )}, "role": kind}})
         needle = query.strip().casefold()
         if needle:
             items = [item for item in items if needle in (item["caption"] + " " + " ".join(item["provenance"].values())).casefold()]

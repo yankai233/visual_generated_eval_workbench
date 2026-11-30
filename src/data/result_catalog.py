@@ -12,6 +12,7 @@ from urllib.parse import quote
 
 from src.data.sample_identity import atomic_json, input_identity, normalized_text
 from src.data.relight_groups import RELIGHT_SOURCE, BACKGROUND_GROUP, BACKGROUND_DATASETS, TASK_LABELS, comparison_group
+from src.tools.display_translation import result_prompt_text
 
 
 def read_object(path: Path) -> dict[str, Any]:
@@ -31,6 +32,11 @@ def editing_mode(config_name: str, comparison: dict[str, Any]) -> str | None:
     if re.fullmatch(r"commercial_v\d+(?:_e2e)?", config_name):
         return "direct_prompt"
     return None
+
+
+def prompt_version(config_name: str) -> int | None:
+    match = re.match(r"(?:commercial_)?v(\d{1,4})(?=$|[_ ])", config_name, re.IGNORECASE)
+    return int(match[1]) if match else None
 
 
 class ResultCatalog:
@@ -143,12 +149,13 @@ class ResultCatalog:
                 **display_group,
                 "result_id": record_id, "pipeline": pipeline, "source": record_source,
                 "config_name": config_name, "editing_mode": editing_mode(config_name, comparison),
+                "prompt_version": prompt_version(config_name),
                 "run_id": str(result.get("job_id") or directory.name),
                 "batch_started_at": str(result.get("batch_started_at") or directory.name.rsplit("-", 1)[-1]),
                 "case_id": case_id, "automatic_case_id": automatic_case_id,
                 "sample_id": sample_id, "label": label, "match_kind": match_kind,
                 "input_fingerprint": fingerprint, "task_type": request.get("task_type", "T2I"),
-                "prompt": request.get("prompt", ""), "negative_prompt": request.get("negative_prompt", ""),
+                **result_prompt_text(request, result), "negative_prompt": request.get("negative_prompt", ""),
                 "reference_urls": reference_urls, "image_urls": image_urls,
                 "reference_hashes": reference_hashes,
                 "video_urls": [url for item in result.get("videos", []) if (url := self._url(Path(item)))],
@@ -271,6 +278,7 @@ class ResultCatalog:
                     runs.setdefault((item["run_id"], item["config_name"], item["editing_mode"]), {
                         "id": item["run_id"], "batch_started_at": item["batch_started_at"],
                         "config_name": item["config_name"], "editing_mode": item["editing_mode"],
+                        "prompt_version": item["prompt_version"],
                     })
                 methods.append({"pipeline": pipeline, "configs": sorted({item["config_name"] for item in items}), "runs": list(runs.values())})
             datasets = []
@@ -304,7 +312,8 @@ class ResultCatalog:
             "timing_summary": self._timing_summary(saved),
         }
 
-    def _filtered_records(self, source: str, subset_group: str = "", subset: str = "") -> list[dict[str, Any]]:
+    def _filtered_records(self, source: str, subset_group: str = "", subset: str = "", *,
+                          version: int | None = None, mode: str | None = None) -> list[dict[str, Any]]:
         families = self._comparison_families()
         related = next((frozenset(family) for family in families.values() if source in family), frozenset())
         saved = self.records(source, related_sources=related)
@@ -313,13 +322,16 @@ class ResultCatalog:
                 if (not related or record["source"] == source)
                 and (not subset_group or record["subset_group"] == subset_group
                     or (subset_group == BACKGROUND_GROUP and record["source"].removeprefix("benchmark:") in BACKGROUND_DATASETS))
-                and (not subset or record["source"] == subset)]
+                and (not subset or record["source"] == subset)
+                and (version is None or record["prompt_version"] == version)
+                and (mode is None or record["editing_mode"] == mode)]
 
-    def samples(self, source: str, subset_group: str = "", subset: str = "") -> list[dict[str, Any]]:
+    def samples(self, source: str, subset_group: str = "", subset: str = "", *,
+                version: int | None = None, mode: str | None = None) -> list[dict[str, Any]]:
         samples = {}
-        for record in self._filtered_records(source, subset_group, subset):
+        for record in self._filtered_records(source, subset_group, subset, version=version, mode=mode):
             samples.setdefault(record["case_id"], {
-                key: record[key] for key in ("case_id", "label", "task_type", "prompt", "match_kind", "source", "source_label")
+                key: record[key] for key in ("case_id", "label", "task_type", "prompt", "prompt_zh", "match_kind", "source", "source_label")
             })
         return sorted(samples.values(), key=lambda row: self._natural_key(row["label"]))
 
@@ -350,7 +362,10 @@ class ResultCatalog:
         return None
 
     def view(self, payload: dict[str, Any]) -> dict[str, Any]:
-        records = self._filtered_records(payload["source"], payload.get("subset_group", ""), payload.get("subset", ""))
+        records = self._filtered_records(
+            payload["source"], payload.get("subset_group", ""), payload.get("subset", ""),
+            version=payload.get("prompt_version"), mode=payload.get("editing_mode"),
+        )
         columns = payload["columns"]
         selected_ids = set(payload.get("sample_ids", []))
         query = payload.get("query", "").strip().casefold()
@@ -380,7 +395,7 @@ class ResultCatalog:
             if any("stored_source" in item for item in all_items) and all(item["reference_hashes"] for item in all_items):
                 fingerprints = {tuple(item["reference_hashes"]) for item in all_items}
             rows.append({
-                "case_id": case_id, "label": sample["label"], "prompt": sample["prompt"],
+                "case_id": case_id, "label": sample["label"], "prompt": sample["prompt"], "prompt_zh": sample["prompt_zh"],
                 "source": sample["source"], "source_label": sample["source_label"],
                 "task_type": sample["task_type"], "match_kind": sample["match_kind"],
                 "reference_urls": sample["reference_urls"], "different_inputs": len(fingerprints) > 1,

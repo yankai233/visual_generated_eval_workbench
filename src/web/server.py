@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import shutil
 import uuid
 from contextlib import asynccontextmanager
@@ -26,6 +27,9 @@ from src.pipelines.registry import (
 )
 from src.runtime.job_manager import JobManager, TERMINAL_STATUSES, safe_path_part
 from src.runtime.preview_store import PreviewUnavailable
+from src.tools.display_translation import DisplayTranslations, benchmark_prompt_text, cache_path
+from src.tools.display_translation_sources import collect_display_texts
+from src.web.display_translation import display_translation_router
 from src.utils.config_io import (
     ConfigError,
     list_configs,
@@ -54,6 +58,7 @@ from src.web.pipeline_editor import pipeline_editor_router
 from src.web.outpainting_comparison import outpainting_comparison_router
 from src.web.datasets import dataset_router
 from src.web.canvas_board import canvas_board_router
+from src.web.folder_organizer import folder_organizer_router
 from src.tools.canvas_store import CanvasStore
 from src.tools.markdown_store import MarkdownStore
 from src.utils.paths import MARKDOWN_ROOT
@@ -156,15 +161,36 @@ def _pipeline_payload(name: str, pipeline_cls: type) -> dict[str, Any]:
     return payload
 
 
-def create_app() -> FastAPI:
+def create_app(*, warm_translations: bool = False) -> FastAPI:
     ensure_project_dirs()
     manager = JobManager(GEN_OUTPUT_ROOT)
     gpu_monitor = GPUUsageMonitor()
+    translations = DisplayTranslations(cache_path(OUTPUT_ROOT))
+
+    async def warm_display_cache() -> None:
+        await asyncio.sleep(5)
+        while True:
+            try:
+                texts = await asyncio.to_thread(collect_display_texts, BENCHMARK_ROOT, GEN_OUTPUT_ROOT, OUTPUT_ROOT / "canvas")
+                cached = translations.cached(texts)
+                missing = [text for text in texts if text not in cached]
+                for start in range(0, len(missing), 48):
+                    await translations.translate(missing[start:start + 48])
+            except Exception:
+                logging.getLogger(__name__).exception("无法预先缓存显示译文")
+            await asyncio.sleep(120)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
-        yield
-        manager.shutdown()
+        warmer = asyncio.create_task(warm_display_cache()) if warm_translations else None
+        try:
+            yield
+        finally:
+            if warmer:
+                warmer.cancel()
+                await asyncio.gather(warmer, return_exceptions=True)
+            await translations.close()
+            manager.shutdown()
 
     app = FastAPI(
         title="Visual Generation Evaluation Workbench",
@@ -172,12 +198,15 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
     app.state.job_manager = manager
+    result_catalog = ResultCatalog(GEN_OUTPUT_ROOT, BENCHMARK_ROOT)
     app.include_router(pipeline_editor_router(manager, _pipeline_payload))
-    app.include_router(comparison_router(ResultCatalog(GEN_OUTPUT_ROOT, BENCHMARK_ROOT)))
+    app.include_router(comparison_router(result_catalog))
     app.include_router(outpainting_comparison_router(OutpaintingResultCatalog(OUTPAINTING_EVAL_ROOT)))
     app.include_router(auxiliary_router(MarkdownStore(MARKDOWN_ROOT)))
     app.include_router(dataset_router())
-    app.include_router(canvas_board_router(CanvasStore(OUTPUT_ROOT / "canvas"), ResultCatalog(GEN_OUTPUT_ROOT, BENCHMARK_ROOT)))
+    app.include_router(canvas_board_router(CanvasStore(OUTPUT_ROOT / "canvas"), result_catalog))
+    app.include_router(folder_organizer_router(OUTPUT_ROOT / ".folder-organizer", result_catalog))
+    app.include_router(display_translation_router(translations))
     app.mount("/static", StaticFiles(directory=STATIC_ROOT), name="static")
     app.mount("/files/output", StaticFiles(directory=OUTPUT_ROOT), name="output-files")
     app.mount(
@@ -277,6 +306,7 @@ def create_app() -> FastAPI:
         benchmark_dir = (BENCHMARK_ROOT / benchmark_name).resolve()
         for sample in samples:
             item = sample.model_dump()
+            item.update(benchmark_prompt_text(sample))
             urls: list[str] = []
             for image_path in sample.input_images:
                 resolved = Path(image_path).resolve()
@@ -313,6 +343,10 @@ def create_app() -> FastAPI:
                                      "thumbnail_url": _input_image_url(str(thumbnail)) if thumbnail.is_file() else url})
                 item["preview_images"] = previews
             public_samples.append(item)
+        cached = translations.cached([item["prompt_original"] for item in public_samples if not item["prompt_zh"]])
+        for item in public_samples:
+            if not item["prompt_zh"]:
+                item["prompt_zh"] = cached.get(item["prompt_original"], "")
         return {"name": benchmark_name, "samples": public_samples}
 
     @app.delete(f"/api/benchmarks/{AUTO_RELIGHT_BENCHMARK}/samples/{{sample_id}}")

@@ -3,11 +3,13 @@ import { mountBoardExport } from "./canvas-board-export.js?v=21";
 import { copyCanvasTable } from "./canvas-board-transfer.js?v=2";
 import { toggleSelection } from "./canvas-board-groups.js?v=2";
 import { mountEvaluationDialog } from "./comparison-evaluation.js?v=3";
-import { mountComparisonSources } from "./comparison-sources.js?v=6";
+import { mountComparisonSources, relightBenchmarks, relightComparisonSource } from "./comparison-sources.js?v=13";
 import { comparisonSampleText, localizedLightingCaseIds } from "./comparison-lighting-text.js?v=1";
+import { cachedChinese, promptMarkup, resultPrompts, translatePrompts } from "./display-prompt.js?v=1";
 
 const $ = (selector) => document.querySelector(selector);
 const matrix = $("#matrixViewport");
+const matrixScroll = $("#matrixScrollControls");
 const methodColumns = $("#methodColumns");
 const maximumColumns = 16;
 const escapeHtml = (value) => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
@@ -17,7 +19,7 @@ const editingModes = {
 };
 const state = { catalog: { sources: [], pipeline_labels: {} }, sourceId: "", columns: [], rows: [], page: 1, total: 0, selected: null, samples: [], sampleDraft: new Set(), groupRecords: [], groupDraft: new Set(), requestId: 0 };
 const presentationKey = "workbench.compare.presentation.v1";
-const presentation = { sampleLayout: "combined", showGt: true, onlyCommon: false, titles: {}, layouts: {}, source: "" };
+const presentation = { sampleLayout: "combined", showGt: true, onlyCommon: false, titles: {}, layouts: {}, source: "", relightBenchmark: "", relightFilters: {} };
 try {
   const saved = JSON.parse(localStorage.getItem(presentationKey)) || {};
   if (saved.sampleLayout === "split") presentation.sampleLayout = "split";
@@ -26,11 +28,27 @@ try {
   if (saved.titles && typeof saved.titles === "object") presentation.titles = saved.titles;
   if (saved.layouts && typeof saved.layouts === "object") presentation.layouts = saved.layouts;
   if (typeof saved.source === "string") presentation.source = saved.source;
+  if (typeof saved.relightBenchmark === "string") presentation.relightBenchmark = saved.relightBenchmark;
+  if (saved.relightFilters && typeof saved.relightFilters === "object") presentation.relightFilters = saved.relightFilters;
 } catch {}
 let columnSequence = 0;
 let columnDrag = null;
 let importingCanvas = false;
 let copySelection = null, copyingCanvas = false;
+
+function measureMatrixScroll() {
+  const width = matrix.clientWidth, contentWidth = matrix.scrollWidth;
+  matrixScroll.hidden = width >= contentWidth;
+  if (matrixScroll.hidden) return;
+  matrixScroll.max = contentWidth - width;
+  matrixScroll.value = matrix.scrollLeft;
+  matrixScroll.style.width = `${width}px`;
+  matrixScroll.style.setProperty("--scroll-thumb-width", `${Math.max(22, Math.round(width * width / contentWidth))}px`);
+}
+
+matrixScroll.addEventListener("input", () => { matrix.scrollLeft = matrixScroll.valueAsNumber; });
+matrix.addEventListener("scroll", () => { matrixScroll.value = matrix.scrollLeft; }, { passive: true });
+new ResizeObserver(measureMatrixScroll).observe(matrix);
 
 function savePresentation() {
   try { localStorage.setItem(presentationKey, JSON.stringify(presentation)); } catch {}
@@ -54,7 +72,10 @@ function currentSource() {
 
 function columnLayout() {
   const source = currentSource()?.id;
-  return source ? (presentation.layouts[source] ??= { columns: [], order: [] }) : null;
+  if (!source) return null;
+  const { prompt_version, editing_mode } = relightFilters();
+  const key = prompt_version || editing_mode ? JSON.stringify([source, prompt_version, editing_mode]) : source;
+  return presentation.layouts[key] ??= { columns: [], order: [] };
 }
 
 function currentColumnOrder(layout) {
@@ -180,7 +201,52 @@ function durationLabel(value) {
 }
 
 function methods() {
-  return currentSource()?.methods || [];
+  const available = currentSource()?.methods || [];
+  const { prompt_version, editing_mode } = relightFilters();
+  if (!prompt_version && !editing_mode) return available;
+  return available.flatMap(method => {
+    const runs = method.runs.filter(run => (!prompt_version || run.prompt_version === prompt_version)
+      && (!editing_mode || run.editing_mode === editing_mode));
+    return runs.length ? [{ ...method, runs, configs: [...new Set(runs.map(run => run.config_name))].sort() }] : [];
+  });
+}
+
+function relightSources() {
+  return [...relightBenchmarks.keys()].flatMap(id => state.catalog.sources.filter(source => source.id === id));
+}
+
+function relightFilters() {
+  return relightBenchmarks.has(state.sourceId) ? presentation.relightFilters[state.sourceId] || {} : {};
+}
+
+function renderRelightControls() {
+  const active = relightBenchmarks.has(state.sourceId);
+  for (const id of ["relightBenchmarkField", "relightVersionField", "relightModeField"]) $("#" + id).classList.toggle("hidden", !active);
+  if (!active) return;
+  presentation.relightBenchmark = state.sourceId;
+  const benchmark = $("#relightBenchmarkSelect");
+  benchmark.replaceChildren(...relightSources().map(source =>
+    new Option(`${relightBenchmarks.get(source.id)} · ${source.sample_count}`, source.id)));
+  benchmark.value = state.sourceId;
+
+  const runs = currentSource().methods.flatMap(method => method.runs);
+  const filters = relightFilters();
+  const versions = [...new Set(runs.map(run => run.prompt_version).filter(Boolean))].sort((a, b) => b - a);
+  const version = versions.includes(filters.prompt_version) ? filters.prompt_version : null;
+  const mode = Object.keys(editingModes).filter(key =>
+    runs.some(run => (!version || run.prompt_version === version) && run.editing_mode === key));
+  const selectedMode = mode.includes(filters.editing_mode) ? filters.editing_mode : null;
+  presentation.relightFilters[state.sourceId] = {
+    ...(version ? { prompt_version: version } : {}),
+    ...(selectedMode ? { editing_mode: selectedMode } : {}),
+  };
+  const versionSelect = $("#relightVersionSelect"), modeSelect = $("#relightModeSelect");
+  versionSelect.replaceChildren(new Option("全部版本", ""), ...versions.map(v => new Option(`V${v}`, v)));
+  modeSelect.replaceChildren(new Option("全部编辑方式", ""), ...mode.map(key => new Option(editingModes[key].label, key)));
+  versionSelect.value = version ?? "";
+  modeSelect.value = selectedMode ?? "";
+  versionSelect.disabled = !versions.length;
+  modeSelect.disabled = !mode.length;
 }
 
 function renderSubsetFilters(keep = false) {
@@ -214,17 +280,18 @@ function renderColumns() {
   const layout = columnLayout();
   const byKey = new Map(state.columns.map((column, index) => [`model:${column.id}`, index]));
   const order = layout ? currentColumnOrder(layout) : [...byKey.keys()];
+  const available = methods();
   methodColumns.innerHTML = order.filter(key => byKey.has(key)).map((key, position) => {
     const index = byKey.get(key);
     const column = state.columns[index];
-    const method = methods().find((item) => item.pipeline === column.pipeline);
+    const method = available.find((item) => item.pipeline === column.pipeline);
     const allRuns = method?.runs || [];
     const availableModes = Object.keys(editingModes).filter(mode => allRuns.some(run => run.editing_mode === mode));
     if (column.editing_mode && !availableModes.includes(column.editing_mode)) column.editing_mode = null;
     const modeRuns = allRuns.filter(run => !column.editing_mode || run.editing_mode === column.editing_mode);
     const availableConfigs = (method?.configs || []).filter(config => !column.editing_mode || modeRuns.some(run => run.config_name === config));
     if (column.config_name && !availableConfigs.includes(column.config_name)) column.config_name = null;
-    const options = methods().map((item) => `<option value="${escapeHtml(item.pipeline)}" ${column.pipeline === item.pipeline ? "selected" : ""}>${escapeHtml(label(item.pipeline))}</option>`).join("");
+    const options = available.map((item) => `<option value="${escapeHtml(item.pipeline)}" ${column.pipeline === item.pipeline ? "selected" : ""}>${escapeHtml(label(item.pipeline))}</option>`).join("");
     const configs = availableConfigs.map((config) => `<option value="${escapeHtml(config)}" ${column.config_name === config ? "selected" : ""}>${escapeHtml(configLabel(config))}</option>`).join("");
     const modeOptions = availableModes.map(mode => `<option value="${mode}" ${column.editing_mode === mode ? "selected" : ""}>${editingModes[mode].label}</option>`).join("");
     const runs = new Map();
@@ -238,7 +305,7 @@ function renderColumns() {
       <select data-method-field="config_name" aria-label="配置"><option value="">全部配置</option>${configs}</select>
       <select data-method-field="run_id" aria-label="生成批次"><option value="">最新结果（按样本）</option>${[...runs.values()].map((run) => `<option value="${escapeHtml(run.id)}" ${column.run_id === run.id ? "selected" : ""}>${escapeHtml(dateLabel(run.batch_started_at) + " · " + configLabel(run.config_name) + " · " + run.id)}</option>`).join("")}</select></div>`;
   }).join("");
-  $("#addMethodBtn").disabled = !methods().length || state.columns.length >= maximumColumns;
+  $("#addMethodBtn").disabled = !available.length || state.columns.length >= maximumColumns;
   if (layout) {
     layout.columns = state.columns;
     layout.order = order;
@@ -338,22 +405,20 @@ function startHeadingEdit(heading) {
   input.select();
 }
 
-function samplePrompt(prompt) {
-  if (!prompt) return "";
-  const characters = Array.from(prompt);
-  if (characters.length <= 120) return `<p class="sample-prompt">${escapeHtml(prompt)}</p>`;
-  const excerpt = characters.slice(0, 120).join("").replace(/\s+/g, " ").trimEnd();
-  return `<details class="sample-prompt prompt-details"><summary><span class="prompt-excerpt">${escapeHtml(excerpt)}…</span><span class="prompt-more">展开提示词</span><span class="prompt-less">收起提示词</span></summary><p>${escapeHtml(prompt)}</p></details>`;
-}
+const sampleChinese = (row, text) => row === text ? row.prompt_zh : text.prompt;
 
 function resultDetailsMarkup(record, includeMedia = true) {
   const mode = editingModes[record.editing_mode];
   const modeInfo = mode ? `${mode.label} · ${mode.promptFile}<br />` : "";
   const review = record.agent_review;
-  const reviewInfo = review ? `<p><strong>VLM 检查 · ${review.selected === "retry" ? "采用重试" : "保留首图"}</strong><br />${escapeHtml(review.diagnosis)}<br />${escapeHtml(review.reason)}</p>` : "";
+  const reviewInfo = review ? `<p><strong>VLM 检查 · ${review.selected === "retry" ? "采用重试" : "保留首图"}</strong></p>`
+    + promptMarkup(review.diagnosis, "", { label: "诊断" })
+    + promptMarkup(review.observation, "", { label: "检查观察" })
+    + promptMarkup(review.reason, "", { label: "选择理由" })
+    + (Array.isArray(review.checks) ? review.checks.filter(check => typeof check === "string").map(check => promptMarkup(check, "", { label: "检查要点" })).join("") : "") : "";
   const media = includeMedia ? imageButtons(record.reference_urls) + (record.reference_video_urls || [])
     .map(url => `<video class="comparison-video" controls playsinline preload="none" src="${escapeHtml(url)}"></video>`).join("") : "";
-  return `<p>${escapeHtml(dateLabel(record.batch_started_at))}<br />${modeInfo}${escapeHtml(configLabel(record.config_name))} · seed ${escapeHtml(record.seed ?? "随机")} · ${escapeHtml(record.width)}×${escapeHtml(record.height)} · ${escapeHtml(record.num_inference_steps)} steps<br />生成耗时 ${escapeHtml(durationLabel(record.generation_duration_seconds))}</p>${reviewInfo}<p>${escapeHtml(record.prompt)}</p>${record.negative_prompt ? `<p>Negative: ${escapeHtml(record.negative_prompt)}</p>` : ""}${media}`;
+  return `<p>${escapeHtml(dateLabel(record.batch_started_at))}<br />${modeInfo}${escapeHtml(configLabel(record.config_name))} · 随机种子 ${escapeHtml(record.seed ?? "随机")} · ${escapeHtml(record.width)}×${escapeHtml(record.height)} · ${escapeHtml(record.num_inference_steps)} 步<br />生成耗时 ${escapeHtml(durationLabel(record.generation_duration_seconds))}</p>${resultPrompts(record)}${reviewInfo}${media}`;
 }
 
 function renderResultCell(records, version = 0, imageIndex = 0, offline = false) {
@@ -408,7 +473,7 @@ function comparisonTableMarkup(rows, { source, columns, split, showGt, headings,
     const text = comparisonSampleText(row);
     const taskLabel = text.taskLabel || ({ LightGuidedRelighting: "光源引导的重打光", LightGuidedVideoRelighting: "光源引导的视频重打光" })[row.task_type] || row.task_type;
     return `<tr data-copy-row="${escapeHtml(row.case_id)}">
-    <td class="sample-column" data-copy-column="${split ? "text" : "sample"}"><div class="sample-label-line">${offline ? "" : copySelector("row", row.case_id, text.label)}<strong>${escapeHtml(text.label)}</strong></div><div class="row-tags"><span>${escapeHtml(taskLabel)}</span>${source?.subsets?.length ? `<span>${escapeHtml(row.source_label)}</span>` : ""}${row.match_kind === "unresolved" ? '<span class="warning-tag">待分组</span>' : ""}${row.match_kind === "manual" ? '<span>手动分组</span>' : ""}${row.different_inputs ? '<span class="warning-tag" title="这些结果的输入内容不同，可展开各单元格详情核对">输入不同</span>' : ""}</div>${samplePrompt(text.prompt)}${split ? "" : imageButtons(row.reference_urls)}</td>
+    <td class="sample-column" data-copy-column="${split ? "text" : "sample"}"><div class="sample-label-line">${offline ? "" : copySelector("row", row.case_id, text.label)}<strong>${escapeHtml(text.label)}</strong></div><div class="row-tags"><span>${escapeHtml(taskLabel)}</span>${source?.subsets?.length ? `<span>${escapeHtml(row.source_label)}</span>` : ""}${row.match_kind === "unresolved" ? '<span class="warning-tag">待分组</span>' : ""}${row.match_kind === "manual" ? '<span>手动分组</span>' : ""}${row.different_inputs ? '<span class="warning-tag" title="这些结果的输入内容不同，可展开各单元格详情核对">输入不同</span>' : ""}</div>${promptMarkup(row.prompt, sampleChinese(row, text), { fold: true })}${split ? "" : imageButtons(row.reference_urls)}</td>
     ${split ? inputColumn(row.reference_urls) : ""}
     ${showGt ? `<td class="gt-column" data-order-key="gt">${row.gt_url ? imageButton(row.gt_url, "GT 参考图", 384, "cell-image-button") : '<div class="cell-missing">—</div>'}</td>` : ""}
     ${columns.map((column, columnIndex) => {
@@ -423,6 +488,7 @@ function renderMatrix() {
   if (columnDrag?.surface === matrix) finishColumnDrag();
   if (!state.rows.length) {
     matrix.innerHTML = '<div class="compare-empty">暂无匹配的生成结果</div>';
+    measureMatrixScroll();
     syncCopySelection();
     return;
   }
@@ -430,8 +496,10 @@ function renderMatrix() {
     source: currentSource(), columns: state.columns, split: presentation.sampleLayout === "split",
     showGt: presentation.showGt && state.rows.some(row => row.gt_url),
   });
+  translatePrompts(matrix);
   const layout = columnLayout();
   if (layout) applyColumnOrder(matrix.querySelector("table"), currentColumnOrder(layout));
+  measureMatrixScroll();
   syncCopySelection();
 }
 
@@ -468,6 +536,7 @@ function comparisonQuery(page, pageSize) {
   const localizedIds = localizedLightingCaseIds(source, query).filter(id => state.selected === null || state.selected.has(id));
   return {
     source,
+    ...relightFilters(),
     columns: state.columns.map(({ pipeline, editing_mode, config_name, run_id }) => ({ pipeline, editing_mode, config_name, run_id })),
     ...subsetFilters(),
     sample_ids: localizedIds.length ? localizedIds : [...(state.selected || [])],
@@ -533,7 +602,11 @@ async function comparisonCanvas(includeLabels, selection = null, includeTable = 
       return {
         label: includeLabels ? text.label.slice(0, 200) : "",
         cells: columns.map(({ key, referenceIndex }) => {
-          if (key === "text") return { kind: "text", text: [text.label, text.prompt].filter(Boolean).join("\n").slice(0, 10000) };
+          if (key === "text") return {
+            kind: "text", text: [text.label, row.prompt].filter(Boolean).join("\n").slice(0, 10000),
+            provenance: { role: "sample_text", prompt_prefix: text.label, prompt_original: row.prompt || "",
+              prompt_zh: sampleChinese(row, text) || "" },
+          };
           if (key === "inputs") {
             return imageCell(row.reference_urls[referenceIndex], { role: "input", source: row.source, sample_id: row.label });
           }
@@ -543,7 +616,9 @@ async function comparisonCanvas(includeLabels, selection = null, includeTable = 
           const record = row.cells[index]?.[version];
           return record ? imageCell(record.image_urls[imageIndex], {
             role: "output", pipeline: record.pipeline, config_name: record.config_name,
-            run_id: record.run_id, sample_id: record.sample_id, source: record.source, prompt: record.prompt,
+            run_id: record.run_id, sample_id: record.sample_id, source: record.source, result_id: record.result_id || "",
+            prompt: record.prompt || "", prompt_zh: record.prompt_zh || "", negative_prompt: record.negative_prompt || "",
+            generation_prompt: record.generation_prompt || record.prompt || "", editing_mode: record.editing_mode || "",
           }) : { kind: "empty" };
         }),
       };
@@ -555,10 +630,11 @@ async function comparisonCanvas(includeLabels, selection = null, includeTable = 
       source, columns: methods, split: splitInputs, showGt: gtAvailable, headings, versions,
     });
     applyColumnOrder(template.content.querySelector("table"), order);
+    await translatePrompts(template.content);
     layout.comparisonTable = {
       markup: template.innerHTML,
       styles: [...document.querySelectorAll('link[rel="stylesheet"]')].map(link => new URL(link.href))
-        .filter(url => url.origin === location.origin && ["/static/styles.css", "/static/compare.css"].includes(url.pathname))
+        .filter(url => url.origin === location.origin && ["/static/styles.css", "/static/compare.css", "/static/display-prompt.css"].includes(url.pathname))
         .map(url => url.href),
     };
   }
@@ -611,16 +687,19 @@ function selectSource(requestedColumns = null) {
   presentation.source = currentSource()?.id || "";
   $("#lightingProbeReport").classList.toggle("hidden", state.sourceId !== "benchmark:auto_relight_test_v1");
   renderSubsetFilters();
-  const methodNames = new Set(methods().map((method) => method.pipeline));
+  renderRelightControls();
+  const available = methods();
+  const methodNames = new Set(available.map((method) => method.pipeline));
   const saved = columnLayout()?.columns || [];
   state.columns = requestedColumns || saved.filter((column) => methodNames.has(column.pipeline)).slice(0, maximumColumns);
   columnSequence = Math.max(columnSequence, ...state.columns.map((column) => column.id));
   if (!state.columns.length) {
-    const preset = currentSource()?.default_columns;
+    const preset = currentSource()?.default_columns?.filter(column => available.some(method =>
+      method.pipeline === column.pipeline && method.configs.includes(column.config_name)));
     if (preset?.length) state.columns = preset.map(column => ({ ...column, id: ++columnSequence, run_id: null }));
     else {
-      const showAllMethods = currentSource()?.subsets?.length || state.sourceId === "benchmark:auto_relight_test_v1";
-      state.columns = methods().slice(0, showAllMethods ? 8 : 2).map((method) => ({ id: ++columnSequence, pipeline: method.pipeline, config_name: null, run_id: null }));
+      const showAllMethods = relightBenchmarks.has(state.sourceId) || currentSource()?.subsets?.length || state.sourceId === "benchmark:auto_relight_test_v1";
+      state.columns = available.slice(0, showAllMethods ? 8 : 2).map((method) => ({ id: ++columnSequence, pipeline: method.pipeline, config_name: null, run_id: null }));
     }
   }
   $("#groupsBtn").disabled = state.sourceId !== "users";
@@ -636,6 +715,8 @@ async function refresh(keep = true) {
   state.catalog = await api("/api/comparison/catalog");
   const restored = state.catalog.sources.some((source) => source.id === previous);
   state.sourceId = restored ? previous : state.catalog.sources[0]?.id || "";
+  if (requested && (url.has("config") || url.get("preset") === "all")) delete presentation.relightFilters[requested];
+  renderRelightControls();
   renderSources(state.catalog.sources, state.sourceId);
   if (restored) {
     if (keep) {
@@ -660,15 +741,17 @@ function renderSampleChoices() {
   const query = $("#sampleFilter").value.toLowerCase();
   $("#sampleChoices").innerHTML = state.samples.map(sample => {
     const text = comparisonSampleText(sample);
-    if (!`${sample.label} ${sample.prompt} ${text.label} ${text.prompt}`.toLowerCase().includes(query)) return "";
-    return `<label class="compare-choice"><input type="checkbox" data-sample-key="${escapeHtml(sample.case_id)}" ${state.sampleDraft.has(sample.case_id) ? "checked" : ""} /><span><strong>${escapeHtml(text.label)}</strong>${currentSource()?.subsets?.length ? `<p>${escapeHtml(sample.source_label)}</p>` : ""}<p>${escapeHtml(text.prompt)}</p></span></label>`;
+    const chinese = sampleChinese(sample, text);
+    if (!`${sample.label} ${sample.prompt} ${text.label} ${chinese || cachedChinese(sample.prompt)}`.toLowerCase().includes(query)) return "";
+    return `<label class="compare-choice"><input type="checkbox" data-sample-key="${escapeHtml(sample.case_id)}" ${state.sampleDraft.has(sample.case_id) ? "checked" : ""} /><span><strong>${escapeHtml(text.label)}</strong>${currentSource()?.subsets?.length ? `<p>${escapeHtml(sample.source_label)}</p>` : ""}${promptMarkup(sample.prompt, chinese, { fold: true })}</span></label>`;
   }).join("");
+  translatePrompts($("#sampleChoices"));
   $("#sampleSelectionCount").textContent = `${state.sampleDraft.size} / ${state.samples.length}`;
 }
 
 async function openSamples() {
   try {
-    const data = await api(`/api/comparison/samples?${new URLSearchParams({ source: currentSource().id, ...subsetFilters() })}`);
+    const data = await api(`/api/comparison/samples?${new URLSearchParams({ source: currentSource().id, ...subsetFilters(), ...relightFilters() })}`);
     state.samples = data.samples;
     state.sampleDraft = new Set(state.selected === null ? state.samples.map((sample) => sample.case_id) : state.selected);
     $("#sampleFilter").value = ""; renderSampleChoices(); $("#samplesDialog").showModal();
@@ -677,7 +760,8 @@ async function openSamples() {
 
 function renderGroupChoices() {
   const query = $("#groupFilter").value.toLowerCase();
-  $("#groupChoices").innerHTML = state.groupRecords.filter((record) => `${record.pipeline} ${record.prompt} ${record.label}`.toLowerCase().includes(query)).map((record) => `<label class="compare-choice"><input type="checkbox" data-result-key="${escapeHtml(record.result_id)}" ${state.groupDraft.has(record.result_id) ? "checked" : ""} />${previewImage(record.image_urls[0], "结果缩略图", 55)}<span><strong>${escapeHtml(label(record.pipeline))} · ${escapeHtml(record.label)}</strong><p>${escapeHtml(record.prompt)}</p><p>${escapeHtml(dateLabel(record.batch_started_at))} · ${escapeHtml(configLabel(record.config_name))}</p></span></label>`).join("");
+  $("#groupChoices").innerHTML = state.groupRecords.filter((record) => `${record.pipeline} ${record.prompt} ${record.prompt_zh || cachedChinese(record.prompt)} ${record.label}`.toLowerCase().includes(query)).map((record) => `<label class="compare-choice"><input type="checkbox" data-result-key="${escapeHtml(record.result_id)}" ${state.groupDraft.has(record.result_id) ? "checked" : ""} />${previewImage(record.image_urls[0], "结果缩略图", 55)}<span><strong>${escapeHtml(label(record.pipeline))} · ${escapeHtml(record.label)}</strong>${promptMarkup(record.prompt, record.prompt_zh, { fold: true })}<p>${escapeHtml(dateLabel(record.batch_started_at))} · ${escapeHtml(configLabel(record.config_name))}</p></span></label>`).join("");
+  translatePrompts($("#groupChoices"));
 }
 
 async function saveGroup(reset) {
@@ -688,12 +772,28 @@ async function saveGroup(reset) {
   } catch (error) { $("#groupError").textContent = error.message; }
 }
 
-const renderSources = mountComparisonSources($("#comparisonSourcePicker"), (id) => {
-  if (id === state.sourceId) return;
+function changeSource(id) {
+  if (!id || id === state.sourceId) return;
   state.sourceId = id;
   renderSources(state.catalog.sources, id);
   selectSource();
-}, escapeHtml);
+}
+const renderSources = mountComparisonSources($("#comparisonSourcePicker"), id => {
+  if (id === relightComparisonSource) {
+    const available = relightSources();
+    id = (available.find(source => source.id === presentation.relightBenchmark) || available[0])?.id;
+  }
+  changeSource(id);
+});
+$("#relightBenchmarkSelect").addEventListener("change", event => changeSource(event.target.value));
+for (const [id, key] of [["relightVersionSelect", "prompt_version"], ["relightModeSelect", "editing_mode"]]) {
+  $("#" + id).addEventListener("change", event => {
+    const value = event.target.value;
+    presentation.relightFilters[state.sourceId] = { ...relightFilters(),
+      [key]: key === "prompt_version" ? Number(value) || null : value || null };
+    selectSource();
+  });
+}
 $("#subsetGroupSelect").addEventListener("change", () => {
   $("#subsetSelect").value = ""; renderSubsetFilters(true);
   state.selected = null; state.page = 1; loadView();
@@ -804,6 +904,7 @@ $("#matrixViewport").addEventListener("toggle", (event) => {
   if (!cell) return;
   const record = state.rows[Number(cell.dataset.row)].cells[Number(cell.dataset.cellColumn)][Number(details.dataset.detailVersion)];
   details.insertAdjacentHTML("beforeend", resultDetailsMarkup(record));
+  translatePrompts(details);
 }, true);
 document.addEventListener("click", (event) => {
   const target = event.target.closest("[data-full-image]");

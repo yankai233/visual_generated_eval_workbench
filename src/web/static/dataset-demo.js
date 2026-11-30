@@ -7,10 +7,10 @@
   const modes = {canvas_only:'图上涂鸦 + 图中文字', scribble_text:'图上涂鸦 + 外部文本', canvas_text:'图上涂鸦、图中文字 + 外部文本'};
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt = (n, unit='ms') => n == null ? '—' : `${Number(n).toFixed(unit === 's' ? 2 : 1)} ${unit}`;
-  let apiBase = '/api/datasets/', data, timing, activeUid, currentMode = 'canvas_only', detailSerial = 0;
+  let data, timing, activeUid, currentMode = 'canvas_only', detailSerial = 0;
   let scene, layers = [], selected = new Set(), undo = [], editorSerial = 0, drag = null;
   const collection = new URLSearchParams(location.search).get('collection') || 'v2';
-  const url = (resource, params={}) => apiBase + resource + '?' + new URLSearchParams({collection,...params});
+  const url = (resource, params={}) => '/api/datasets/' + resource + '?' + new URLSearchParams({collection,...params});
   const asset = (key, layer) => url('asset', {scene:key, layer});
   function showError(error) { $('error').textContent = String(error.message || error); $('error').hidden = false; }
   function clearError() { $('error').hidden = true; }
@@ -221,16 +221,11 @@
   $('downloadTiming').onclick=()=>{if(timing?.status==='complete')download(new Blob([JSON.stringify(timing,null,2)],{type:'application/json'}),'prism-v2-timings.json');};
 
   async function init() {
-    if(location.protocol==='file:') throw new Error('请通过生成评测台的“查看数据集”入口打开，或访问 http://服务器地址:8777；此 HTML 使用按需渲染接口。');
-    try { data=await get('catalog'); }
-    catch (_) {
-      const bridge=new URL(location.origin);bridge.port='8777';apiBase=bridge.origin+'/api/datasets/';
-      data=await get('catalog');
-    }
+    if(location.protocol==='file:') throw new Error('请通过生成评测台的「查看数据集」入口打开。');
+    data=await get('catalog');
     $('service').textContent=data.name+' · 只读数据服务已连接';
     $('collectionSelect').innerHTML=(data.collections || [{id:'v2',name:'v2 · 20 场景试验'}]).map(c=>`<option value="${escape(c.id)}" ${c.id===collection?'selected':''}>${escape(c.name)}</option>`).join('');
     $('collectionSelect').onchange=()=>{const next=new URL(location.href);next.searchParams.set('collection',$('collectionSelect').value);location.assign(next.href);};
-    if(location.port==='8777'){const home=new URL(location.href);home.port='7861';home.pathname='/';home.search='';$('backHome').href=home.href;}
     const s=data.summary;
     $('metrics').innerHTML=metric(s.scenes,'本轮原始场景')+metric(s.records,'编辑方案')+metric(s.states.accepted||0,'自动验收通过')+metric(s.records-(s.states.accepted||0),'未通过 / 拦截')+metric('0','派生图像落盘 · 按需重建');
     const pilot=data.scenes.filter(s=>s.dataset==='PrismLayersPro');
@@ -244,5 +239,5 @@
     if(!s.states.accepted)$('statusFilter').value='';
     renderList();
   }
-  init().catch(error=>{ $('service').textContent='连接失败';showError(`${error.message}。若通过 SSH 访问，请同时转发 7861 与 8777 端口。`); });
+  init().catch(error=>{ $('service').textContent='数据加载失败';showError(error); });
 })();

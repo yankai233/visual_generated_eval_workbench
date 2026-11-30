@@ -13,6 +13,7 @@ from typing import Any, Callable
 
 import yaml
 
+from src.data.directory_paths import publish_result
 from src.data.sample_identity import atomic_json, prepare_sample
 from src.data.schemas import SampleModel
 
@@ -127,7 +128,8 @@ class PreviewStore:
             # failed (for example due to a transient disk-full condition).
             paths = [path for _, path in sorted(entry["saved_images"].items())]
             result = {**context["result"], "images": paths}
-            atomic_json(directory / "result.json", result)
+            with publish_result(directory):
+                atomic_json(directory / "result.json", result)
             return {"job_id": result["job_id"], "unit_id": context["unit_id"],
                     "image_index": index, "path": str(destination), "output_dir": str(directory),
                     "saved_images": {str(i): path for i, path in entry["saved_images"].items()},

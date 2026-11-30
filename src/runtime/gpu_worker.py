@@ -19,6 +19,7 @@ from src.pipelines.base import (
     PipelineControl,
 )
 from src.pipelines.registry import get_pipeline
+from src.data.directory_paths import publish_result
 from src.data.sample_identity import atomic_json
 from src.runtime.timing import StepTiming
 
@@ -201,7 +202,8 @@ def run_gpu_worker(
                     "metadata": result.metadata,
                 }
                 if save_images:
-                    _write_json(output_dir / "result.json", result_payload)
+                    with publish_result(output_dir):
+                        _write_json(output_dir / "result.json", result_payload)
                 message_queue.put(
                     {
                         "type": "unit_completed",

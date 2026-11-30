@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>结果对比</title>
     <link rel="stylesheet" href="/static/styles.css?v=20261019-6" />
+    <link rel="stylesheet" href="/static/display-prompt.css?v=1" />
     <link rel="stylesheet" href="/static/canvas-board.css?v=16" />
-    <link rel="stylesheet" href="/static/canvas-fonts.css?v=1" />
-    <link rel="stylesheet" href="/static/benchmark-folders.css?v=2" />
-    <link rel="stylesheet" href="/static/compare.css?v=19" />
+    <link rel="stylesheet" href="/static/canvas-fonts.css?v=2" />
+    <link rel="stylesheet" href="/static/benchmark-folders.css?v=5" />
+    <link rel="stylesheet" href="/static/compare.css?v=21" />
     <link rel="stylesheet" href="/static/auxiliary-window.css?v=3" />
   </head>
   <body>
@@ -31,6 +32,9 @@
             <button id="sourcePickerButton" type="button" aria-labelledby="comparisonSourceLabel sourcePickerButton" aria-expanded="false" aria-controls="sourcePickerMenu" disabled>加载中…</button>
             <div id="sourcePickerMenu" class="comparison-source-menu" hidden></div>
           </div>
+          <label id="relightBenchmarkField" class="field hidden"><span>Benchmark</span><select id="relightBenchmarkSelect" aria-label="选择重打光 Benchmark"></select></label>
+          <label id="relightVersionField" class="field hidden"><span>提示词版本</span><select id="relightVersionSelect" aria-label="选择提示词版本"></select></label>
+          <label id="relightModeField" class="field hidden"><span>编辑方式</span><select id="relightModeSelect" aria-label="选择重打光编辑方式"></select></label>
           <label id="subsetGroupField" class="field hidden"><span>子集</span><select id="subsetGroupSelect" aria-label="选择任务子集"></select></label>
           <label id="subsetField" class="field hidden"><span>测试集</span><select id="subsetSelect" aria-label="选择子集内的测试集"></select></label>
           <button id="samplesBtn" class="secondary-button">选择样本</button>
@@ -62,7 +66,10 @@
         </div>
       </section>
       <p id="compareError" class="inline-error hidden" role="alert"></p>
-      <section id="matrixViewport" class="matrix-viewport panel" aria-label="结果对比表" tabindex="0"><div class="compare-empty">加载中…</div></section>
+      <div class="matrix-frame">
+        <input id="matrixScrollControls" class="matrix-horizontal-scroll" type="range" min="0" max="0" step="any" value="0" aria-label="横向滚动结果对比表" aria-controls="matrixViewport" hidden />
+        <section id="matrixViewport" class="matrix-viewport panel" aria-label="结果对比表" tabindex="0"><div class="compare-empty">加载中…</div></section>
+      </div>
       <nav class="compare-pagination"><button id="prevPageBtn" class="secondary-button">上一页</button><span id="pageLabel">1 / 1</span><button id="nextPageBtn" class="secondary-button">下一页</button></nav>
     </main>
     <dialog id="samplesDialog" class="yaml-dialog">
@@ -101,6 +108,6 @@
       </form>
     </dialog>
     <dialog id="imageDialog" class="image-dialog"><button id="closeImageBtn" class="image-close" aria-label="关闭">×</button><img id="largeImage" alt="图像预览" /></dialog>
-    <script type="module" src="/static/compare.js?v=47"></script>
+    <script type="module" src="/static/compare.js?v=58"></script>
   </body>
 </html>

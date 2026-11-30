@@ -172,6 +172,9 @@ def _normalize_record(
     normalized["input_images"] = [str(path) for path in input_images if path]
 
     extra = dict(raw.get("extra", {}))
+    category = raw.get("category")
+    if raw.get("task") == "single_image_auto_relighting" and isinstance(category, str) and category:
+        extra["relighting_subject"] = "portrait" if category == "portrait" else "scene"
     if isinstance(prompt, dict):
         extra["prompts"] = prompt
     for key in ("evaluation_focus", "source"):

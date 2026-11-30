@@ -6,6 +6,9 @@ import { mountBoardShortcuts } from "./canvas-board-shortcuts.js?v=1";
 import { mountRowLabelGestures, rowLabelMarkup } from "./canvas-board-label.js?v=2";
 import { canvasTableFits, copyCanvasTable, readCanvasTable, clearCanvasTable } from "./canvas-board-transfer.js?v=2";
 import { shiftSelection, toggleSelection } from "./canvas-board-groups.js?v=2";
+import { buildBenchmarkFolders } from "./benchmark-folders.js?v=13";
+import { buildFolderTree, folderDirectory, mountFolderBrowser } from "./folder-organizer.js?v=6";
+import { chineseText, promptMarkup, resultPrompts, translatePrompts } from "./display-prompt.js?v=1";
 
 const $ = selector => document.querySelector(selector);
 const escapeHtml = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
@@ -23,14 +26,17 @@ const layout = () => ({ title: state.board.title, cell_width: state.board.cell_w
   text_styles: structuredClone(state.board.text_styles || TEXT_DEFAULTS), column_labels: state.board.column_labels.slice() });
 const displayImageUrl = bulbSourceUrl;
 
-function imageDetails(cell) {
+function imageDetails(cell, recovered = {}) {
   const provenance = cell.provenance || {};
-  let prompt = provenance.prompt || "";
-  if (!prompt && provenance.request) {
-    try { prompt = JSON.parse(provenance.request).prompt || ""; }
+  let record = { ...provenance, ...recovered };
+  if (!record.prompt && provenance.request) {
+    try { record = { ...JSON.parse(provenance.request), ...record }; }
     catch { /* Older image records may not contain a JSON request. */ }
   }
-  return [cell.caption, provenance.pipeline ? `模型：${provenance.pipeline}` : "", prompt ? `提示词：${prompt}` : ""].filter(Boolean).join("\n\n");
+  const heading = [cell.caption, provenance.pipeline ? `模型：${provenance.pipeline}` : ""].filter(Boolean).map(text => `<p>${escapeHtml(text)}</p>`).join("");
+  const prompts = provenance.role === "input" && !record.generation_prompt
+    ? promptMarkup(record.prompt_original || record.prompt, record.prompt_zh, { label: "提示词" }) : resultPrompts(record);
+  return heading + prompts;
 }
 
 async function api(path, body, method = "POST") {
@@ -130,6 +136,7 @@ async function saveBoard() {
 function renderBoardList() {
   $("#boardSelect").innerHTML = state.boards.map(board => `<option value="${board.id}">${escapeHtml(board.title)}</option>`).join("");
   $("#boardSelect").value = state.board?.id || state.boards[0]?.id || "";
+  renderBoardFolders(state.boards.map(board => ({ name: board.id, label: board.title })), $("#boardSelect").value);
 }
 function syncBoardControls() {
   $(".board-toolbar").inert = deletingBoard;
@@ -566,14 +573,28 @@ function rowImageRatio(row) {
   return Math.max(0.6, Math.min(2.5, ratio));
 }
 
-async function showCellMarkdown(field) {
+async function showCellText(field) {
   const text = field.value;
-  if (!hasBoardMarkdown(text)) return;
+  const source = findCell(field.dataset.cellText)?.cell.provenance || {};
+  let prefix = "", original = text, chinese = "";
+  if (source.role === "sample_text" && text === [source.prompt_prefix, source.prompt_original].filter(Boolean).join("\n").slice(0, 10000)) {
+    ({ prompt_prefix: prefix, prompt_original: original, prompt_zh: chinese } = source);
+  } else {
+    const legacy = text.match(/^([\w.-]*[\d_][\w.-]*)\n([\s\S]+)$/);
+    if (legacy) [, prefix, original] = legacy;
+  }
   try {
-    const fragment = await renderBoardMarkdown(text);
+    chinese ||= await chineseText(original);
+    const fragment = !chinese && hasBoardMarkdown(text) ? await renderBoardMarkdown(text) : null;
     if (!field.isConnected || field.value !== text || document.activeElement === field) return;
     const preview = field.nextElementSibling;
-    preview.replaceChildren(fragment.cloneNode(true));
+    if (chinese && chinese !== original) {
+      preview.innerHTML = (prefix ? `<strong>${escapeHtml(prefix)}</strong>` : "") + promptMarkup(original, chinese);
+    } else if (fragment) {
+      preview.replaceChildren(fragment.cloneNode(true));
+    } else {
+      return;
+    }
     preview.hidden = false;
     field.hidden = true;
   } catch { /* Keep the editable Markdown source available if preview fails. */ }
@@ -601,7 +622,7 @@ function renderBoard() {
       <input class="cell-caption" style="${escapeHtml(boardTextCSS(state.board, cell, "caption"))}" data-cell-caption="${cell.id}" aria-label="格子标题" maxlength="500" value="${escapeHtml(cell.caption)}" ${cell.caption.trim() || state.openCaption === cell.id ? "" : "hidden"} />
     </article>`).join("")}<button type="button" class="row-add-cell" data-action="cell-add" title="给这一行增加格子" aria-label="给第 ${index + 1} 行增加格子">＋</button></div></section>`).join("");
   $("#boardRows").innerHTML = ruler + (rows || '<p class="board-hint">画布是空的，从「表格编辑」添加行。</p>');
-  for (const field of $("#boardRows").querySelectorAll("[data-cell-text]")) showCellMarkdown(field);
+  for (const field of $("#boardRows").querySelectorAll("[data-cell-text]")) showCellText(field);
   applyBoardBulbStyles($("#boardRows"), cells, showError).then(ids => {
     if (version !== renderVersion) return;
     state.bulbIds = new Set(ids.filter(Boolean));
@@ -627,11 +648,20 @@ function renderMethodFilters() {
     $("#" + id).value = values.includes(previous) ? previous : "";
   }
 }
+function renderAssetBenchmarks() {
+  const benchmark = $("#assetBenchmark").value;
+  const entries = state.catalog.benchmarks.filter(item => !item.error);
+  const { items } = buildBenchmarkFolders(entries, benchmarkDirectory.state);
+  const visible = [...items].filter(([, item]) => !item.hidden);
+  $("#assetBenchmark").innerHTML = '<option value="">全部 Benchmark</option>' + visible.map(([id, item]) =>
+    `<option value="${escapeHtml(id)}">${escapeHtml(item.label)}</option>`).join("");
+  $("#assetBenchmark").value = items.get(benchmark)?.hidden === false ? benchmark : "";
+  renderAssetFolders(entries, $("#assetBenchmark").value);
+  return benchmark !== $("#assetBenchmark").value;
+}
 async function loadCatalog() {
   state.catalog = await api("/api/canvas/catalog");
-  const benchmark = $("#assetBenchmark").value;
-  $("#assetBenchmark").innerHTML = '<option value="">全部 Benchmark</option>' + state.catalog.benchmarks.filter(item => !item.error).map(item => `<option value="${escapeHtml(item.name)}">${escapeHtml(item.name)}</option>`).join("");
-  $("#assetBenchmark").value = state.catalog.benchmarks.some(item => item.name === benchmark) ? benchmark : "";
+  renderAssetBenchmarks();
   renderMethodFilters(); await loadAssets();
 }
 async function loadAssets() {
@@ -665,12 +695,28 @@ async function uploadFiles(files, target = state.selected, rowId = null) {
   }
 }
 const handle = action => (...args) => Promise.resolve().then(() => action(...args)).catch(showError);
-$("#boardSelect").onchange = handle(async event => {
-  const id = event.target.value;
+async function selectBoard(id) {
+  if (state.board?.id === id) return;
   // A conflict belongs to the current board; keep its draft without trapping navigation.
   if (!(await saveBoard()) && !stash()) { renderBoardList(); return; }
   await openBoard(id);
-});
+}
+async function renameBoard(id, title) {
+  if (state.board?.id === id) {
+    state.board.title = title;
+    $("#boardTitle").value = title;
+    changed();
+    if (!(await saveBoard())) throw new Error("画布名称保存失败");
+    if (state.board.id !== id) throw new Error("原画布已在其他页面更新，名称已保存到恢复副本，请重新打开原画布后重命名");
+    return;
+  }
+  const path = `/api/canvas/boards/${encodeURIComponent(id)}`;
+  const board = await api(path);
+  const updated = await api(path, { ...board, title }, "PUT");
+  state.boards = state.boards.map(item => item.id === id ? updated : item);
+  renderBoardList();
+}
+$("#boardSelect").onchange = handle(event => selectBoard(event.target.value));
 $("#newBoardBtn").onclick = handle(() => createBoard());
 $("#copyBoardBtn").onclick = handle(() => createBoard(true));
 $("#saveBoardBtn").onclick = handle(saveBoard);
@@ -877,7 +923,7 @@ $("#boardRows").addEventListener("focusout", event => {
   } else if (field.dataset.cellCaption) {
     state.openCaption = null;
     if (!field.value.trim()) field.hidden = true;
-  } else if (field.dataset.cellText) showCellMarkdown(field);
+  } else if (field.dataset.cellText) showCellText(field);
 });
 $("#boardRows").addEventListener("click", event => {
   const selector = event.target.closest("[data-board-axis]");
@@ -903,14 +949,26 @@ $("#boardRows").addEventListener("click", event => {
   if (action === "choose-image") { closeCellChoices(); $("#assetQuery").focus(); return; }
   if (action === "choose-text") { closeCellChoices(); writeText(); return; }
   if (action === "edit-markdown") {
-    if (!event.target.closest("a")) focusCell(" textarea");
+    if (!event.target.closest("a, .display-prompt-original")) focusCell(" textarea");
     return;
   }
   if (action === "preview") {
-    $("#boardLargeImage").src = displayImageUrl(found.cell.url);
-    bulbImageUrl(found.cell.url, bulbStyle(found.cell)).then(url => { if ($("#boardImageDialog").open) $("#boardLargeImage").src = url; }).catch(showError);
-    $("#boardImageDetails").textContent = imageDetails(found.cell);
-    $("#boardImageDialog").showModal(); return;
+    const cell = found.cell, dialog = $("#boardImageDialog"), details = $("#boardImageDetails");
+    const preview = Symbol();
+    dialog.preview = preview;
+    $("#boardLargeImage").src = displayImageUrl(cell.url);
+    bulbImageUrl(cell.url, bulbStyle(cell)).then(url => { if (dialog.open && dialog.preview === preview) $("#boardLargeImage").src = url; }).catch(showError);
+    details.innerHTML = imageDetails(cell);
+    translatePrompts(details);
+    dialog.showModal();
+    if (cell.url.startsWith("/files/output/gen/") && !cell.provenance?.generation_prompt) {
+      api(`/api/canvas/image-prompt?${new URLSearchParams({ url: cell.url })}`).then(record => {
+        if (!dialog.open || dialog.preview !== preview || !record.generation_prompt) return;
+        details.innerHTML = imageDetails(cell, record);
+        translatePrompts(details);
+      }).catch(() => {});
+    }
+    return;
   }
   if (action === "cell-add" && canInsert(1)) {
     if (row.cells.length >= 40) { showError(new Error("一行最多容纳 40 个格子")); return; }
@@ -947,6 +1005,7 @@ $("#boardRows").addEventListener("drop", event => {
 for (const id of ["assetKind", "assetBenchmark", "assetPipeline", "assetConfig", "assetRun"]) {
   $("#" + id).onchange = () => {
     state.assetPage = 1;
+    if (id === "assetBenchmark") renderAssetBenchmarks();
     if (["assetKind", "assetBenchmark", "assetPipeline"].includes(id)) renderMethodFilters();
     loadAssets();
   };
@@ -965,6 +1024,26 @@ mountBoardExport(layout, (id, text) => {
     if (found.cell.kind === "empty") found.cell.text_style = { ...boardTextStyle(state.board, found.cell, "text"), align: "center" };
     found.cell.kind = text ? "text" : "empty"; found.cell.text = text;
   });
+});
+
+const benchmarkDirectory = folderDirectory("benchmark");
+const renderBoardFolders = mountFolderBrowser($("#boardFolderButton"), $("#boardFolderMenu"), {
+  directory: folderDirectory("canvas"), buildTree: buildFolderTree,
+  select: handle(selectBoard), renameEntry: renameBoard,
+});
+const renderAssetFolders = mountFolderBrowser($("#assetFolderButton"), $("#assetFolderMenu"), {
+  directory: benchmarkDirectory, buildTree: buildBenchmarkFolders,
+  select(id) {
+    const field = $("#assetBenchmark");
+    field.value = id;
+    field.dispatchEvent(new Event("change"));
+  },
+});
+benchmarkDirectory.subscribe(() => {
+  if (renderAssetBenchmarks()) {
+    state.assetPage = 1;
+    loadAssets();
+  }
 });
 
 syncBoardControls();

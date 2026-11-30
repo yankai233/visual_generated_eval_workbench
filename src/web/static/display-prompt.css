@@ -1,0 +1,10 @@
+.display-prompt { margin-block: .4em; min-width: 0; overflow-wrap: anywhere; }
+.display-prompt p { white-space: pre-wrap; margin: .25em 0; }
+.display-prompt-original { color: #436557; font-size: .92em; }
+.display-prompt-original[hidden] { display: none; }
+.display-prompt-original > summary { cursor: pointer; font-weight: 600; }
+.display-prompt-label { font-size: .95em; }
+.display-prompt .prompt-less, .display-prompt .prompt-details[open] > summary > :is(.prompt-excerpt, .prompt-more) { display: none; }
+.display-prompt .prompt-details[open] > summary > .prompt-less { display: inline; }
+.display-prompt .prompt-excerpt { display: block; }
+.display-prompt .prompt-details > summary { cursor: pointer; }

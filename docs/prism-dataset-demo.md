@@ -1,6 +1,6 @@
 # PrismLayers 数据集查看器
 
-主页面右上角「查看数据集」进入 `/static/dataset-demo.html`；新服务实例也提供 `/datasets`。
+主页面右上角「查看数据集」进入测评台同一端口上的独立页面 `/datasets`。
 
 当前数据：`/home/yankai/work/projects/canvas_instruction/dataset/test/v2`，20 个场景、126 条编辑方案（87 自动验收通过、22 视觉未通过、17 图层审核拦截）。质量页可筛选来源、任务、状态并搜索；显示精确重建的涂鸦输入、当前模式的外部文本、GT 和图层审核依据。未通过图明确标注为候选目标图；被拦截方案不提供无效 GT。
 
@@ -28,9 +28,7 @@ tmux new-session -d -s prism_dataset_demo \
 
 已有服务则不要重复启动。当前持久服务由 `canvas_instruction/logs/prism-demo-20261113/run-server.sh` 包装，日志和 PID 位于同目录。
 
-`src/web/datasets.py` 通过 `PRISM_DATASET_DEMO_URL`（默认 `http://127.0.0.1:8777`）代理只读 API。由于当前 7861 服务有正在运行的生成任务，本次没有重启它：HTML 和主导航即时生效，页面在同源 API 尚不可用时回退到同主机 8777 端口。后续正常重启平台后会自动使用同源代理。SSH 方式当前应同时转发 7861 和 8777。
-
-直接入口：`http://10.162.53.239:8777/`。平台入口：`http://10.162.53.239:7861/static/dataset-demo.html`。
+`src/web/datasets.py` 通过 `PRISM_DATASET_DEMO_URL`（默认 `http://127.0.0.1:8777`）在服务端代理只读 API。浏览器通过测评台端口访问页面、数据和图像。通过 SSH 访问时，转发测评台的 7861 端口即可。
 
 ## 耗时统计
 

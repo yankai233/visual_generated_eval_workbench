@@ -128,6 +128,14 @@ def test_editing_mode_filters_same_model_and_preserves_unclassified_results(tmp_
     columns = [{"pipeline": "flash"}]
     unfiltered = client.post(route, json={"source": source, "columns": columns}).json()
     assert unfiltered["total"] == 3
+    filtered = client.post(route, json={
+        "source": source, "columns": columns, "prompt_version": 7, "editing_mode": "vlm_planned",
+    }).json()
+    assert [[record["run_id"] for record in row["cells"][0]] for row in filtered["rows"]] == [["04"]]
+    samples = client.get("/api/comparison/samples", params={
+        "source": source, "prompt_version": 7, "editing_mode": "direct_prompt",
+    }).json()["samples"]
+    assert [row["label"] for row in samples] == ["direct-only"]
     other = next(row for row in unfiltered["rows"] if row["label"] == "other")
     assert other["cells"][0][0]["editing_mode"] is None
     columns[0]["editing_mode"] = "unsupported"

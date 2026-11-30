@@ -17,6 +17,10 @@
 .library-heading { display: flex; justify-content: space-between; align-items: center; }
 .library-heading h2 { font-size: 16px; margin: 0; }
 .asset-library select, .asset-library input { width: 100%; margin: 0 0 7px; font-size: 12px; padding: 9px; }
+.asset-folder-filters { display: flex; align-items: start; gap: 6px; }
+.asset-folder-filters select { flex: 1; min-width: 0; }
+.asset-folder-filters button { white-space: nowrap; font-size: 12px; padding: 9px; }
+.asset-library:has(.folder-browser-menu:not([hidden])) { overflow: visible; z-index: 2; }
 .asset-library #assetStatus { font-size: 12px; color: var(--muted); }
 .asset-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .asset-item { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 5px; text-align: left; min-width: 0; }

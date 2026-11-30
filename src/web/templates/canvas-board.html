@@ -4,14 +4,20 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Canvas · 自由对比画布</title>
   <link rel="stylesheet" href="/static/styles.css?v=20261112-samples-page-1" />
-  <link rel="stylesheet" href="/static/canvas-board.css?v=16" />
+  <link rel="stylesheet" href="/static/display-prompt.css?v=1" />
+  <link rel="stylesheet" href="/static/canvas-board.css?v=17" />
   <link rel="stylesheet" href="/static/canvas-board-markdown.css?v=1" />
-  <link rel="stylesheet" href="/static/canvas-fonts.css?v=1" />
+  <link rel="stylesheet" href="/static/benchmark-folders.css?v=5" />
+  <link rel="stylesheet" href="/static/canvas-fonts.css?v=2" />
 </head>
 <body class="canvas-board-page">
   <header class="board-header"><div><h1>Canvas <span>自由对比画布</span></h1></div><nav><a class="secondary-button" href="/compare">结果对比</a><a class="secondary-button" href="/">返回工作台</a></nav></header>
   <section class="board-toolbar" aria-label="画布管理">
     <select id="boardSelect" aria-label="选择 Canvas"></select>
+    <div class="folder-browser">
+      <button id="boardFolderButton" class="secondary-button" type="button" aria-expanded="false" aria-controls="boardFolderMenu">画布目录</button>
+      <div id="boardFolderMenu" class="folder-browser-menu" hidden></div>
+    </div>
     <button id="newBoardBtn" class="secondary-button">新建</button>
     <input id="boardTitle" aria-label="Canvas 名称" placeholder="给这张画布起个名字" maxlength="120" />
     <button id="saveBoardBtn" class="secondary-button" title="编辑后会自动保存；也可立即提交">立即保存</button>
@@ -25,7 +31,13 @@
     <aside class="asset-library panel" aria-label="图片库">
       <div class="library-heading"><h2>图片库</h2><button id="refreshAssetsBtn" class="text-button">刷新</button></div>
       <select id="assetKind" aria-label="图片类型"><option value="output">生成结果</option><option value="input">结果对应的输入图</option><option value="benchmark">Benchmark 输入图</option></select>
-      <select id="assetBenchmark" aria-label="筛选 Benchmark"><option value="">全部 Benchmark</option></select>
+      <div class="asset-folder-filters">
+        <select id="assetBenchmark" aria-label="筛选 Benchmark"><option value="">全部 Benchmark</option></select>
+        <div class="folder-browser">
+          <button id="assetFolderButton" class="secondary-button" type="button" aria-label="Benchmark 目录" aria-expanded="false" aria-controls="assetFolderMenu">目录</button>
+          <div id="assetFolderMenu" class="folder-browser-menu" hidden></div>
+        </div>
+      </div>
       <div id="methodFilters"><select id="assetPipeline" aria-label="筛选方法"><option value="">全部方法</option></select><select id="assetConfig" aria-label="筛选配置"><option value="">全部配置 / 消融</option></select><select id="assetRun" aria-label="筛选批次"><option value="">全部批次</option></select></div>
       <input id="assetQuery" type="search" aria-label="搜索图片" placeholder="样本 ID、Prompt、配置…" />
       <p id="assetStatus" role="status"></p>
@@ -92,7 +104,7 @@
       <div id="boardViewport"><div id="boardRows" aria-label="Canvas 行与格子"></div></div>
     </section>
   </main>
-  <dialog id="boardImageDialog"><button id="closeBoardImageBtn" class="secondary-button">关闭 ×</button><img id="boardLargeImage" alt="图片原图" /><p id="boardImageDetails"></p></dialog>
+  <dialog id="boardImageDialog"><button id="closeBoardImageBtn" class="secondary-button">关闭 ×</button><img id="boardLargeImage" alt="图片原图" /><div id="boardImageDetails"></div></dialog>
   <dialog id="boardShortcutsDialog" class="yaml-dialog" aria-labelledby="boardShortcutsTitle">
     <form method="dialog" class="dialog-card">
       <div class="section-heading"><h2 id="boardShortcutsTitle">快捷键</h2><button class="icon-button" aria-label="关闭">×</button></div>
@@ -101,6 +113,6 @@
       <div class="dialog-actions"><button id="resetBoardShortcutsBtn" type="button" class="secondary-button">恢复默认</button><button class="primary-button">完成</button></div>
     </form>
   </dialog>
-  <script type="module" src="/static/canvas-board.js?v=30"></script>
+  <script type="module" src="/static/canvas-board.js?v=37"></script>
 </body>
 </html>

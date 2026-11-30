@@ -1,6 +1,6 @@
-import { mountBenchmarkPicker } from "./benchmark-picker.js?v=16";
+import { mountBenchmarkPicker } from "./benchmark-picker.js?v=30";
 import { mountResultViewer } from "./result-viewer.js?v=1";
-import { mountBenchmarkImageViewer } from "./benchmark-image-viewer.js?v=3";
+import { mountBenchmarkImageViewer } from "./benchmark-image-viewer.js?v=4";
 import { mountCanvasEditor } from "./canvas-editor.js?v=3";
 import { mountLiveLightVideo } from "./livelight-video.js?v=1";
 import { mountLiveLightControls } from "./livelight-controls.js?v=8";

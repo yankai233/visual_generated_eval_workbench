@@ -60,13 +60,17 @@ def test_image_preview_only_shows_caption_model_and_prompt(tmp_path):
             }""")
             assert coverage > 0.55
         expect(page.locator(".row-cells")).to_have_css("column-gap", "4px")
-        expected = ["右侧白光\n\n模型：qwen_image_2_1\n\n提示词：保持人物，右侧打光 <人物>",
-                    "左侧白光\n\n模型：ic_light\n\n提示词：左侧打光", "原始输入"]
-        for index, details in enumerate(expected):
+        expected = [("右侧白光", "保持人物，右侧打光 <人物>"), ("左侧白光", "左侧打光"), ("原始输入", "")]
+        for index, (caption, prompt) in enumerate(expected):
             page.locator(".board-row img").nth(index).click()
             expect(page.locator("#boardImageDialog")).to_be_visible()
-            expect(page.locator("#boardImageDetails")).to_have_text(details)
-            expect(page.locator("#boardImageDetails > *")).to_have_count(0)
+            expect(page.locator("#boardImageDetails > p").first).to_have_text(caption)
+            details = page.locator("#boardImageDetails .display-prompt-text")
+            if prompt:
+                expect(details).to_have_text(prompt)
+                expect(details.locator("*")).to_have_count(0)
+            else:
+                expect(details).to_have_count(0)
             page.locator("#closeBoardImageBtn").click()
         assert store.read(board["id"]) == board
         assert not errors, errors

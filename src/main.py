@@ -14,7 +14,7 @@ import uvicorn
 from src.web.server import create_app
 
 
-app = create_app()
+app = create_app(warm_translations=True)
 
 
 def parse_args() -> argparse.Namespace:

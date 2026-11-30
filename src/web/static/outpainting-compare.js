@@ -1,3 +1,4 @@
+import { promptMarkup, translatePrompts } from "./display-prompt.js?v=1";
 import { mountAuxiliaryWindow } from "./auxiliary-window.js?v=4";
 
 const $ = (selector) => document.querySelector(selector);
@@ -31,7 +32,8 @@ function renderMatrix() {
     $("#matrixViewport").innerHTML = '<div class="empty-state">暂无匹配结果</div>';
     return;
   }
-  $("#matrixViewport").innerHTML = `<table class="outpaint-table" style="--method-count:${state.runs.length}"><colgroup><col />${state.runs.map(() => "<col />").join("")}</colgroup><thead><tr><th>输入图 + GT + 文本</th>${state.runs.map((run) => `<th>${escapeHtml(run.label)}</th>`).join("")}</tr></thead><tbody>${state.rows.map((row) => `<tr><td><div class="sample-head"><strong>样本 ${escapeHtml(row.sample_id)}</strong><span>${row.width} × ${row.height}</span></div><div class="source-pair">${row.input_url ? `<figure><figcaption>输入图</figcaption><img class="sample-input" src="${escapeHtml(row.input_url)}" loading="lazy" alt="样本 ${escapeHtml(row.sample_id)} 输入图" /></figure>` : ""}${row.target_url ? `<figure><figcaption>GT</figcaption><span class="target-image" style="aspect-ratio:${row.width}/${row.height}"><img src="${escapeHtml(row.target_url)}" loading="lazy" alt="样本 ${escapeHtml(row.sample_id)} GT" />${frameMarkup(row)}</span></figure>` : ""}</div><p class="sample-prompt">${escapeHtml(row.prompt)}</p></td>${row.cells.map((urls) => `<td>${generatedCell(row, urls)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  $("#matrixViewport").innerHTML = `<table class="outpaint-table" style="--method-count:${state.runs.length}"><colgroup><col />${state.runs.map(() => "<col />").join("")}</colgroup><thead><tr><th>输入图 + GT + 文本</th>${state.runs.map((run) => `<th>${escapeHtml(run.label)}</th>`).join("")}</tr></thead><tbody>${state.rows.map((row) => `<tr><td><div class="sample-head"><strong>样本 ${escapeHtml(row.sample_id)}</strong><span>${row.width} × ${row.height}</span></div><div class="source-pair">${row.input_url ? `<figure><figcaption>输入图</figcaption><img class="sample-input" src="${escapeHtml(row.input_url)}" loading="lazy" alt="样本 ${escapeHtml(row.sample_id)} 输入图" /></figure>` : ""}${row.target_url ? `<figure><figcaption>GT</figcaption><span class="target-image" style="aspect-ratio:${row.width}/${row.height}"><img src="${escapeHtml(row.target_url)}" loading="lazy" alt="样本 ${escapeHtml(row.sample_id)} GT" />${frameMarkup(row)}</span></figure>` : ""}</div>${promptMarkup(row.prompt, "", { fold: true })}</td>${row.cells.map((urls) => `<td>${generatedCell(row, urls)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  translatePrompts($("#matrixViewport"));
 }
 
 async function loadView() {

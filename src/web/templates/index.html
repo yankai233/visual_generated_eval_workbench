@@ -6,8 +6,9 @@
     <title>Visual Generation Eval Workbench</title>
     <link rel="stylesheet" href="/static/styles.css?v=20261112-samples-page-1" />
     <link rel="stylesheet" href="/static/workbench.css?v=20261120-video-1" />
+    <link rel="stylesheet" href="/static/benchmark-folders.css?v=5" />
     <link rel="stylesheet" href="/static/auxiliary-window.css?v=3" />
-    <link rel="stylesheet" href="/static/canvas-fonts.css?v=1" />
+    <link rel="stylesheet" href="/static/canvas-fonts.css?v=2" />
   </head>
   <body class="workbench-page">
     <header class="topbar">
@@ -20,7 +21,7 @@
         <nav class="workbench-toolbar" aria-label="工作台导航">
           <button id="gpuUsageBtn" class="secondary-button" type="button">查看 GPU 使用情况</button>
           <button id="timingBtn" class="secondary-button" type="button">耗时统计</button>
-          <a class="secondary-button" href="/static/dataset-demo.html">查看数据集</a>
+          <a class="secondary-button" href="/datasets">查看数据集</a>
           <button class="secondary-button" type="button" data-auxiliary-trigger>辅助工具</button>
           <a class="secondary-button" href="/compare">结果对比</a>
           <a class="secondary-button" href="/canvas">Canvas</a>
@@ -50,22 +51,38 @@
       <link rel="stylesheet" href="/static/styles.css?v=20261112-samples-page-1" />
       <link rel="stylesheet" href="/static/workbench.css?v=20261120-video-1" />
       <link rel="stylesheet" href="/static/benchmark-image-viewer.css?v=1" />
-      <link rel="stylesheet" href="/static/benchmark-samples-page.css?v=4" />
+      <link rel="stylesheet" href="/static/benchmark-samples-page.css?v=7" />
+      <link rel="stylesheet" href="/static/display-prompt.css?v=1" />
       <main id="benchmarkSamplesPage" class="sample-page">
-        <header class="sample-page-header"><div><p>Benchmark · 筛选样本</p><h1 id="benchmarkDialogTitle"></h1></div><button type="button" class="secondary-button" data-close-samples>返回工作台</button></header>
-        <section class="sample-page-controls" aria-label="筛选条件">
-          <div class="sample-filter-toolbar">
-            <select id="sampleGroupFilter" aria-label="选择 Benchmark 子集" hidden><option value="">全部子集</option></select>
-            <select id="sampleSubsetFilter" aria-label="选择子集内的测试集" hidden><option value="">全部测试集</option></select>
-            <input id="sampleSearch" type="search" placeholder="ID、标题或指令" aria-label="搜索样本" />
-            <select id="sampleTaskFilter" aria-label="筛选任务类型"><option value="">全部任务</option><option value="T2I">T2I</option><option value="TI2I">TI2I</option><option value="MultiReference">多参考图</option><option value="Relighting">单图重打光</option><option value="LightGuidedRelighting">光源引导的重打光</option><option value="LightGuidedVideoRelighting">光源引导的视频重打光</option><option value="BackgroundRelighting">背景条件重打光</option><option value="CanvasEdit">画布多对象编辑</option><option value="Outpainting">扩图</option></select>
-            <select id="sampleReferenceFilter" aria-label="筛选参考 GT 或结果" title="包括数据集 GT 和模型参考结果；输入原图不计入"><option value="">全部参考情况</option><option value="with">包含参考 GT / 结果</option><option value="without">不含参考 GT / 结果</option></select>
+        <header class="sample-page-header"><h1 id="benchmarkDialogTitle"></h1><button type="button" class="secondary-button" data-close-samples>返回工作台</button></header>
+        <div class="sample-page-layout">
+          <div class="sample-filter-rail">
+            <div class="sample-sidebar-heading">
+              <button id="toggleSampleFilters" type="button" class="secondary-button sample-sidebar-toggle" aria-label="收起筛选侧边栏" aria-controls="sampleFilters" aria-expanded="true" aria-keyshortcuts="Control+B Meta+B"><span aria-hidden="true"></span></button>
+              <h2 id="sampleFilterTitle">筛选条件</h2>
+            </div>
+            <aside id="sampleFilters" class="sample-page-controls" aria-labelledby="sampleFilterTitle">
+              <div class="sample-filter-fields">
+                <input id="sampleSearch" type="search" placeholder="ID、标题或指令" aria-label="搜索样本" />
+                <select id="sampleGroupFilter" aria-label="选择 Benchmark 子集" hidden><option value="">全部子集</option></select>
+                <select id="sampleSubsetFilter" aria-label="选择子集内的测试集" hidden><option value="">全部测试集</option></select>
+                <select id="sampleDegradationLevel" aria-label="按退化程度筛选" hidden><option value="">全部退化程度</option></select>
+                <select id="sampleDifficultyLevel" aria-label="按任务难度筛选" hidden><option value="">全部任务难度</option></select>
+                <select id="sampleDegradationType" aria-label="按退化类别筛选" hidden><option value="">全部退化类别</option></select>
+                <select id="sampleRelightVariant" aria-label="按重打光任务模式筛选" hidden><option value="">全部任务模式</option></select>
+                <select id="sampleLightingScenario" aria-label="按布光场景筛选" hidden><option value="">全部布光场景</option></select>
+                <select id="sampleTaskFilter" aria-label="筛选任务类型"><option value="">全部任务</option><option value="T2I">T2I</option><option value="TI2I">TI2I</option><option value="MultiReference">多参考图</option><option value="Relighting">单图重打光</option><option value="LightGuidedRelighting">光源引导的重打光</option><option value="LightGuidedVideoRelighting">光源引导的视频重打光</option><option value="BackgroundRelighting">背景条件重打光</option><option value="CanvasEdit">画布多对象编辑</option><option value="Outpainting">扩图</option></select>
+                <select id="sampleReferenceFilter" aria-label="筛选参考 GT 或结果" title="包括数据集 GT 和模型参考结果；输入原图不计入"><option value="">全部参考情况</option><option value="with">包含参考 GT / 结果</option><option value="without">不含参考 GT / 结果</option></select>
+              </div>
+              <div class="sample-filter-actions"><button id="onlyFilteredSamplesBtn" type="button" class="text-button" title="只保留当前筛选结果，取消其他样本的选择；包含其他页" hidden>仅选当前筛选结果</button><button id="allBenchmarkSamplesBtn" type="button" class="text-button" title="选择当前筛选结果，包含其他页">全选</button><button id="clearBenchmarkSamplesBtn" type="button" class="text-button" title="取消选择当前筛选结果，包含其他页">清空</button></div>
+            </aside>
           </div>
-          <div class="sample-filter-toolbar"><button id="onlyFilteredSamplesBtn" type="button" class="text-button" title="只保留当前筛选结果，取消其他样本的选择；包含其他页" hidden>仅选当前筛选结果</button><button id="allBenchmarkSamplesBtn" type="button" class="text-button" title="选择当前筛选结果，包含其他页">全选</button><button id="clearBenchmarkSamplesBtn" type="button" class="text-button" title="取消选择当前筛选结果，包含其他页">清空</button><span id="sampleCount"></span><span id="sampleFilterCount"></span></div>
-        </section>
-        <p id="benchmarkFilterError" class="inline-error" role="alert"></p>
-        <section id="sampleList" class="sample-list" aria-label="Benchmark 样本"></section>
-        <footer class="sample-page-footer"><nav class="sample-filter-pagination"><button id="prevSamplesBtn" type="button" class="secondary-button">上一页</button><span id="samplePageLabel">1 / 1</span><button id="nextSamplesBtn" type="button" class="secondary-button">下一页</button></nav><div class="sample-page-actions"><button type="button" class="secondary-button" data-close-samples>取消</button><button id="applyBenchmarkSamplesBtn" type="button" class="primary-button compact">应用并返回</button></div></footer>
+          <div class="sample-page-results">
+            <p id="benchmarkFilterError" class="inline-error" role="alert"></p>
+            <section id="sampleList" class="sample-list" aria-label="Benchmark 样本"></section>
+          </div>
+        </div>
+        <footer class="sample-page-footer"><nav class="sample-filter-pagination"><button id="prevSamplesBtn" type="button" class="secondary-button">上一页</button><span id="samplePageLabel">1 / 1</span><button id="nextSamplesBtn" type="button" class="secondary-button">下一页</button></nav><div class="sample-page-summary"><span id="sampleCount"></span><span id="sampleFilterCount"></span></div><div class="sample-page-actions"><button type="button" class="secondary-button" data-close-samples>取消</button><button id="applyBenchmarkSamplesBtn" type="button" class="primary-button compact">应用并返回</button></div></footer>
       </main>
     <dialog id="benchmarkImageDialog" class="benchmark-image-dialog" aria-labelledby="benchmarkImageTitle">
       <div class="benchmark-image-header"><strong id="benchmarkImageTitle">样本图像</strong><button id="closeBenchmarkImageBtn" class="secondary-button" type="button" aria-label="关闭图像预览">关闭 ×</button></div>
@@ -80,7 +97,7 @@
       <link rel="stylesheet" href="/static/canvas-editor.css?v=3" />
       <link rel="stylesheet" href="/static/styles.css?v=20261112-samples-page-1" />
       <link rel="stylesheet" href="/static/workbench.css?v=20261125-benchmark-folders-1" />
-      <link rel="stylesheet" href="/static/benchmark-folders.css?v=2" />
+      <link rel="stylesheet" href="/static/benchmark-folders.css?v=5" />
       <section class="workspace-grid">
         <article class="panel pipeline-panel">
           <div class="section-heading">
@@ -295,6 +312,6 @@
       </form>
     </dialog>
     <div id="appError" class="app-error hidden" role="alert"></div>
-    <script type="module" src="/static/app.js?v=20261126-prompt-test"></script>
+    <script type="module" src="/static/app.js?v=20261130-benchmark-preview"></script>
   </body>
 </html>

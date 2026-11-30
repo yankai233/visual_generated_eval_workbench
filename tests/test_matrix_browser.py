@@ -27,6 +27,17 @@ def test_result_comparison_evaluation_dialog() -> None:
             })
             route.fulfill(response=response, json=data)
 
+        def supply_comparison_sources(route):
+            response = route.fetch()
+            data = response.json()
+            data["sources"] = [
+                {"id": "benchmark:auto_relight_s", "label": "单图自动重打光", "sample_count": 50,
+                 "methods": [], "task_types": ["TI2I"], "subsets": []},
+                {"id": "benchmark:canvas_instruction_edit", "label": "Canvas 指令编辑", "sample_count": 1,
+                 "methods": [], "task_types": ["CanvasEdit"], "subsets": []},
+            ]
+            route.fulfill(response=response, json=data)
+
         def supply_other_results(route):
             if "benchmark%3Ademo" not in route.request.url:
                 route.continue_()
@@ -38,6 +49,7 @@ def test_result_comparison_evaluation_dialog() -> None:
                 "rows": [{"pipeline": "demo", "sample_count": 1, "scores": {"psnr": 29.5 if is_v2 else 25.0}}],
             })
 
+        page.route("**/api/comparison/catalog", supply_comparison_sources)
         page.route("**/api/comparison/evaluation/catalog", supply_other_task)
         page.route("**/api/comparison/evaluation/results?*", supply_other_results)
         page.goto(url + "/compare")
@@ -52,7 +64,8 @@ def test_result_comparison_evaluation_dialog() -> None:
           return x < Math.min(search.right, bounds.right) && y < Math.min(search.bottom, bounds.bottom)
             && menu.contains(document.elementFromPoint(x, y));
         }""")
-        page.locator('[data-source-id="benchmark:auto_relight_s"]').click()
+        page.locator('[data-source-id="task:auto-relight-comparison"]').click()
+        playwright.expect(page.locator("#relightBenchmarkSelect")).to_have_value("benchmark:auto_relight_s")
         button = page.locator(".compare-header").get_by_role("button", name="评估指标", exact=True)
         assert button.locator("xpath=following-sibling::*").filter(visible=True).first.get_attribute("data-auxiliary-trigger") is not None
         button.click()

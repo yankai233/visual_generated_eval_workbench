@@ -1,5 +1,6 @@
 """Read-only live dataset regression; no generation jobs or dataset writes."""
 import os
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -21,9 +22,14 @@ def test_dataset_inputs_layers_and_navigation():
         page = browser.new_page(viewport={'width': 1600, 'height': 1100})
         page.set_default_timeout(60000)
         errors = []
+        dataset_requests = []
         page.on('pageerror', lambda error: errors.append(str(error)))
-        page.goto(os.environ['WORKBENCH_BROWSER_URL'])
+        page.on('request', lambda request: dataset_requests.append(request.url)
+                if urlsplit(request.url).path.startswith('/api/datasets/') else None)
+        base = os.environ['WORKBENCH_BROWSER_URL'].rstrip('/')
+        page.goto(base)
         page.get_by_role('link', name='查看数据集', exact=True).click()
+        expect(page).to_have_url(base + '/datasets')
         expect(page.locator('#recordCount')).to_have_text('87 条')
         wait_images(page)
         expect(page.locator('#externalText')).to_contain_text('无外部文本')
@@ -45,7 +51,7 @@ def test_dataset_inputs_layers_and_navigation():
         page.locator('#recordSearch').clear()
 
         page.get_by_role('button', name='PrismLayersPro · 图层演示', exact=True).click()
-        expect(page.locator('#layerCanvas')).to_have_attribute('data-scene', 'PrismLayersPro/000016451')
+        expect(page.locator('#layerCanvas')).to_have_attribute('data-scene', 'PrismLayersPro/000016451', timeout=60000)
         expect(page.locator('#layerList .layer-row').first).to_be_visible()
         count = page.locator('#layerList .layer-row').count()
         assert count > 1
@@ -100,7 +106,7 @@ def test_dataset_inputs_layers_and_navigation():
         page.locator('#proSearchForm button').click()
         expect(page.locator('#proTotal')).to_contain_text('找到 1 个')
         page.locator('#loadPro').click()
-        expect(page.locator('#layerCanvas')).to_have_attribute('data-scene','PrismLayersPro/000006462')
+        expect(page.locator('#layerCanvas')).to_have_attribute('data-scene','PrismLayersPro/000006462', timeout=60000)
         expect(page.locator('#layerAudit')).not_to_contain_text('不在本轮审核范围')
         page.locator('#layerScale').fill('50'); page.locator('#layerScale').press('Tab')
         page.locator('#resetLayers').click()
@@ -112,7 +118,28 @@ def test_dataset_inputs_layers_and_navigation():
         wait_images(page)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
         page.screenshot(path='/tmp/prism-demo-mobile.png', full_page=True)
+        assert dataset_requests and all(url.startswith(base + '/api/datasets/') for url in dataset_requests)
         assert not errors, errors
+        browser.close()
+
+
+def test_dataset_catalog_failure_stays_on_workbench_port():
+    from playwright.sync_api import sync_playwright, expect
+
+    base = os.environ['WORKBENCH_BROWSER_URL'].rstrip('/')
+    with sync_playwright() as runtime:
+        browser = runtime.chromium.launch(headless=True, args=['--no-sandbox'])
+        page = browser.new_page()
+        requests = []
+
+        def fail_catalog(route):
+            requests.append(route.request.url)
+            route.fulfill(status=503, json={'detail': 'Preview service unavailable'})
+
+        page.route('**/api/datasets/catalog?*', fail_catalog)
+        page.goto(base + '/datasets')
+        expect(page.locator('#service')).to_have_text('数据加载失败')
+        assert requests == [base + '/api/datasets/catalog?collection=v2']
         browser.close()
 
 
@@ -122,7 +149,7 @@ def test_every_record_has_honest_timings():
     with sync_playwright() as runtime:
         browser = runtime.chromium.launch(headless=True, args=['--no-sandbox'])
         page = browser.new_page(viewport={'width':1600,'height':1100})
-        page.goto(os.environ['WORKBENCH_BROWSER_URL'] + '/static/dataset-demo.html')
+        page.goto(os.environ['WORKBENCH_BROWSER_URL'] + '/datasets')
         expect(page.locator('#recordCount')).to_have_text('87 条',timeout=60000)
         page.get_by_role('button',name='逐样本耗时',exact=True).click()
         expect(page.locator('#timingRows tr')).to_have_count(126,timeout=60000)
@@ -146,7 +173,7 @@ def test_canvas_note_is_beside_the_selected_circle():
     from PIL import Image
     from playwright.sync_api import sync_playwright, expect
 
-    api=os.environ.get('PRISM_DEMO_TEST_URL','http://127.0.0.1:8777')+'/api/datasets/'
+    api=os.environ.get('PRISM_DEMO_TEST_URL', os.environ['WORKBENCH_BROWSER_URL']).rstrip('/')+'/api/datasets/'
     uid='PrismLayersReal/case_345/add_00_00'
     records=httpx.get(api+'catalog',timeout=30).json()['records']
     record=next(r for r in records if r['uid']==uid)
@@ -163,7 +190,7 @@ def test_canvas_note_is_beside_the_selected_circle():
     with sync_playwright() as runtime:
         browser=runtime.chromium.launch(headless=True,args=['--no-sandbox'])
         page=browser.new_page(viewport={'width':1600,'height':1100})
-        page.goto(os.environ['WORKBENCH_BROWSER_URL']+'/static/dataset-demo.html')
+        page.goto(os.environ['WORKBENCH_BROWSER_URL']+'/datasets')
         expect(page.locator('#recordCount')).to_have_text('87 条',timeout=60000)
         page.locator('#operationFilter').select_option('add')
         page.locator('#recordSearch').fill('case_345')

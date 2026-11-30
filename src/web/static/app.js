@@ -1,4 +1,4 @@
-import { mountWorkspace } from "./workspace.js?v=20261126-prompt-test";
+import { mountWorkspace } from "./workspace.js?v=20261130-benchmark-preview";
 import { mountPipelineEditor } from "./pipeline-editor.js?v=2";
 import { mountGpuMonitor } from "./gpu-monitor.js?v=1";
 import { mountAuxiliaryWindow } from "./auxiliary-window.js?v=4";
